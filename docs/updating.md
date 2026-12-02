@@ -123,7 +123,7 @@ Run the command from step 1 again. Expected:
 - `candidates`, `classified` and `commentsAboutTargets` are at least what they were before.
 - `classificationFailures` has grown by no more than 2% of the growth in `candidates`. On 19 November 2026, 6 of 2,680 new comments failed. If it grew by more, stop and report before anyone publishes.
 
-Then rebuild the records, which Brief, Model, Switch, Search and the Data page count from:
+Then rebuild the records, which Shortlist, Profiles, Brief, Model, Benchmarks, Search and the Data page count from:
 
 ```sh
 npm run records:build
@@ -886,10 +886,11 @@ x-robots-tag: noindex, nofollow, noarchive, nosnippet
 
 In a browser, signed out, with the network log open:
 
-- https://ai-model-picker.pages.dev/ shows Brief's job chooser with 13 jobs; open two briefs, a model page from a card, Switch from "Compare with", a Benchmark page from a benchmark name, the App guide and the Data page. The header shows the Hacker News range, and the Data page has no scan controls.
+- https://ai-model-picker.pages.dev/ shows the Shortlist in Basic mode, with the navigation Shortlist, Profiles and App guide and the Basic/Advanced control in the header. Choose a job, pin two models and open Compare; open Profiles and the App guide.
+- Choose Advanced. The navigation has nine entries: Shortlist, Profiles, Benchmarks, Brief, Models, People, Search, App guide and Data. Brief's job chooser at `#/brief` lists the jobs; open a brief, a model page from a card, "Compare with" (it opens the Benchmarks table with the two models side by side), a Benchmark page from a benchmark name and the Data page. The header shows the Hacker News range, and the Data page has no scan controls.
 - https://ai-model-picker.pages.dev/#/search/claude%20code shows results under Measured and Crowd; a result opens in the drawer with its source link; the requests for it are under `/search/` only.
 - People shows only the line saying practitioner records need sign-in, and every Named band shows the same line.
-- An old Board link (`#/board`), an old Discussion link (`#/discussion/model:claude-opus-5-5`) and an old Papers link (`#/papers`) land on the chooser, the model page with its thread reader, and the Data page's line on papers.
+- An old Board link (`#/board`), an old Switch link (`#/switch/<a>/<b>`, with two model ids), an old Discussion link (`#/discussion/model:claude-opus-5-5`) and an old Papers link (`#/papers`) land on the Shortlist, the Benchmarks table with the two models side by side, the model page with its thread reader, and the Data page's line on papers.
 - The console has no errors, and no request goes to `/api/`, `/auth/` or a local address.
 
 Check at desktop width and at a phone's (390 CSS pixels): no page scrolls sideways. The checks a granted account needs are listed under [release verification](deployment.md#release-verification); only the owner can make them.

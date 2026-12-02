@@ -40,7 +40,7 @@ export const formatDay = (day: string) =>
 
 // One bar for every filter. The job is in the address; the rest is kept in
 // this browser. Period, sources, basis, setting, run, surface and current
-// models apply to Brief, Model, Switch, People, Search and Data; the other
+// models apply to Brief, Model, People, Search and Data; the other
 // views use the model selection. Named, the basis and the surface are enabled
 // only when the named records are loaded: surface filters records that name a
 // tool, which are practitioner records.

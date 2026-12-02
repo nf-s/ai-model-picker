@@ -25,13 +25,6 @@ import {
 } from '../src/lib/model-page.ts';
 import type { PageTarget } from '../src/lib/model-page.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
-import {
-  differenceText,
-  preferencesBetween,
-  priceChange,
-  sharedBenchmarks,
-  switchBenchmarks,
-} from '../src/lib/switch.ts';
 
 // An invented core.json: models a, b and c, a product line holding a and b,
 // a percentage benchmark with intervals, an arena rating, a general index,
@@ -358,104 +351,6 @@ test('usage shows nothing for a model outside the published top lists', () => {
   assert.equal(usageLine(usage, 'b')?.tokens, null);
   assert.equal(usageLine(usage, 'b')?.tags[0]?.share, 0.2);
   assert.equal(usageLine(usage, 'c'), null);
-});
-
-test('Switch compares two models only within one benchmark at a time', () => {
-  const data = prepareBrief(makeCore());
-  // a has a rating and a percentage; b has a percentage and an index. Only
-  // the percentage benchmark holds both.
-  const rows = sharedBenchmarks(data, 'a', 'b', null);
-  assert.deepEqual(
-    rows.map((row) => row.benchmark.id),
-    ['tb'],
-  );
-  for (const row of rows) {
-    assert.equal(row.a.records[0]?.x?.b, row.benchmark.id);
-    assert.equal(row.b.records[0]?.x?.b, row.benchmark.id);
-  }
-  // a's rating and c's rating share a leaderboard and are compared; c's index
-  // is compared only with b's index.
-  assert.deepEqual(
-    sharedBenchmarks(data, 'a', 'c', null).map((row) => row.benchmark.id),
-    ['tb', 'arena'],
-  );
-  assert.deepEqual(
-    sharedBenchmarks(data, 'b', 'c', null).map((row) => row.benchmark.id),
-    ['tb', 'eci'],
-  );
-});
-
-test('overlapping intervals show no measured difference', () => {
-  const data = prepareBrief(makeCore());
-  const [tb] = sharedBenchmarks(data, 'a', 'b', 'coding');
-  assert.ok(tb);
-  // 57–63 against 61–67.
-  assert.equal(tb.verdict, 'overlap');
-  assert.equal(
-    differenceText(tb, 'Lab A', 'Lab B'),
-    'Intervals overlap: no measured difference',
-  );
-  assert.deepEqual([tb.a.cost, tb.b.cost], [4, 9]);
-  const [apart, arena] = sharedBenchmarks(data, 'a', 'c', null);
-  assert.ok(apart && arena);
-  assert.equal(apart.verdict, 'apart');
-  assert.equal(
-    differenceText(apart, 'Lab A', 'Lab C'),
-    'Lab A higher by 20 percentage points, intervals apart',
-  );
-  assert.equal(
-    differenceText(arena, 'Lab A', 'Lab C'),
-    'Lab A higher by 50 rating points, intervals apart',
-  );
-  const [, eci] = sharedBenchmarks(data, 'b', 'c', null);
-  assert.ok(eci);
-  assert.equal(eci.verdict, 'no-interval');
-  assert.equal(
-    differenceText(eci, 'Lab B', 'Lab C'),
-    'Lab B higher by 10 index points; no interval published',
-  );
-});
-
-test('a sub-job compares on its parent’s benchmarks too', () => {
-  const data = prepareBrief(makeCore());
-  assert.deepEqual(
-    switchBenchmarks(data, 'fix').map((entry) => entry.id),
-    ['tb'],
-  );
-  assert.deepEqual(
-    switchBenchmarks(data, 'writing').map((entry) => entry.id),
-    ['arena', 'eci'],
-  );
-});
-
-test('the price change compares output prices', () => {
-  const data = prepareBrief(makeCore());
-  const [a, b, c] = data.models;
-  assert.ok(a && b && c);
-  assert.equal(priceChange(a, b), 'Output costs 2.5× more after switching');
-  assert.equal(priceChange(b, a), 'Output costs 2.5× less after switching');
-  assert.equal(priceChange(a, a), 'Same output price');
-  assert.equal(priceChange(a, c), null);
-});
-
-test('preferences between the two need five before a share is given', () => {
-  const data = prepareBrief(makeCore());
-  const coding = preferencesBetween(data, 'a', 'b', 'coding', '');
-  // The parent job includes the sub-job's preference.
-  assert.deepEqual(
-    [coding.forA.length, coding.forB.length, coding.total, coding.shareB],
-    [2, 1, 3, null],
-  );
-  const core = makeCore();
-  core.preferences.push(
-    preference('model|b', 'model|a', 'coding', 21),
-    preference('model|b', 'model|a', 'coding', 22),
-  );
-  const five = preferencesBetween(prepareBrief(core), 'a', 'b', 'coding', '');
-  assert.equal(five.total, 5);
-  assert.equal(five.shareB, 3 / 5);
-  // A preference against the line is not one between the two models.
-  assert.equal(preferencesBetween(data, 'a', 'b', null, '').total, 4);
 });
 
 test('a stated-preference count under the minimum says so', () => {

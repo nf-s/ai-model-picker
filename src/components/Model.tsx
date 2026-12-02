@@ -27,7 +27,7 @@ import {
 } from '../lib/model-page';
 import type { JobEvidence, PageTarget } from '../lib/model-page';
 import { namedOrder, namedPasses, outcomeTally } from '../lib/named';
-import { lineHref, modelHref, routeHref } from '../lib/route';
+import { compareHref, lineHref, modelHref, routeHref } from '../lib/route';
 import type { Route } from '../lib/route';
 import { percent, scopeHnData, useHnData } from '../lib/site-data';
 import Bands, {
@@ -279,12 +279,10 @@ function CompareWith({
           value=""
           onChange={(event) => {
             if (event.target.value)
-              window.location.hash = routeHref({
-                view: 'switch',
-                a: modelId,
-                b: event.target.value,
-                job: jobId,
-              });
+              window.location.hash = compareHref(
+                [modelId, event.target.value],
+                jobId,
+              );
           }}
         >
           <option value="">Choose a model</option>

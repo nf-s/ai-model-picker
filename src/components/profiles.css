@@ -1,0 +1,347 @@
+/* Profiles: the pinned models, then one strip per benchmark, each on its own
+   axis. Two strips side by side from 900 px. */
+.rd-pf-pick {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.rd-pf-row {
+  display: grid;
+  gap: 6px;
+}
+.rd-pf-pin.rd-chip,
+.rd-pf-set.rd-chip {
+  min-height: 40px;
+  padding: 4px 12px;
+}
+.rd-pf-pin.rd-chip {
+  gap: 7px;
+  color: var(--rd-ink);
+}
+.rd-pf-pin:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.rd-pf-pin:disabled:hover {
+  background: var(--rd-panel);
+}
+.rd-pf-set:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.rd-pf-x {
+  color: var(--rd-ink3);
+  font-size: 15px;
+  line-height: 1;
+}
+.rd-pf-search {
+  min-height: 40px;
+  font-size: 16px;
+}
+@media (min-width: 761px) {
+  .rd-pf-search {
+    max-width: 420px;
+    font-size: 13px;
+  }
+}
+.rd-pf-results {
+  display: grid;
+  gap: 2px;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rd-pf-results button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-align: left;
+}
+.rd-pf-results button:hover,
+.rd-pf-results button:focus-visible {
+  background: var(--rd-hover);
+}
+.rd-pf-results small {
+  margin-left: auto;
+  color: var(--rd-ink3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rd-pf-nomatch {
+  padding: 6px 10px;
+}
+.rd-pf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.rd .rd-pf-controls .rd-seg a.rd-seg-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 3px 12px;
+}
+.rd-pf-controls .rd-seg span {
+  margin-left: 5px;
+  color: var(--rd-ink3);
+  font-weight: 400;
+}
+.rd-pf-board {
+  display: grid;
+  gap: 18px;
+}
+/* The legend stays in view while the strips scroll; under the header from
+   761 px, where the header is held at the top. */
+.rd-pf-legend {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  list-style: none;
+  background: var(--rd-panel);
+  border-bottom: 1px solid var(--rd-line);
+  font-size: 12.5px;
+}
+@media (min-width: 761px) {
+  .rd-pf-legend {
+    top: 46px;
+    margin: 0;
+    border: 1px solid var(--rd-line);
+    border-radius: 8px;
+  }
+}
+.rd-pf-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.rd-pf-icon {
+  flex: none;
+}
+.rd-pf-group {
+  display: grid;
+  gap: 8px;
+}
+.rd-pf-group h2 small {
+  margin-left: 6px;
+  color: var(--rd-ink3);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.rd-pf-grid {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 900px) {
+  .rd-pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.rd-pf-strip {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 12px 8px;
+}
+.rd-pf-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.rd-pf-strip-head h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+.rd .rd-pf-strip-head h3 a {
+  color: var(--rd-ink);
+  text-decoration-color: var(--rd-line);
+}
+.rd .rd-pf-strip-head h3 a:hover {
+  text-decoration-color: currentColor;
+}
+.rd-pf-plot {
+  position: relative;
+  margin: 2px 8px 0;
+}
+.rd-pf-ticks {
+  position: relative;
+  height: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-pf-ticks i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 11px;
+  margin-left: -0.5px;
+  background: #8d99a8;
+  opacity: 0.45;
+}
+.rd-pf-lane {
+  position: relative;
+  height: 14px;
+}
+.rd-pf-lane::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 1px;
+  background: var(--rd-line2);
+}
+/* The published interval, in the marker's colour (set as `color`). */
+.rd-pf-int {
+  position: absolute;
+  top: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+/* An interval that runs past an axis end is cut there and ends in an open
+   arrowhead pointing past the end. */
+.rd-pf-open-low,
+.rd-pf-open-high {
+  border-radius: 0;
+}
+.rd-pf-open-low::before,
+.rd-pf-open-high::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+.rd-pf-open-low::before {
+  left: -6px;
+  border-right: 6px solid currentColor;
+}
+.rd-pf-open-high::after {
+  right: -6px;
+  border-left: 6px solid currentColor;
+}
+.rd-pf-mk {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.rd-pf-mk:hover,
+.rd-pf-mk:focus-within {
+  z-index: 2;
+}
+.rd .rd-pf-mk .rd-evidence {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+}
+.rd .rd-pf-mk .rd-evidence:hover,
+.rd .rd-pf-mk .rd-evidence:focus-visible {
+  background: rgba(53, 80, 111, 0.12);
+}
+.rd-pf-axis {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--rd-ink3);
+  font-size: 11.5px;
+}
+.rd-pf-axis > span:nth-child(2) {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.rd-pf-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 6px;
+  margin: 0 -6px;
+}
+@media (min-width: 900px) {
+  .rd-pf-values {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  }
+}
+.rd-pf-val {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.rd .rd-pf-val .rd-evidence {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--rd-ink);
+  text-align: left;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.rd .rd-pf-val .rd-evidence:hover,
+.rd .rd-pf-val .rd-evidence:focus-visible {
+  background: var(--rd-hover);
+}
+.rd-pf-val-main {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 6px;
+  min-height: 44px;
+  padding: 4px 6px;
+}
+.rd-pf-val-main .rd-pf-icon {
+  grid-row: span 2;
+}
+.rd-pf-val-name {
+  overflow: hidden;
+  color: var(--rd-ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-pf-val-num {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-pf-val-num b {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--rd-line);
+  text-underline-offset: 2px;
+}
+.rd-pf-val-num span {
+  color: var(--rd-ink3);
+}
+.rd-pf-none .rd-pf-val-num {
+  color: var(--rd-ink3);
+}
+/* Advanced: the interval as published and the cost, under the value. */
+.rd-pf-val-more {
+  padding: 0 6px 2px 26px;
+  color: var(--rd-ink2);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.rd-pf-empty {
+  padding: 14px;
+  color: var(--rd-ink2);
+}

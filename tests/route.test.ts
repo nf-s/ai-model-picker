@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  allBenchmarks,
+  compareHref,
+  defaultProfiles,
+  home,
   lineHref,
   modelHref,
   parseRoute,
+  profileSlots,
   routeHref,
+  shortlistPinLimit,
 } from '../src/lib/route.ts';
 import { retiredNotice } from '../src/lib/job-rules.ts';
-import type { Route } from '../src/lib/route.ts';
+import type { ProfilesRoute, Route, ShortlistRoute } from '../src/lib/route.ts';
 
 test('old Papers links open the Data page at the line on removed papers', () => {
   for (const hash of [
@@ -33,15 +39,46 @@ test('old Papers links open the Data page at the line on removed papers', () => 
 });
 
 test('the benchmark directory and detail links are bookmarkable', () => {
-  const directory: Route = { view: 'benchmarks' };
-  assert.equal(routeHref(directory), '#/benchmarks');
-  assert.deepEqual(parseRoute(routeHref(directory)), directory);
+  assert.equal(routeHref(allBenchmarks), '#/benchmarks');
+  assert.deepEqual(parseRoute('#/benchmarks'), allBenchmarks);
   assert.deepEqual(parseRoute('#/benchmark/swe'), {
     view: 'benchmark',
     id: 'swe',
   });
   const detail: Route = { view: 'benchmark', id: 'test / benchmark?' };
   assert.deepEqual(parseRoute(routeHref(detail)), detail);
+});
+
+test('the Benchmarks table keeps its job, order, Local use and chosen models in the address', () => {
+  const table: Route = {
+    view: 'benchmarks',
+    job: 'code',
+    models: ['model-b', 'model-a'],
+    compare: true,
+    local: true,
+    sort: 'test-bench',
+  };
+  assert.equal(
+    routeHref(table),
+    '#/benchmarks?job=code&local=1&sort=test-bench&models=model-b%2Cmodel-a&compare=1',
+  );
+  assert.deepEqual(parseRoute(routeHref(table)), table);
+  for (const route of [
+    { ...allBenchmarks, job: 'code' },
+    { ...allBenchmarks, local: true },
+    { ...allBenchmarks, sort: 'test-bench' },
+    { ...allBenchmarks, models: ['model-a'] },
+    { ...allBenchmarks, models: ['model-a', 'model-b'], compare: true },
+  ] satisfies Route[])
+    assert.deepEqual(parseRoute(routeHref(route)), route);
+  // A model is listed once, and there is no side-by-side layout without one.
+  assert.deepEqual(parseRoute('#/benchmarks?models=a,b,a&compare=1'), {
+    ...allBenchmarks,
+    models: ['a', 'b'],
+    compare: true,
+  });
+  assert.deepEqual(parseRoute('#/benchmarks?compare=1'), allBenchmarks);
+  assert.equal(routeHref({ ...allBenchmarks, compare: true }), '#/benchmarks');
 });
 
 const model = (
@@ -106,26 +143,66 @@ test('old model, family and Discussion links land on the model or line page', ()
 test('an unknown model id stays in the route for the page to report', () => {
   assert.deepEqual(parseRoute('#/model/no-such-model'), model('no-such-model'));
   assert.deepEqual(parseRoute('#/switch/a/no-such-model?job=code'), {
-    view: 'switch',
-    a: 'a',
-    b: 'no-such-model',
+    ...allBenchmarks,
     job: 'code',
+    models: ['a', 'no-such-model'],
+    compare: true,
   });
 });
 
-test('Switch carries two model ids and the job', () => {
-  for (const route of [
-    { view: 'switch', a: null, b: null, job: null },
-    { view: 'switch', a: 'a', b: null, job: null },
-    { view: 'switch', a: null, b: 'b', job: null },
-    { view: 'switch', a: 'a', b: 'b', job: 'debug' },
-    { view: 'switch', a: 'x/y', b: 'z w', job: null },
-  ] satisfies Route[])
-    assert.deepEqual(parseRoute(routeHref(route)), route);
+test('old Switch addresses land on the Benchmarks table side by side', () => {
+  assert.deepEqual(parseRoute('#/switch'), allBenchmarks);
+  assert.deepEqual(parseRoute('#/switch/'), allBenchmarks);
+  assert.deepEqual(parseRoute('#/switch?job=code'), {
+    ...allBenchmarks,
+    job: 'code',
+  });
+  assert.deepEqual(parseRoute('#/switch/a'), {
+    ...allBenchmarks,
+    models: ['a'],
+    compare: true,
+  });
+  assert.deepEqual(parseRoute('#/switch/a/b?job=debug'), {
+    ...allBenchmarks,
+    job: 'debug',
+    models: ['a', 'b'],
+    compare: true,
+  });
+  assert.deepEqual(parseRoute('#/redesign/switch/a/b'), {
+    ...allBenchmarks,
+    models: ['a', 'b'],
+    compare: true,
+  });
+  assert.deepEqual(parseRoute('#/switch/x%2Fy/z%20w'), {
+    ...allBenchmarks,
+    models: ['x/y', 'z w'],
+    compare: true,
+  });
+  assert.deepEqual(parseRoute('#/switch/a/a'), {
+    ...allBenchmarks,
+    models: ['a'],
+    compare: true,
+  });
+});
+
+test('compareHref addresses two or more models side by side', () => {
   assert.equal(
-    routeHref({ view: 'switch', a: 'a', b: 'b', job: 'code' }),
-    '#/switch/a/b?job=code',
+    compareHref(['a', 'b'], 'code'),
+    '#/benchmarks?job=code&models=a%2Cb&compare=1',
   );
+  assert.equal(compareHref(['a', 'b']), '#/benchmarks?models=a%2Cb&compare=1');
+  assert.equal(compareHref([]), '#/benchmarks');
+  const cases: [string[], string | null][] = [
+    [['a', 'b'], null],
+    [['x/y', 'z w', 'c'], 'debug'],
+  ];
+  for (const [ids, job] of cases)
+    assert.deepEqual(parseRoute(compareHref(ids, job)), {
+      ...allBenchmarks,
+      job,
+      models: [...ids],
+      compare: true,
+    });
 });
 
 test('the account route carries a sign-in error code', () => {
@@ -159,10 +236,9 @@ test('People and person pages are bookmarkable; Expert articles lands on People'
   });
 });
 
-test('Brief is the home page and the job is in the address', () => {
-  assert.deepEqual(parseRoute(''), { view: 'brief', job: null });
-  assert.deepEqual(parseRoute('#/'), { view: 'brief', job: null });
+test('Brief has its job chooser at #/brief and the job in the address', () => {
   assert.deepEqual(parseRoute('#/brief'), { view: 'brief', job: null });
+  assert.deepEqual(parseRoute('#/brief/'), { view: 'brief', job: null });
   assert.deepEqual(parseRoute('#/brief/debug'), {
     view: 'brief',
     job: 'debug',
@@ -172,7 +248,7 @@ test('Brief is the home page and the job is in the address', () => {
     { view: 'brief', job: 'code' },
   ] satisfies Route[])
     assert.deepEqual(parseRoute(routeHref(route)), route);
-  assert.equal(routeHref({ view: 'brief', job: null }), '#/');
+  assert.equal(routeHref({ view: 'brief', job: null }), '#/brief');
   assert.equal(
     routeHref({ view: 'brief', job: 'interface' }),
     '#/brief/interface',
@@ -188,7 +264,7 @@ test('an unknown job id stays in the route for Brief to report', () => {
   });
 });
 
-test('old Board links land on Brief', () => {
+test('old Board links and unknown addresses land on the Shortlist', () => {
   for (const hash of [
     '',
     '#',
@@ -201,7 +277,8 @@ test('old Board links land on Brief', () => {
     '#/board',
     '#/board?x=1',
   ])
-    assert.deepEqual(parseRoute(hash), { view: 'brief', job: null }, hash);
+    assert.deepEqual(parseRoute(hash), home, hash);
+  assert.equal(routeHref(home), '#/');
   assert.deepEqual(parseRoute('#/redesign/model/model%3Aa'), model('a'));
 });
 
@@ -222,15 +299,19 @@ test('the search route carries the words and the job', () => {
 });
 
 test('every old address lands as the old-links table says', () => {
-  const brief: Route = { view: 'brief', job: null };
   const cases: [string, Route][] = [
-    // The Board, the redesign prefix and unknown addresses: Brief's chooser.
-    ['#/', brief],
-    ['#/board', brief],
-    ['#/redesign/board', brief],
-    ['#/redesign/', brief],
-    ['#/no-such-view', brief],
-    ['#/boards/x', brief],
+    // The Board, the redesign prefix and unknown addresses: the Shortlist.
+    ['#/', home],
+    ['#/board', home],
+    ['#/redesign/board', home],
+    ['#/redesign/', home],
+    ['#/no-such-view', home],
+    ['#/boards/x', home],
+    // Switch: the Benchmarks table with the two models side by side.
+    [
+      '#/switch/a/b?job=code',
+      { ...allBenchmarks, job: 'code', models: ['a', 'b'], compare: true },
+    ],
     // Model and family keys: the model or line page.
     ['#/model/model:gpt-6-2-sol', model('gpt-6-2-sol')],
     ['#/model/model%3Agpt-6-2-sol', model('gpt-6-2-sol')],
@@ -271,7 +352,7 @@ test('a brief can name the surface whose measure orders it', () => {
   assert.equal(routeHref(route), '#/brief/code?surface=chat-app');
   assert.deepEqual(parseRoute('#/brief/code?surface=chat-app'), route);
   // The chooser has no surface.
-  assert.deepEqual(parseRoute('#/?surface=chat-app'), {
+  assert.deepEqual(parseRoute('#/brief?surface=chat-app'), {
     view: 'brief',
     job: null,
   });
@@ -328,10 +409,15 @@ for (const [old, current] of oldJobs)
       ...retired,
     });
     assert.deepEqual(parseRoute(`#/switch/a/b?job=${old}`), {
-      view: 'switch',
-      a: 'a',
-      b: 'b',
+      ...allBenchmarks,
       job: current,
+      models: ['a', 'b'],
+      compare: true,
+      ...retired,
+    });
+    assert.deepEqual(parseRoute(`#/shortlist?job=${old}`), {
+      ...home,
+      job: current === null ? 'any' : current,
       ...retired,
     });
     if (current === null) assert.match(retiredNotice(old), /no job until/);
@@ -351,4 +437,198 @@ test('the notice says what became of a job that is no longer one', () => {
     '“Images and vision” was split into Read images, scans, audio or video and Make or edit images and video. Its records have no job until the next review.',
   );
   assert.equal(retiredNotice('code'), '');
+});
+
+const shortlist = (change: Partial<ShortlistRoute> = {}): ShortlistRoute => ({
+  ...home,
+  ...change,
+});
+
+test('the Shortlist with its defaults is the home address', () => {
+  assert.equal(routeHref(home), '#/');
+  assert.deepEqual(parseRoute('#/'), home);
+  assert.deepEqual(parseRoute('#/shortlist'), home);
+  assert.deepEqual(parseRoute('#/shortlist?'), home);
+  assert.deepEqual(home, {
+    view: 'shortlist',
+    job: null,
+    runs: 'any',
+    price: null,
+    current: true,
+    order: null,
+    pins: [],
+    compare: false,
+    shared: false,
+  });
+});
+
+test('each Shortlist answer is one parameter in the address', () => {
+  const cases: [Partial<ShortlistRoute>, string][] = [
+    [{ job: 'code' }, '#/shortlist?job=code'],
+    [{ job: 'any' }, '#/shortlist?job=any'],
+    [{ runs: 'local' }, '#/shortlist?runs=local'],
+    [{ runs: 'priced' }, '#/shortlist?runs=priced'],
+    [{ price: 1 }, '#/shortlist?price=1'],
+    [{ price: 5 }, '#/shortlist?price=5'],
+    [{ price: 15 }, '#/shortlist?price=15'],
+    [{ current: false }, '#/shortlist?current=0'],
+    [{ order: 'test-bench' }, '#/shortlist?order=test-bench'],
+    [{ pins: ['a'] }, '#/shortlist?pins=a'],
+    [{ pins: ['a', 'b'] }, '#/shortlist?pins=a%2Cb'],
+    [{ pins: ['a'], compare: true }, '#/shortlist?pins=a&compare=1'],
+    [{ shared: true }, '#/shortlist?shared=1'],
+  ];
+  for (const [change, href] of cases) {
+    const route = shortlist(change);
+    assert.equal(routeHref(route), href);
+    assert.deepEqual(parseRoute(href), route, href);
+    assert.deepEqual(parseRoute(routeHref(route)), route, href);
+  }
+  const all = shortlist({
+    job: 'code',
+    runs: 'local',
+    price: 5,
+    current: false,
+    order: 'test-bench',
+    pins: ['a', 'b'],
+    compare: true,
+    shared: true,
+  });
+  assert.equal(
+    routeHref(all),
+    '#/shortlist?job=code&runs=local&price=5&current=0&order=test-bench&pins=a%2Cb&compare=1&shared=1',
+  );
+  assert.deepEqual(parseRoute(routeHref(all)), all);
+  assert.deepEqual(parseRoute('#/shortlist?pins=a,b&compare=1'), {
+    ...home,
+    pins: ['a', 'b'],
+    compare: true,
+  });
+});
+
+test('Shortlist values that are not valid fall back to the defaults', () => {
+  for (const hash of [
+    '#/shortlist?runs=cloud',
+    '#/shortlist?runs=',
+    '#/shortlist?price=2',
+    '#/shortlist?price=abc',
+    '#/shortlist?price=',
+    '#/shortlist?current=1',
+    '#/shortlist?current=no',
+    '#/shortlist?order=',
+    '#/shortlist?pins=',
+    '#/shortlist?pins=,,',
+    '#/shortlist?compare=1',
+    '#/shortlist?compare=yes',
+    '#/shortlist?shared=0',
+    '#/shortlist?shared=true',
+    '#/shortlist?unknown=1',
+    '#/redesign/shortlist',
+  ])
+    assert.deepEqual(parseRoute(hash), home, hash);
+  assert.deepEqual(parseRoute('#/shortlist?pins=a&compare=2'), {
+    ...home,
+    pins: ['a'],
+  });
+});
+
+test('Shortlist pins are listed once and capped', () => {
+  assert.deepEqual(parseRoute('#/shortlist?pins=a,b,a,,b,c'), {
+    ...home,
+    pins: ['a', 'b', 'c'],
+  });
+  const ids = ['a', 'b', 'c', 'd', 'e', 'f'];
+  assert.equal(shortlistPinLimit, 4);
+  assert.deepEqual(parseRoute(`#/shortlist?pins=${ids.join(',')}`), {
+    ...home,
+    pins: ids.slice(0, shortlistPinLimit),
+  });
+  // Repeats do not use up the cap.
+  assert.deepEqual(parseRoute('#/shortlist?pins=a,a,a,b,c,d,e'), {
+    ...home,
+    pins: ['a', 'b', 'c', 'd'],
+  });
+  const pinned = shortlist({ pins: ['x/y', 'z w'], compare: true });
+  assert.deepEqual(parseRoute(routeHref(pinned)), pinned);
+});
+
+test('the Shortlist comparison needs a pinned model', () => {
+  assert.deepEqual(parseRoute('#/shortlist?compare=1'), home);
+  assert.deepEqual(parseRoute('#/shortlist?pins=&compare=1'), home);
+  assert.equal(routeHref(shortlist({ compare: true })), '#/');
+  assert.equal(
+    routeHref(shortlist({ compare: true, job: 'code' })),
+    '#/shortlist?job=code',
+  );
+});
+
+test('a Shortlist for an old job opens every job and names the old one', () => {
+  assert.deepEqual(parseRoute('#/shortlist?job=local'), {
+    ...home,
+    job: 'any',
+    retired: 'local',
+  });
+  assert.deepEqual(parseRoute('#/shortlist?job=images&runs=local&price=1'), {
+    ...home,
+    job: 'any',
+    runs: 'local',
+    price: 1,
+    retired: 'images',
+  });
+  // A job that was merged lands on the job that replaced it, with no notice.
+  assert.deepEqual(parseRoute('#/shortlist?job=coding'), {
+    ...home,
+    job: 'code',
+  });
+});
+
+const profiles = (slots: (string | null)[], shared = false): ProfilesRoute => ({
+  view: 'profiles',
+  slots,
+  shared,
+});
+
+test('Profiles holds models in slots, and an empty slot keeps its place', () => {
+  assert.equal(routeHref(defaultProfiles), '#/profiles');
+  assert.deepEqual(parseRoute('#/profiles'), defaultProfiles);
+  assert.deepEqual(defaultProfiles, profiles([]));
+  assert.deepEqual(
+    parseRoute('#/profiles?m=a,b,,d&shared=1'),
+    profiles(['a', 'b', null, 'd'], true),
+  );
+  assert.deepEqual(parseRoute('#/profiles?m=a'), profiles(['a']));
+  assert.deepEqual(parseRoute('#/profiles?m=,b'), profiles([null, 'b']));
+  assert.deepEqual(parseRoute('#/profiles?shared=1'), profiles([], true));
+  assert.deepEqual(parseRoute('#/profiles?shared=0'), profiles([]));
+  assert.deepEqual(parseRoute('#/redesign/profiles?m=a'), profiles(['a']));
+  assert.equal(
+    routeHref(profiles(['a', 'b', null, 'd'], true)),
+    '#/profiles?m=a%2Cb%2C%2Cd&shared=1',
+  );
+  assert.equal(routeHref(profiles([], true)), '#/profiles?shared=1');
+});
+
+test('Profiles slots are capped, a repeated model is dropped and trailing empty slots are not written', () => {
+  assert.equal(profileSlots, 5);
+  assert.deepEqual(
+    parseRoute('#/profiles?m=a,b,c,d,e,f,g'),
+    profiles(['a', 'b', 'c', 'd', 'e']),
+  );
+  assert.deepEqual(
+    parseRoute('#/profiles?m=a,b,a,b'),
+    profiles(['a', 'b', null, null]),
+  );
+  assert.deepEqual(parseRoute('#/profiles?m='), profiles([null]));
+  assert.equal(routeHref(profiles(['a', null, null])), '#/profiles?m=a');
+  assert.equal(routeHref(profiles([null, null])), '#/profiles');
+  assert.equal(routeHref(profiles([null, 'b', null])), '#/profiles?m=%2Cb');
+  for (const route of [
+    profiles([]),
+    profiles([], true),
+    profiles(['a']),
+    profiles(['a', null, 'c']),
+    profiles([null, 'b'], true),
+    profiles(['x/y', 'z w', 'c', 'd', 'e']),
+  ])
+    assert.deepEqual(parseRoute(routeHref(route)), route);
 });

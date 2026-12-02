@@ -186,6 +186,30 @@ p {
   color: var(--rd-accent);
   font-size: 11px;
 }
+/* Basic or Advanced: the pressed one is the mode shown. */
+.rd-mode {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rd-line);
+  border-radius: 7px;
+}
+.rd-mode button {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--rd-ink2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.rd-mode button[aria-pressed='true'] {
+  background: var(--rd-accent-soft);
+  color: var(--rd-ink);
+}
 /* Gives way before the navigation does: a part that no longer fits wraps
    below the single line and is clipped. */
 .rd-top-meta {
@@ -588,6 +612,18 @@ p {
   .rd-top nav {
     flex-basis: 100%;
     flex-wrap: wrap;
+  }
+  /* The mode sits beside the name; the navigation and the rest follow. */
+  .rd-top nav,
+  .rd-top-meta,
+  .rd a.rd-account-link {
+    order: 1;
+  }
+  .rd-mode {
+    margin-left: auto;
+  }
+  .rd-mode button {
+    padding: 6px 12px;
   }
   .rd-top-meta {
     margin-left: 0;

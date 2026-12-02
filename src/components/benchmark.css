@@ -1,3 +1,7 @@
+/* The table of models against benchmarks uses the full width. */
+.rd-page.rd-bm-wide {
+  max-width: none;
+}
 .rd-bm-nav {
   display: flex;
   flex-wrap: wrap;

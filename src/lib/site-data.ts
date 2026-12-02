@@ -9,6 +9,8 @@ import {
   writeStoredFilter,
 } from './model-filter';
 import type { FilterBar, Scope } from './model-filter';
+import { readStoredMode, writeStoredMode } from './mode';
+import type { Mode } from './mode';
 import {
   buildInsights,
   indexComments,
@@ -209,4 +211,14 @@ export function useModelFilter() {
     writeStoredFilter(browserStorage(), cleaned);
   }, []);
   return { filter, setFilter: change };
+}
+
+// Basic or Advanced, remembered in this browser when storage works.
+export function useMode() {
+  const [mode, setMode] = useState(() => readStoredMode(browserStorage()));
+  const change = useCallback((next: Mode) => {
+    setMode(next);
+    writeStoredMode(browserStorage(), next);
+  }, []);
+  return { mode, setMode: change };
 }

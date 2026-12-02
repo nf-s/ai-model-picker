@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { benchmarkKind, costUnit } from '../lib/brief';
 import { importedBenchmarkPage, importedIndex } from '../lib/benchmark-page';
 import type { ImportedBenchmarkPage } from '../lib/benchmark-page';
+import { useBriefData } from '../lib/core-client';
 import type { CoreData } from '../lib/core-client';
 import type { Core } from '../lib/core-schema';
 import { benchmarks, reports, results } from '../lib/data';
@@ -12,7 +13,7 @@ import type {
 } from '../lib/data';
 import type { Scope } from '../lib/model-filter';
 import { dollars, duration } from '../lib/metrics';
-import { modelHref, routeHref } from '../lib/route';
+import { allBenchmarks, modelHref, routeHref } from '../lib/route';
 import {
   benchmarkById,
   benchmarkLabel,
@@ -20,6 +21,8 @@ import {
   modelById,
   standing,
 } from '../lib/site-data';
+import BenchmarkMatrix from './BenchmarkMatrix';
+import type { MatrixRoute } from './BenchmarkMatrix';
 import { RankNote } from './ModelFilter';
 import { ModelTableInfo } from './ModelTableInfo';
 import Reports from './Reports';
@@ -28,68 +31,33 @@ import './benchmark.css';
 type Row = { result: BenchmarkResult; rank: number; best: boolean };
 
 const benchmarkHref = (id: string) => routeHref({ view: 'benchmark', id });
-const directoryHref = routeHref({ view: 'benchmarks' });
+const directoryHref = routeHref(allBenchmarks);
 
-export function BenchmarkDirectory({ coreData }: { coreData: CoreData }) {
-  const imported =
-    coreData.status === 'ready' ? importedIndex(coreData.core) : [];
-  const entries = [
-    ...benchmarks.map((benchmark) => ({
-      id: benchmark.id,
-      name: benchmark.name,
-      what: benchmark.description,
-      unit: benchmark.unit,
-      source: benchmark.source,
-    })),
-    ...imported.flatMap((group) =>
-      group.benchmarks.map((benchmark) => ({
-        ...benchmark,
-        source: group.name,
-      })),
-    ),
-  ];
+// Every model against every benchmark.
+export function BenchmarkDirectory({
+  route,
+  coreData,
+  scope,
+}: {
+  route: MatrixRoute;
+  coreData: CoreData;
+  scope: Scope;
+}) {
+  const data = useBriefData(coreData);
   return (
-    <div className="rd-page rd-bm">
+    <div className="rd-page rd-bm rd-bm-wide">
       <header className="rd-page-head">
         <h1>Benchmarks</h1>
       </header>
-      <div
-        className="rd-panel rd-bm-wrap"
-        role="region"
-        aria-label="Benchmark directory"
-        tabIndex={0}
-      >
-        <table className="rd-table rd-bm-table">
-          <thead>
-            <tr>
-              <th scope="col">Benchmark</th>
-              <th scope="col">Measures</th>
-              <th scope="col">Unit</th>
-              <th scope="col">Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((entry) => (
-              <tr key={entry.id}>
-                <th scope="row">
-                  <a href={benchmarkHref(entry.id)}>{entry.name}</a>
-                </th>
-                <td>{entry.what}</td>
-                <td>{entry.unit}</td>
-                <td>{entry.source}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {data && <BenchmarkMatrix data={data} route={route} scope={scope} />}
       {coreData.status === 'loading' && (
         <p className="rd-note" role="status">
-          Loading imported benchmarks…
+          Loading results and imported benchmarks…
         </p>
       )}
       {coreData.status === 'failed' && (
         <p className="rd-note" role="status">
-          The imported benchmarks could not be loaded.
+          The results and the imported benchmarks could not be loaded.
         </p>
       )}
     </div>

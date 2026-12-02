@@ -4,15 +4,17 @@ A reference for choosing an AI model for a job. It keeps three kinds of evidence
 
 The question it exists to answer is which model to use for a given job. [Goal](docs/goal.md) states what counts as an answer and what the project does not try to do.
 
-- **Brief** (home): choose one of 13 jobs. A brief names a first choice, a second and a lower-cost option, each with its reason, price and three bands of evidence (Measured, Named, Crowd), then the full ordered table. Only measured results set the order; the note above the cards says which benchmark sets it, or that the job has no measure.
+- **Shortlist** (home): choose a job and get one ordered list of exact models on that job's benchmark, narrowed by where the model runs, an output-price ceiling and current models only, each answer saying how many models it removed. Pin up to four and compare them on every benchmark. Its answers are kept in its own address.
+- **Profiles**: one strip per benchmark, each on its own scale, with every model with a result as a faint tick and up to five chosen models as coloured markers of distinct shapes.
+- **Basic and Advanced**: a control in the header. Basic, the default, shows Shortlist, Profiles and the App guide without the filter bar; Advanced adds the other views, the filter bar and the detail inside each page. The choice is kept in the browser.
+- **Brief** (Advanced): choose a job. A brief names a first choice, a second and a lower-cost option, each with its reason, price and three bands of evidence (Measured, Named, Crowd), then the full ordered table. Only measured results set the order; the note above the cards says which benchmark sets it, or that the job has no measure.
 - **Models**: the models and product lines within the filters. A model page shows its evidence by job, the three bands for the job chosen, stated preferences and themes from Hacker News, OpenRouter usage, and a thread reader for its comments. A product line's page holds the labels that name only the line.
-- **Switch**: two models compared on the job's benchmarks (whether their intervals overlap), price, cost per task and stated preferences between them.
 - **People**: practitioners' use records and method advice, a matrix of who reported on what, person pages and a trusted-people list. Behind sign-in: anonymous visitors see one line saying so.
 - **Search**: word search over measured records and Hacker News labels, grouped by band and job, within the filters; use records and method advice for granted accounts. It reads a static index, so a search downloads only the files for its words and the results shown. `npm run search -- <words>` searches the same records and the practitioners' quotes on this machine and prints JSON for coding agents; see [Search](docs/search.md).
-- **Benchmarks** lists published benchmarks, LMArena leaderboards and Epoch runs. Each name opens the full results with configurations, methodology, limits and attribution. Tables that name an exact model show its recorded API rates and expandable model details, including the context window and price source where available.
+- **Benchmarks** is one table of models against benchmarks: each model's best result on every benchmark, in the benchmark's own unit, with the rows ordered by any benchmark, a filter for models discussed in local use, and a side-by-side layout for the models chosen, which the Model page's "Compare with" also opens. Each benchmark name opens the full results with configurations, methodology, limits and attribution. Tables that name an exact model show its recorded API rates and expandable model details, including the context window and price source where available.
 - **App guide**: which selection to make in ChatGPT and Claude on their highest-usage plans for eight tasks, with alternatives, settings and sources. Each task links to its job's brief. The Coding agents mode adds 13 hand-checked practitioner findings and, for granted accounts, method advice.
 - **Data**: every source with its counts, dates and attribution; the limits; job coverage per source, in the whole build and within the filters, with the records that need reading until the next review; what each benchmark measures; how records get a job; the Hacker News collection status; licences; and a download of the public data.
-- **Filter bar** (under the header, on every view): job, providers and models, and on the full views period, sources, basis, setting, run, surface and current models only. Ranks stay overall ranks. Everything except the job is remembered in the browser and cleared in one click.
+- **Filter bar** (under the header, in Advanced, on every view except Shortlist and Profiles): job, providers and models, and on the full views period, sources, basis, setting, run, surface and current models only. Ranks stay overall ranks. Everything except the job is remembered in the browser and cleared in one click.
 
 Benchmarks, prices and the app guide were checked against their sources on **21 November 2026**, LMArena, Epoch AI runs and OpenRouter usage on **23 November 2026**. App labels are kept separate from API identities. Hacker News labels and practitioner records are assigned by a model and can be wrong; the app guide's recommendations are sourced starting points. None of it is a representative survey or a universal ranking.
 
@@ -42,7 +44,7 @@ npm run dev
 
 Open http://127.0.0.1:5186. `npm run records:build` writes `build/records/` (the records, the search index and, from `.local/people/`, the private named records), which the dev server serves. The dev launcher also starts a loopback-only local analysis controller, which serves the Hacker News comment index. On the loopback dev server the protected data (restricted benchmarks, named records, articles) is served from the local files without sign-in.
 
-Views are hash routes: `#/` (job chooser), `#/brief/<job>`, `#/model`, `#/model/<id>`, `#/model/line/<name>`, `#/switch/<a>/<b>`, `#/people`, `#/people/<name>`, `#/search/<words>`, `#/benchmarks`, `#/benchmark/<id>`, `#/apps`, `#/data` and `#/account`. Model, Switch, People and Search take `?job=<id>`. Old addresses of the removed Board, Discussion, Papers and Expert articles pages, and old job ids, land on their replacements; see [design notes](docs/design.md#removed-pages-and-old-links).
+Views are hash routes: `#/` and `#/shortlist?…` (Shortlist), `#/profiles`, `#/brief` (job chooser), `#/brief/<job>`, `#/model`, `#/model/<id>`, `#/model/line/<name>`, `#/people`, `#/people/<name>`, `#/search/<words>`, `#/benchmarks`, `#/benchmark/<id>`, `#/apps`, `#/data` and `#/account`. Model, People, Search and Benchmarks take `?job=<id>`; Benchmarks also keeps the row order, Local use and the models chosen in its address, and Shortlist and Profiles keep all their answers in theirs. The mode is not in the address: every address opens in either mode. Old addresses of the removed Board, Switch, Discussion, Papers and Expert articles pages, and old job ids, land on their replacements; see [design notes](docs/design.md#removed-pages-and-old-links).
 
 The [published app](https://ai-model-picker.pages.dev/) is a static build with a dated Hacker News snapshot, the records file and the search index; it loads comment text from the public HN API on demand. Pages Functions serve the protected data to granted accounts only. See [Cloudflare Pages deployment](docs/deployment.md) for the build and release procedure.
 
@@ -109,14 +111,17 @@ npm run format:check
 
 ## Structure
 
-- `src/App.tsx`, `src/lib/route.ts`: shell, navigation, hash routes and the old-address table.
+- `src/App.tsx`, `src/lib/route.ts`, `src/lib/mode.ts`: shell, navigation, the Basic and Advanced modes, hash routes and the old-address table.
+- `src/components/Shortlist.tsx`, `src/lib/shortlist.ts`: the Shortlist, its narrowing and ordering rules, and the comparison of pinned models.
+- `src/components/Profiles.tsx`, `src/lib/profiles.ts`: Profiles, its sets, strips and markers.
 - `src/components/FilterBar.tsx`, `ModelFilter.tsx`, `src/lib/model-filter.ts`, `src/lib/fields.ts`: the filter bar, the providers-and-models popover, the stored filters, and the setting, run and surface fields.
 - `src/components/Brief.tsx`, `src/lib/brief.ts`: the job chooser, a brief and its ordering rules.
 - `src/components/Bands.tsx`, `EvidenceDrawer.tsx`: the Measured, Named and Crowd bands, and the drawer every count opens.
-- `src/components/Model.tsx`, `src/lib/model-page.ts`, `src/components/Switch.tsx`, `src/lib/switch.ts`: model and product-line pages, and Switch.
+- `src/components/Model.tsx`, `src/lib/model-page.ts`: model and product-line pages.
 - `src/components/People.tsx`, `Named.tsx`, `src/lib/named.ts`, `src/lib/named-client.ts`: People, person pages, the Named band and loading the named records for granted accounts.
 - `src/components/Search.tsx`, `src/lib/search.ts`, `src/lib/search-static.ts`, `scripts/search_index.py`, `scripts/search.mjs`: the Search view, the shared ranking, the browser's index reader, the index build and the local command. See [Search](docs/search.md).
 - `src/components/Benchmark.tsx`, `Reports.tsx`, `src/lib/benchmark-page.ts`: one benchmark's results, and published reports.
+- `src/components/BenchmarkMatrix.tsx`, `src/lib/benchmark-matrix.ts`: the Benchmarks table of models against benchmarks and its side-by-side layout.
 - `src/components/AppGuide.tsx`, `PractitionerFindings.tsx`, `src/lib/guide.ts`, `src/lib/practitioner.ts`, `research/app-model-choices.json`, `research/practitioner-findings.json`: app selections, alternatives, their sources and the 13 hand-checked findings.
 - `src/components/DataPage.tsx`, `DataSources.tsx`, `src/lib/data-page.ts`, `src/lib/job-rules.ts`, `src/lib/download.ts`, `src/lib/hn-client.ts`: the Data page, its counts, the job rules as shown, the download and the collection status and controls.
 - `src/components/Account.tsx`, `src/lib/access.ts`, `src/lib/restricted.ts`, `src/lib/expert-articles.ts`: sign-in, access management and loading the protected data.

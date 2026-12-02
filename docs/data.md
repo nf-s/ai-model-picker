@@ -43,7 +43,7 @@ Detailed source notes: [benchmarks](../research/benchmarks.md), [pricing](../res
 
 ## Shared records and the job list
 
-Brief, Model, Switch, People, Search and the Data page all read these records. Every source becomes the same record, defined twice with the same rules: `src/lib/records.ts` (Zod) and `scripts/records_schema.py` (for the build). `tests/records.test.ts` checks that both accept and reject the same fixtures in `tests/fixtures/`.
+Shortlist, Profiles, Brief, Model, Benchmarks, People, Search and the Data page all read these records. Every source becomes the same record, defined twice with the same rules: `src/lib/records.ts` (Zod) and `scripts/records_schema.py` (for the build). `tests/records.test.ts` checks that both accept and reject the same fixtures in `tests/fixtures/`.
 
 | Field                            | Meaning                                                                                                                                                                                                                                                                                                         |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

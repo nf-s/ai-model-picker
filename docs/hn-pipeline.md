@@ -181,7 +181,7 @@ A comment whose scrubbed text is only the mark for a removed link leaves the mod
 
 `GET /api/hn/comments` reads the served run's comments inside its saved date range. It lists a comment only if it has at least one valid assessment, so queued, failed and no-opinion comments are not shown. It accepts model/family and sentiment filters and paginates by descending item ID.
 
-`GET /api/hn/index` returns the metadata for every listed comment in one response, with no comment text: item ID, timestamp and valid assessments. It takes no parameters. The evidence drawer, the thread reader under a model's Crowd band and the Data page's Crowd counts within the filters read it, and only when asked; Brief, Model, Switch and the App guide count labels from `core.json`, which the records build writes from the same checkpoint. The published build reads the same shape from the exported comment index.
+`GET /api/hn/index` returns the metadata for every listed comment in one response, with no comment text: item ID, timestamp and valid assessments. It takes no parameters. The evidence drawer, the thread reader under a model's Crowd band and the Data page's Crowd counts within the filters read it, and only when asked; Brief, Model, the App guide and the Local use rule of Shortlist, Profiles and Benchmarks count labels from `core.json`, which the records build writes from the same checkpoint. The published build reads the same shape from the exported comment index.
 
 Both endpoints and the export add optional fields for reviews made by `hn-thread-v1`; data from the previous analysis keeps its shape, except that `story` and `parent` appear once `context` has filled them in.
 

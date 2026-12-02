@@ -11,41 +11,54 @@ import Model from './components/Model';
 import { OutsideFilter } from './components/ModelFilter';
 import { NamedContext, useNamedView } from './components/Named';
 import People from './components/People';
+import Profiles from './components/Profiles';
 import Search from './components/Search';
-import Switch from './components/Switch';
+import Shortlist from './components/Shortlist';
 import type { Access } from './lib/access';
 import { useCoreData } from './lib/core-client';
 import { checkedAt, models } from './lib/data';
 import { formatHnRange, useHnPipeline } from './lib/hn-client';
 import { hnPublished } from './lib/hn-published';
-import { createScope } from './lib/model-filter';
+import { createScope, defaultFilterBar } from './lib/model-filter';
 import type { ModelFilter } from './lib/model-filter';
+import { modeLabels, modes } from './lib/mode';
 import { retiredNotice } from './lib/job-rules';
-import { parseRoute, routeHref, useHash } from './lib/route';
+import {
+  allBenchmarks,
+  defaultProfiles,
+  home,
+  parseRoute,
+  routeHref,
+  useHash,
+} from './lib/route';
 import type { ModelTarget, Route } from './lib/route';
 import {
   benchmarkById,
   modelById,
   useHnData,
+  useMode,
   useModelFilter,
 } from './lib/site-data';
 
 type View = Route['view'];
-// The Board left for Brief; its old address opens Brief. Discussion left for
-// the thread reader under each model's Crowd band; its links open the model
-// page. Expert articles moved onto person pages; their old address opens
-// People.
-const views: { route: Route; label: string; also?: View }[] = [
+// Basic lists the pages marked `basic`; Advanced lists them all. Every
+// address opens in either mode. The Board and Switch left the app: the
+// Board's address opens the home page and Switch's the Benchmarks table.
+// Discussion left for the thread reader under each model's Crowd band; its
+// links open the model page. Expert articles moved onto person pages; their
+// old address opens People.
+const views: { route: Route; label: string; also?: View; basic?: true }[] = [
+  { route: home, label: 'Shortlist', basic: true },
+  { route: defaultProfiles, label: 'Profiles', basic: true },
+  { route: allBenchmarks, label: 'Benchmarks', also: 'benchmark' },
   { route: { view: 'brief', job: null }, label: 'Brief' },
   {
     route: { view: 'model', target: null, job: null, comments: false },
     label: 'Models',
   },
-  { route: { view: 'benchmarks' }, label: 'Benchmarks', also: 'benchmark' },
-  { route: { view: 'switch', a: null, b: null, job: null }, label: 'Switch' },
   { route: { view: 'people', name: null, job: null }, label: 'People' },
   { route: { view: 'search', words: '', job: null }, label: 'Search' },
-  { route: { view: 'apps' }, label: 'App guide' },
+  { route: { view: 'apps' }, label: 'App guide', basic: true },
   { route: { view: 'data', section: null }, label: 'Data' },
 ];
 
@@ -62,7 +75,14 @@ export default function App({ access }: { access: Access }) {
   const route = parseRoute(hash);
   const location = routeHref(route);
   const pipeline = useHnPipeline();
-  const { filter, setFilter } = useModelFilter();
+  const { mode, setMode } = useMode();
+  const stored = useModelFilter();
+  // Basic has no filter bar, so nothing a viewer cannot see filters a page.
+  // Shortlist and Profiles keep their own answers in the address.
+  const filter = mode === 'basic' ? defaultFilterBar : stored.filter;
+  const setFilter = stored.setFilter;
+  const ownFilters = route.view === 'shortlist' || route.view === 'profiles';
+  const shown = views.filter((view) => mode === 'advanced' || view.basic);
   const coreData = useCoreData();
   const core = coreData.status === 'ready' ? coreData.core : null;
   // Named records are requested only with a session (or on the dev server).
@@ -105,28 +125,37 @@ export default function App({ access }: { access: Access }) {
           : route.view === 'account'
             ? 'Account'
             : (views.find((view) => view.route.view === route.view)?.label ??
-              'Brief');
-  // Model, Switch, People and Search keep the job in their own address;
+              'Shortlist');
+  // Model, People, Search and Benchmarks keep the job in their own address;
   // elsewhere choosing a job opens its brief.
   const jobHref = (job: string | null) =>
     route.view === 'model' ||
-    route.view === 'switch' ||
     route.view === 'people' ||
-    route.view === 'search'
+    route.view === 'search' ||
+    route.view === 'benchmarks'
       ? routeHref({ ...route, job })
       : routeHref({ view: 'brief', job });
   const full =
     route.view === 'brief' ||
     route.view === 'model' ||
-    route.view === 'switch' ||
     route.view === 'people' ||
     route.view === 'search' ||
     route.view === 'data';
 
   // A new page starts at the top; opening or closing the thread reader on the
-  // same page does not move it.
+  // same page does not move it, nor does choosing models, the row order or
+  // Local use in the Benchmarks table, nor any answer on Shortlist or
+  // Profiles.
   const page = routeHref(
-    route.view === 'model' ? { ...route, comments: false } : route,
+    route.view === 'model'
+      ? { ...route, comments: false }
+      : route.view === 'benchmarks'
+        ? { ...route, models: [], local: false, sort: null }
+        : route.view === 'shortlist'
+          ? home
+          : route.view === 'profiles'
+            ? defaultProfiles
+            : route,
   );
   useEffect(() => {
     // An old Papers link opens the Data page at the line on removed papers.
@@ -156,14 +185,11 @@ export default function App({ access }: { access: Access }) {
             Skip to content
           </a>
           <header className="rd-top">
-            <a
-              className="rd-brand"
-              href={routeHref({ view: 'brief', job: null })}
-            >
+            <a className="rd-brand" href={routeHref(home)}>
               Model picker
             </a>
             <nav aria-label="Main">
-              {views.map((view) => (
+              {shown.map((view) => (
                 <a
                   key={view.label}
                   href={routeHref(view.route)}
@@ -181,8 +207,20 @@ export default function App({ access }: { access: Access }) {
                 </a>
               ))}
             </nav>
+            <div className="rd-mode" role="group" aria-label="Mode">
+              {modes.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={mode === value}
+                  onClick={() => setMode(value)}
+                >
+                  {modeLabels[value]}
+                </button>
+              ))}
+            </div>
             <p className="rd-top-meta">
-              {core && (
+              {core && mode === 'advanced' && (
                 <span>
                   HN{' '}
                   {formatHnRange(
@@ -204,24 +242,26 @@ export default function App({ access }: { access: Access }) {
               </a>
             )}
           </header>
-          <FilterBar
-            filter={filter}
-            onChange={setFilter}
-            jobs={core ? core.jobs.list : null}
-            job={
-              route.view === 'brief' ||
-              route.view === 'model' ||
-              route.view === 'switch' ||
-              route.view === 'people' ||
-              route.view === 'search'
-                ? route.job
-                : null
-            }
-            jobHref={jobHref}
-            full={full}
-            named={named.state.status === 'ready'}
-            end={core ? core.sources.hn.endAt.slice(0, 10) : null}
-          />
+          {mode === 'advanced' && !ownFilters && (
+            <FilterBar
+              filter={filter}
+              onChange={setFilter}
+              jobs={core ? core.jobs.list : null}
+              job={
+                route.view === 'brief' ||
+                route.view === 'model' ||
+                route.view === 'people' ||
+                route.view === 'search' ||
+                route.view === 'benchmarks'
+                  ? route.job
+                  : null
+              }
+              jobHref={jobHref}
+              full={full}
+              named={named.state.status === 'ready'}
+              end={core ? core.sources.hn.endAt.slice(0, 10) : null}
+            />
+          )}
           {hn.status === 'failed' && (
             <p className="rd-alert" role="alert">
               The comment index could not be loaded.{' '}
@@ -247,6 +287,12 @@ export default function App({ access }: { access: Access }) {
             />
           )}
           <main id="content" className="rd-main" tabIndex={-1}>
+            {route.view === 'shortlist' && (
+              <Shortlist route={route} coreData={coreData} mode={mode} />
+            )}
+            {route.view === 'profiles' && (
+              <Profiles route={route} coreData={coreData} mode={mode} />
+            )}
             {route.view === 'brief' && (
               <Brief
                 job={route.job}
@@ -266,16 +312,12 @@ export default function App({ access }: { access: Access }) {
                 scope={scope}
               />
             )}
-            {route.view === 'switch' && (
-              <Switch
+            {route.view === 'benchmarks' && (
+              <BenchmarkDirectory
                 route={route}
                 coreData={coreData}
-                filter={filter}
                 scope={scope}
               />
-            )}
-            {route.view === 'benchmarks' && (
-              <BenchmarkDirectory coreData={coreData} />
             )}
             {route.view === 'benchmark' && (
               <Benchmark

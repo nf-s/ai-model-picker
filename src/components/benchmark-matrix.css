@@ -1,0 +1,222 @@
+/* Models against benchmarks. The table scrolls inside its own box with the
+   headings and the first column held in place. */
+.rd-mx {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+}
+.rd-mx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rd-mx > .rd-note {
+  max-width: 110ch;
+}
+.rd-mx-wrap {
+  max-height: calc(100dvh - 96px);
+  margin: 0 -14px;
+  overflow: auto;
+  border-top: 1px solid var(--rd-line);
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-mx-wrap:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: -2px;
+}
+.rd-table.rd-mx-table {
+  width: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.rd-mx-table th,
+.rd-mx-table td {
+  padding: 6px 10px;
+  background: var(--rd-panel);
+}
+.rd-mx-table tbody tr:hover > * {
+  background: var(--rd-hover);
+}
+.rd-mx-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.rd-mx-table thead th {
+  border-bottom-color: var(--rd-line);
+  vertical-align: bottom;
+  white-space: normal;
+}
+.rd-mx-table .rd-mx-corner,
+.rd-mx-table .rd-mx-model {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 216px;
+  min-width: 216px;
+  max-width: 216px;
+  border-right: 1px solid var(--rd-line);
+  overflow-wrap: anywhere;
+}
+.rd-mx-table .rd-mx-model {
+  color: var(--rd-ink);
+}
+.rd-mx-pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rd-mx-pick > div {
+  min-width: 0;
+}
+.rd-mx-model label {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -2px 0 0 -4px;
+}
+.rd-mx-model input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--rd-accent);
+}
+.rd-mx-model a {
+  font-weight: 600;
+}
+.rd-mx-table .rd-mx-group {
+  border-left: 1px solid var(--rd-line);
+  color: var(--rd-ink2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+/* A group's label never widens its columns: it wraps inside them, and stays
+   beside the model column while a wide group scrolls sideways. */
+.rd-mx-group > div {
+  width: 0;
+  min-width: 100%;
+}
+.rd-mx-group span {
+  position: sticky;
+  left: 226px;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rd-mx-table .rd-mx-head {
+  width: 96px;
+  min-width: 96px;
+  max-width: 96px;
+  font-size: 11.5px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.rd-mx-head .rd-note {
+  font-size: 11px;
+  font-weight: 400;
+}
+.rd-mx-sort {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  margin-top: 3px;
+  border: 1px solid var(--rd-line);
+  border-radius: 5px;
+  color: var(--rd-ink3);
+}
+.rd-mx-sort:hover {
+  background: var(--rd-hover);
+}
+.rd-mx-sort[aria-pressed='true'] {
+  border-color: var(--rd-accent);
+  background: var(--rd-accent-soft);
+  color: var(--rd-ink);
+}
+.rd-mx-table td .rd-evidence {
+  text-align: right;
+}
+.rd-mx-table td .rd-note {
+  font-size: 11px;
+}
+.rd-mx-compare .rd-mx-head {
+  width: 104px;
+  min-width: 104px;
+  max-width: 104px;
+}
+.rd-mx-compare .rd-mx-group-row th {
+  padding: 0;
+  border-bottom-color: var(--rd-line);
+  background: var(--rd-bg);
+}
+/* The label stays in view while the models scroll sideways. */
+.rd-mx-group-row span {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  padding: 5px 10px;
+  color: var(--rd-ink2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.rd-mx-picked {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -14px -12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--rd-line);
+  border-radius: 0 0 8px 8px;
+  background: var(--rd-panel);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .rd-mx-table th,
+  .rd-mx-table td {
+    padding: 6px 8px;
+  }
+  .rd-mx-table .rd-mx-corner,
+  .rd-mx-table .rd-mx-model {
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+    font-size: 12.5px;
+  }
+  .rd-mx-group span {
+    left: 136px;
+  }
+  .rd-mx-pick {
+    gap: 4px;
+  }
+  /* A phone has room for the model and three benchmarks; the prices are in
+     the side-by-side layout and on the model's page. */
+  .rd-mx-table .rd-mx-price,
+  .rd-mx-model .rd-mx-count {
+    display: none;
+  }
+  .rd-mx-table .rd-mx-head {
+    width: 78px;
+    min-width: 78px;
+    max-width: 78px;
+  }
+  /* Three models fit beside the benchmark names. */
+  .rd-mx-compare .rd-mx-corner,
+  .rd-mx-compare .rd-mx-model {
+    width: 116px;
+    min-width: 116px;
+    max-width: 116px;
+  }
+  .rd-mx-compare .rd-mx-head {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+  }
+}
