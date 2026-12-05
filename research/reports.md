@@ -1,6 +1,6 @@
 # Evidence snapshot
 
-Retrieved 21 November 2026. `reports.json` contains 15 cited reports and 16 source entries. `creative-benchmarks.json` contains 10 numeric rows from one benchmark. All source links are primary publisher pages; no fabricated reports, quotations, star ratings or sentiment totals are included.
+Retrieved 5 December 2026. `reports.json` contained 16 cited reports and 18 source entries. `creative-benchmarks.json` contained 11 numeric rows from one benchmark. All source links are primary publisher pages.
 
 ## Interpretation and integration
 
@@ -14,11 +14,13 @@ Retrieved 21 November 2026. `reports.json` contains 15 cited reports and 16 sour
 
 ## Numeric benchmark coverage
 
-| Dataset                                                             | Rows | Snapshot                                     | Selection                               |
-| ------------------------------------------------------------------- | ---: | -------------------------------------------- | --------------------------------------- |
-| [Plato Web Clone Bench](https://plato.so/research/web-clone-bench/) |   10 | Retrieved 21 Nov 2026; page dated 5 Oct 2026 | Source's best-effort row for each model |
+| Dataset                                                             | Rows | Snapshot                                    | Selection                                                                                                |
+| ------------------------------------------------------------------- | ---: | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [Plato Web Clone Bench](https://plato.so/research/web-clone-bench/) |   11 | Retrieved 5 Dec 2026; page dated 5 Oct 2026 | Highest-scoring effort for all ten models, plus Fable 5.2 Low, the configuration cited by the App guide. |
 
-The results table was unchanged from the 16 November check. Durations are shown rounded to minutes and stored in seconds.
+The source reports Fable 5.2 Max at 65.8%, $1,585.74 and 6 hours 39 minutes per run, and Low at 62%, $523.65 and 6 hours 7 minutes. Durations are shown rounded to minutes and stored in seconds. Max was appended to preserve the App guide's link to Low and existing result IDs.
+
+The 3 December Contra report records a later round of the Frontier Design Benchmark and has its own entry. The November report keeps its dated results.
 
 ## Access and limitations
 

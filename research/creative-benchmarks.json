@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "benchmarks": [
     {
       "id": "plato-web-clone-bench",
@@ -8,13 +8,13 @@
       "unit": "%",
       "url": "https://plato.so/research/web-clone-bench/",
       "description": "Visual and functional web-app replication.",
-      "methodology": "Nine apps; vendor harnesses; eight-hour ceiling. Best effort differs by model; durations rounded to minutes.",
+      "methodology": "Nine apps, vendor harnesses and an eight-hour ceiling. Includes each model's highest full score and the Fable 5.2 Low result cited by the App guide. Durations rounded to minutes.",
       "results": [
         {
           "modelName": "Claude Fable 5.2",
           "score": 62,
           "configuration": "low",
-          "costUsd": 430.79,
+          "costUsd": 523.65,
           "timeSeconds": 22020
         },
         {
@@ -79,6 +79,13 @@
           "configuration": "medium",
           "costUsd": 2.01,
           "timeSeconds": 1020
+        },
+        {
+          "modelName": "Claude Fable 5.2",
+          "score": 65.8,
+          "configuration": "max",
+          "costUsd": 1585.74,
+          "timeSeconds": 23940
         }
       ],
       "costMethod": "Source-reported mean USD per app-cloning run across nine app tasks; billing components are not itemized.",

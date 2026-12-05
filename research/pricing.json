@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "currency": "USD",
   "priceUnit": "per 1 million tokens",
   "scope": "Standard public provider API text-token pricing at short context; DeepSeek peak rates. Not subscription pricing or measured task cost.",
@@ -245,44 +245,32 @@
       "name": "Gemini 4 Carbon",
       "provider": "Google",
       "apiId": "gemini-4-carbon",
-      "inputUsdPerMillion": 2,
-      "outputUsdPerMillion": 10,
-      "cachedInputUsdPerMillion": 0.1,
+      "inputUsdPerMillion": 4,
+      "outputUsdPerMillion": 20,
+      "cachedInputUsdPerMillion": 0.2,
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
-      "pricingNotes": "Promotional standard pricing through 30 Nov 2026; $4 input/$20 output from 1 Dec. Thinking billed; implicit caching only.",
+      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
       "description": "Provider positions Carbon for complex reasoning and software engineering.",
       "status": "current",
-      "contextType": "unified",
-      "nextPricing": {
-        "effectiveFrom": "2026-12-01",
-        "inputUsdPerMillion": 4,
-        "outputUsdPerMillion": 20,
-        "cachedInputUsdPerMillion": 0.2
-      }
+      "contextType": "unified"
     },
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
       "provider": "Google",
       "apiId": "gemini-4-argon",
-      "inputUsdPerMillion": 2,
-      "outputUsdPerMillion": 10,
-      "cachedInputUsdPerMillion": 0.1,
+      "inputUsdPerMillion": 4,
+      "outputUsdPerMillion": 20,
+      "cachedInputUsdPerMillion": 0.2,
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-argon",
-      "pricingNotes": "Promotional standard pricing through 30 Nov 2026; $4 input/$20 output from 1 Dec. Thinking billed; implicit caching only.",
-      "description": "Provider positions Argon as a more efficient Gemini 4 reasoning model.",
-      "status": "current",
-      "contextType": "unified",
-      "nextPricing": {
-        "effectiveFrom": "2026-12-01",
-        "inputUsdPerMillion": 4,
-        "outputUsdPerMillion": 20,
-        "cachedInputUsdPerMillion": 0.2
-      }
+      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
+      "description": "Deprecated Gemini 4 reasoning model. Requests automatically route to Gemini 4 Carbon at Carbon rates from 15 Dec 2026.",
+      "status": "previous",
+      "contextType": "unified"
     },
     {
       "id": "gemini-4-neon",
@@ -505,7 +493,7 @@
       "kind": "Official pricing",
       "coverage": "Paid standard token rates, promotional periods, context tiers and grounding charges.",
       "access": "Public documentation",
-      "limitations": "Carbon and Argon prices change on 1 Dec 2026. Thinking tokens are billed as output; free and Contributor tiers differ."
+      "limitations": "Thinking tokens are billed as output. Free and Contributor tiers differ. Argon requests route to Carbon at Carbon rates from 15 Dec 2026."
     },
     {
       "name": "DeepSeek models and pricing",
@@ -517,11 +505,11 @@
     },
     {
       "name": "xAI API pricing",
-      "url": "https://docs.x.ai/developers/pricing",
+      "url": "https://docs.grok.com/developers/pricing",
       "kind": "Official pricing",
       "coverage": "Grok standard, long-context and regional token rates.",
       "access": "Public documentation",
-      "limitations": "Pricing table and model pages apply long-context rates once the prompt reaches 200K (≥200K); release notes and regional text say above 200K. This dataset follows the pricing table. Grok Build 0.1 was no longer listed on 21 Nov 2026."
+      "limitations": "The pricing table applies long-context rates from 200,000 input tokens, including the threshold. Grok Build 0.1 was last listed in the 16 November 2026 price check."
     }
   ]
 }

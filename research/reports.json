@@ -1,15 +1,56 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "reports": [
+    {
+      "id": "contra-frontier-design-december",
+      "title": "Website design preferences varied by brief",
+      "sourceName": "Contra Labs",
+      "url": "https://contralabs.com/research/which-ai-model-should-build-your-website",
+      "category": "design",
+      "evidenceType": "human-preference",
+      "modelNames": [
+        "GPT-6.2 Astra",
+        "Claude Fable 5.2",
+        "Claude Opus 5.5",
+        "GPT-6.1 Sol",
+        "Claude Sonnet 5.5",
+        "Kimi K3.1 Pro"
+      ],
+      "configuration": "22 models built working sites from 33 client briefs in agent harnesses. Fifty professional designers compared sites blind.",
+      "summary": "GPT-6.2 Astra led AI models on overall designer preference. Across 12 featured briefs, six different models led on at least one. Claude Opus 5.5 won 24 of 27 votes on a bike repair app, and GPT-6.1 Sol won 20 of 23 on a listings catalogue.",
+      "limitation": "The 95% intervals for Astra and human reference designs overlapped. A model had 10 to 39 votes on an individual brief.",
+      "publishedAt": "2026-12-03",
+      "metrics": [
+        {
+          "label": "Expert preference votes",
+          "value": 5454,
+          "unit": "votes"
+        },
+        {
+          "label": "GPT-6.2 Astra preference rating",
+          "value": 1757,
+          "unit": "Bradley–Terry Elo"
+        },
+        {
+          "label": "Human reference designs preference rating",
+          "value": 1746,
+          "unit": "Bradley–Terry Elo"
+        },
+        {
+          "label": "Claude Fable 5.2 preference rating",
+          "value": 1718,
+          "unit": "Bradley–Terry Elo"
+        }
+      ]
+    },
     {
       "id": "contra-astra-landing-pages",
       "title": "Astra: strong mockups and working user flows",
       "sourceName": "Contra Labs",
-      "url": "https://contralabs.com/research",
+      "url": "https://contralabs.com/research/updates/gpt-6-astra-fastest-frontier-model",
       "category": "design",
       "evidenceType": "human-preference",
       "modelNames": ["GPT-6 Astra", "GPT-5.6 Sol", "Claude Fable 5.1"],
-      "configuration": "GPT-6 Astra at medium thinking effort",
       "summary": "Astra placed second overall and led mockups. Reviewers found complete shopping interactions, but flagged small text and unintended changes during refinement.",
       "limitation": "A staged landing-page study; visual preference and functional completeness are separate outcomes.",
       "publishedAt": "2026-09-14",
@@ -18,11 +59,6 @@
           "label": "Astra mockup rating",
           "value": 1662,
           "unit": "Bradley–Terry Elo"
-        },
-        {
-          "label": "Mockup comparisons retained",
-          "value": 208,
-          "unit": "comparisons"
         }
       ]
     },
@@ -239,6 +275,7 @@
       "modelNames": ["GPT-6.1 Sol", "GPT-6 Astra"],
       "configuration": "max effort; vendor harnesses",
       "summary": "Sol scored 12.6% at $25.35/run; Astra scored 17.5% at $207.27/run.",
+      "publishedAt": "2026-10-05",
       "limitation": "Nine apps; partial replication, unequal spend.",
       "costUsd": 25.35,
       "costType": "reported-run-cost",
@@ -469,6 +506,22 @@
     }
   ],
   "sources": [
+    {
+      "name": "Contra Labs Frontier Design Benchmark December report",
+      "url": "https://contralabs.com/research/which-ai-model-should-build-your-website",
+      "kind": "professional critique",
+      "coverage": "Blind designer preference across 22 models and human reference websites.",
+      "access": "Public research page",
+      "limitations": "Single-brief results use relatively few votes per model."
+    },
+    {
+      "name": "Contra Labs GPT-6 Astra model update",
+      "url": "https://contralabs.com/research/updates/gpt-6-astra-fastest-frontier-model",
+      "kind": "professional critique",
+      "coverage": "GPT-6 Astra performance across landing-page design stages.",
+      "access": "Public research page",
+      "limitations": "A staged landing-page study."
+    },
     {
       "name": "Contra Labs research",
       "url": "https://contralabs.com/research",

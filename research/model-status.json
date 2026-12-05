@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "scope": "Status of models without an API price record; priced models take theirs from pricing.json. previous: a newer model of the same line exists in the data or the provider names a replacement. preview: named as a preview and not replaced. current: the newest of its line in the data. Models not listed have no status, because the data does not settle it.",
   "models": [
     {
@@ -309,8 +309,23 @@
     },
     {
       "name": "GLM-5.3",
+      "status": "previous",
+      "reason": "Replaced by GLM-5.4."
+    },
+    {
+      "name": "GLM-5.4",
       "status": "current",
       "reason": "No newer model of this line in the data."
+    },
+    {
+      "name": "Amazon Ergo 1.0",
+      "status": "current",
+      "reason": "No newer model of this line in the data."
+    },
+    {
+      "name": "Inkling 2 Mini",
+      "status": "current",
+      "reason": "No newer Mini model in the data."
     },
     {
       "name": "GLM-5.3-Flash",

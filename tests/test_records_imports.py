@@ -98,11 +98,10 @@ class TestLmarenaImport(Folder):
 
     def test_sample_results(self):
         data, counts, unmatched = self.convert()
-        self.assertEqual(counts, {'webdev/overall': (4, 1), 'agent/overall': (3, 3), 'text_style_control/math': (4, 2)})
+        self.assertEqual(counts, {'webdev/overall': (4, 2), 'agent/overall': (3, 3), 'text_style_control/math': (4, 3)})
         self.assertEqual(
             sorted(unmatched),
-            ['Claude Opus 4.8', 'DeepSeek-V4.1-Flash-20260910 (Max)', 'GPT-5.3-Codex (Codex Harness) (listed 2 times on webdev/overall)',
-             'GPT-5.6 Sol (xHigh, Codex Harness)'],
+            ['DeepSeek-V4.1-Flash-20260910 (Max)', 'GPT-5.3-Codex (Codex Harness) (listed 2 times on webdev/overall)'],
         )
         results = {(r['leaderboard'], r['model']): r for r in data['results']}
         self.assertEqual(results['text_style_control/math', 'GPT-6.2 Sol (Max)'], {
@@ -313,7 +312,7 @@ class TestOpenrouterRoutes(unittest.TestCase):
 class TestOpenrouterImport(Folder):
     def test_sample_usage(self):
         data, counts, unmatched = import_openrouter.convert(FIXTURES / 'openrouter', OPENROUTER_ALIASES)
-        self.assertEqual(counts, {'rankings-daily (30 days)': (120, 90), 'classifications/task (7 days)': (87, 65)})
+        self.assertEqual(counts, {'rankings-daily (30 days)': (120, 90), 'classifications/task (7 days)': (87, 68)})
         self.assertIn('deepseek/deepseek-v4.1-flash-20260910', unmatched)
         self.assertNotIn('other', unmatched)
         tokens = data['tokens30d']
@@ -483,7 +482,7 @@ class TestOpenrouterKey(Folder):
                 self.assertEqual(
                     str(raised.exception),
                     'OpenRouter import stopped: OPENROUTER_API_KEY is not set. '
-                    'Run the command in your own terminal with the key in that variable.',
+                    'Follow the OpenRouter usage step in docs/updating.md.',
                 )
                 opened.assert_not_called()
                 self.assertFalse((self.root / 'imports').exists())
@@ -492,7 +491,7 @@ class TestOpenrouterKey(Folder):
     def test_from_a_download_needs_no_key(self):
         with self.environment():
             printed = self.run_main('--from', str(FIXTURES / 'openrouter'), '--out', str(self.root / 'openrouter-usage.json'))
-        self.assertIn('155 results', printed)
+        self.assertIn('158 results', printed)
 
 
 # ---- Shared steps ------------------------------------------------------------------------
@@ -563,7 +562,7 @@ class TestNoNewModels(Folder):
         lmarena_out, epoch_out = self.root / 'lmarena.json', self.root / 'epoch-runs.json'
         with patch.object(import_lmarena, 'LEADERBOARDS', SAMPLE_BOARDS):
             printed = self.run_main(import_lmarena, '--from', str(FIXTURES / 'lmarena'), '--out', str(lmarena_out))
-        self.assertIn('6 results', printed)
+        self.assertIn('8 results', printed)
         self.assertIn('DeepSeek-V4.1-Flash-20260910 (Max)', printed)
         with patch.object(import_epoch, 'FILES', SAMPLE_FILES):
             printed = self.run_main(import_epoch, '--from', str(epoch_zip(self.root / 'epoch')), '--out', str(epoch_out))

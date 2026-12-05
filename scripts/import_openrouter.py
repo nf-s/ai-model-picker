@@ -33,6 +33,7 @@ from import_common import (
 )
 
 KEY_VARIABLE = 'OPENROUTER_API_KEY'
+MISSING_KEY = f'{KEY_VARIABLE} is not set. Follow the OpenRouter usage step in docs/updating.md.'
 API = 'https://openrouter.ai/api/v1'
 RANKINGS_URL = f'{API}/datasets/rankings-daily'
 TASKS_URL = f'{API}/classifications/task?window=7d'
@@ -72,7 +73,7 @@ def authorised_get(url, environ=os.environ, get=fetch):
     """The body at a Data API `url`, sent with the key from the environment and nowhere else."""
     need(url.startswith(API + '/'), f'refusing to send the key outside the Data API: {url}')
     key = environ.get(KEY_VARIABLE, '').strip()
-    need(key, f'{KEY_VARIABLE} is not set. Run the command in your own terminal with the key in that variable.')
+    need(key, MISSING_KEY)
     body = get(url, headers={'Authorization': f'Bearer {key}'})
     need(key.encode() not in body, f'{url}: the response repeats the key, so it was not saved')
     return body
@@ -285,8 +286,7 @@ def main(argv=None):
         aliases = read_aliases(args.aliases, model_ids())
         folder = args.source
         if folder is None:
-            need(os.environ.get(KEY_VARIABLE, '').strip(),
-                 f'{KEY_VARIABLE} is not set. Run the command in your own terminal with the key in that variable.')
+            need(os.environ.get(KEY_VARIABLE, '').strip(), MISSING_KEY)
             folder = new_download_dir('openrouter')
             print(f'Downloading into {folder}')
             download(folder)

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "benchmarks": [
     {
       "id": "terminal-bench-4-1",
@@ -12,7 +12,7 @@
       "costMethod": "Derived mean per trial: reported total evaluation cost divided by reported trial count. Raw totals retained; not a per-success cost.",
       "timeMethod": "Source-reported average trial duration in seconds.",
       "selectionMethod": "Primary is the first source-ranked configuration for each model; alternate runs remain separate.",
-      "publishedDataUpdatedAt": "2026-11-20T00:57:53.314015+00:00",
+      "publishedDataUpdatedAt": "2026-12-05T00:15:14.436836+00:00",
       "results": [
         {
           "modelName": "Copilot Fusion",
@@ -1399,6 +1399,90 @@
           "releaseDate": "2026-07-17",
           "timeSeconds": 174.1,
           "passAt5": 0
+        },
+        {
+          "modelName": "Gemini 4 Neon",
+          "sourceModelName": "Gemini 4 Neon",
+          "provider": "Google",
+          "score": 61.21,
+          "configuration": "Antigravity CLI · xhigh effort",
+          "primary": true,
+          "sourceUrl": "https://www.tbench.ai/",
+          "modelUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "agentUrl": "https://antigravity.google/docs/overview?tab=cli",
+          "interval": {
+            "kind": "95% confidence interval",
+            "halfWidth": 2.85
+          },
+          "trials": 330,
+          "totalCostUsd": 1922.24,
+          "costUsd": 5.82497,
+          "releaseDate": "2026-11-18",
+          "timeSeconds": 4920.6,
+          "passAt5": 75.76
+        },
+        {
+          "modelName": "Qwen4-Max",
+          "sourceModelName": "Qwen4 Max",
+          "provider": "Alibaba",
+          "score": 45.15,
+          "configuration": "mini-swe-agent · xhigh effort",
+          "primary": true,
+          "sourceUrl": "https://www.tbench.ai/",
+          "modelUrl": "https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
+          "agentUrl": "https://mini-swe-agent.com/",
+          "interval": {
+            "kind": "95% confidence interval",
+            "halfWidth": 3.54
+          },
+          "trials": 330,
+          "totalCostUsd": 1286.52,
+          "costUsd": 3.898545,
+          "releaseDate": "2026-11-16",
+          "timeSeconds": 4320.2,
+          "passAt5": 69.7
+        },
+        {
+          "modelName": "GLM-5.4",
+          "sourceModelName": "GLM 5.4",
+          "provider": "Z.ai",
+          "score": 44.24,
+          "configuration": "Claude Code · max effort",
+          "primary": true,
+          "sourceUrl": "https://www.tbench.ai/",
+          "modelUrl": "https://openrouter.ai/z-ai/glm-5.4",
+          "agentUrl": "https://claude.com/product/claude-code",
+          "interval": {
+            "kind": "95% confidence interval",
+            "halfWidth": 3.36
+          },
+          "trials": 330,
+          "totalCostUsd": 1517.82,
+          "costUsd": 4.599455,
+          "releaseDate": "2026-12-02",
+          "timeSeconds": 4872.1,
+          "passAt5": 63.64
+        },
+        {
+          "modelName": "Amazon Ergo 1.0",
+          "sourceModelName": "Amazon Ergo 1.0",
+          "provider": "Amazon",
+          "score": 33.94,
+          "configuration": "mini-swe-agent · max effort",
+          "primary": true,
+          "sourceUrl": "https://www.tbench.ai/",
+          "modelUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "agentUrl": "https://mini-swe-agent.com/",
+          "interval": {
+            "kind": "95% confidence interval",
+            "halfWidth": 3.8
+          },
+          "trials": 330,
+          "totalCostUsd": 1708.88,
+          "costUsd": 5.178424,
+          "releaseDate": "2026-12-01",
+          "timeSeconds": 5525.1,
+          "passAt5": 59.09
         }
       ]
     },
@@ -1640,18 +1724,18 @@
       "attribution": "Epoch AI, CC-BY 4.0",
       "costMethod": "No task costs are reported in this dataset.",
       "timeMethod": "No task durations are reported in this dataset.",
-      "selectionMethod": "64 models: every model in the CSV released on or after 1 June 2026, and earlier models the app already lists. The CSV row named DeepSeek V4.1 Flash (released 9 September 2026) is left out because that name is the app identity for the later 1017 release.",
+      "selectionMethod": "69 models: every model in the CSV released on or after 1 June 2026, and earlier models the app already lists. The CSV row named DeepSeek V4.1 Flash (released 9 September 2026) is left out because that name is the app identity for the later 1017 release.",
       "results": [
         {
           "modelName": "Claude Fable 5.2",
           "provider": "Anthropic",
-          "score": 173.4,
+          "score": 172.87,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 170.04,
-            "upper": 177.22
+            "lower": 169.46,
+            "upper": 176.52
           },
           "releaseDate": "2026-11-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1659,13 +1743,13 @@
         {
           "modelName": "GPT-6.2 Astra",
           "provider": "OpenAI",
-          "score": 172.82,
+          "score": 171.38,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 169.37,
-            "upper": 176.94
+            "lower": 168.13,
+            "upper": 174.92
           },
           "releaseDate": "2026-11-17",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1673,13 +1757,13 @@
         {
           "modelName": "Gemini 4 Carbon",
           "provider": "Google DeepMind",
-          "score": 169.68,
+          "score": 168.89,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 166.58,
-            "upper": 173.14
+            "lower": 166.0,
+            "upper": 172.1
           },
           "releaseDate": "2026-11-10",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1687,13 +1771,13 @@
         {
           "modelName": "GPT-6 Astra",
           "provider": "OpenAI",
-          "score": 169.21,
+          "score": 168.87,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 166.41,
-            "upper": 172.49
+            "lower": 166.01,
+            "upper": 171.94
           },
           "releaseDate": "2026-09-03",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1701,13 +1785,13 @@
         {
           "modelName": "Claude Opus 5.5",
           "provider": "Anthropic",
-          "score": 168.67,
+          "score": 168.27,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 165.92,
-            "upper": 171.96
+            "lower": 165.47,
+            "upper": 171.32
           },
           "releaseDate": "2026-09-22",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1715,13 +1799,13 @@
         {
           "modelName": "GPT-6.1 Sol",
           "provider": "OpenAI",
-          "score": 168.61,
+          "score": 168.29,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 165.69,
-            "upper": 171.91
+            "lower": 165.52,
+            "upper": 171.41
           },
           "releaseDate": "2026-09-29",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1729,13 +1813,13 @@
         {
           "modelName": "GPT-6.1 Terra",
           "provider": "OpenAI",
-          "score": 167.71,
+          "score": 167.13,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 164.86,
-            "upper": 171.04
+            "lower": 164.32,
+            "upper": 170.17
           },
           "releaseDate": "2026-10-26",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1743,13 +1827,13 @@
         {
           "modelName": "Claude Fable 5.1",
           "provider": "Anthropic",
-          "score": 167.06,
+          "score": 166.71,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 164.41,
-            "upper": 170.13
+            "lower": 164.08,
+            "upper": 169.58
           },
           "releaseDate": "2026-09-01",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1757,13 +1841,13 @@
         {
           "modelName": "Gemini 4 Hydrogen",
           "provider": "Google DeepMind",
-          "score": 166.81,
+          "score": 166.29,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 163.99,
-            "upper": 170.1
+            "lower": 163.51,
+            "upper": 169.3
           },
           "releaseDate": "2026-11-12",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1771,13 +1855,13 @@
         {
           "modelName": "Claude Sonnet 5.5",
           "provider": "Anthropic",
-          "score": 166.6,
+          "score": 166.15,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 163.92,
-            "upper": 169.61
+            "lower": 163.56,
+            "upper": 168.93
           },
           "releaseDate": "2026-09-28",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1785,13 +1869,13 @@
         {
           "modelName": "Gemini 4 Argon",
           "provider": "Google DeepMind",
-          "score": 166.53,
+          "score": 166.28,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 163.94,
-            "upper": 169.47
+            "lower": 163.65,
+            "upper": 169.09
           },
           "releaseDate": "2026-10-13",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1799,13 +1883,13 @@
         {
           "modelName": "Claude Opus 5",
           "provider": "Anthropic",
-          "score": 164.72,
+          "score": 164.41,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 162.27,
-            "upper": 167.48
+            "lower": 161.98,
+            "upper": 167.07
           },
           "releaseDate": "2026-07-24",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1813,13 +1897,13 @@
         {
           "modelName": "Claude Fable 5",
           "provider": "Anthropic",
-          "score": 164.18,
+          "score": 163.93,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 161.82,
-            "upper": 166.91
+            "lower": 161.53,
+            "upper": 166.54
           },
           "releaseDate": "2026-06-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1827,13 +1911,13 @@
         {
           "modelName": "GPT-6 Sol",
           "provider": "OpenAI",
-          "score": 163.83,
+          "score": 163.54,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 161.39,
-            "upper": 166.55
+            "lower": 161.22,
+            "upper": 166.11
           },
           "releaseDate": "2026-09-22",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1841,13 +1925,13 @@
         {
           "modelName": "GPT-5.6 Sol",
           "provider": "OpenAI",
-          "score": 163.02,
+          "score": 162.79,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 160.72,
-            "upper": 165.58
+            "lower": 160.51,
+            "upper": 165.26
           },
           "releaseDate": "2026-07-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1855,13 +1939,13 @@
         {
           "modelName": "GPT-5.5 Pro",
           "provider": "OpenAI",
-          "score": 162.78,
+          "score": 162.69,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 160.07,
-            "upper": 165.88
+            "lower": 160.06,
+            "upper": 165.56
           },
           "releaseDate": "2026-04-23",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1869,13 +1953,13 @@
         {
           "modelName": "Muse Wonder",
           "provider": "Meta AI",
-          "score": 161.74,
+          "score": 161.66,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 159.37,
-            "upper": 164.29
+            "lower": 159.46,
+            "upper": 164.12
           },
           "releaseDate": "2026-10-12",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1883,13 +1967,13 @@
         {
           "modelName": "Kimi K3.1 Pro",
           "provider": "Moonshot",
-          "score": 161.2,
+          "score": 160.92,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 158.95,
-            "upper": 163.74
+            "lower": 158.72,
+            "upper": 163.31
           },
           "releaseDate": "2026-10-23",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1897,13 +1981,13 @@
         {
           "modelName": "GPT-5.6 Terra",
           "provider": "OpenAI",
-          "score": 160.8,
+          "score": 160.62,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 158.49,
-            "upper": 163.29
+            "lower": 158.37,
+            "upper": 163.06
           },
           "releaseDate": "2026-07-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1911,13 +1995,13 @@
         {
           "modelName": "Claude Haiku 5.5",
           "provider": "Anthropic",
-          "score": 160.33,
+          "score": 160.08,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 158.18,
-            "upper": 162.69
+            "lower": 157.93,
+            "upper": 162.45
           },
           "releaseDate": "2026-10-07",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1925,13 +2009,13 @@
         {
           "modelName": "GPT-5.4 Pro",
           "provider": "OpenAI",
-          "score": 160.31,
+          "score": 160.19,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 157.93,
-            "upper": 163.02
+            "lower": 157.76,
+            "upper": 162.9
           },
           "releaseDate": "2026-03-05",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1939,13 +2023,13 @@
         {
           "modelName": "Claude Opus 4.8",
           "provider": "Anthropic",
-          "score": 159.9,
+          "score": 159.71,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 157.83,
-            "upper": 162.21
+            "lower": 157.7,
+            "upper": 161.98
           },
           "releaseDate": "2026-05-28",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1953,13 +2037,13 @@
         {
           "modelName": "DeepSeek V4.1 Flash 1017",
           "provider": "DeepSeek",
-          "score": 159.41,
+          "score": 159.23,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 157.13,
-            "upper": 161.91
+            "lower": 157.07,
+            "upper": 161.6
           },
           "releaseDate": "2026-10-17",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1967,13 +2051,13 @@
         {
           "modelName": "Gemini 3.8 Flash",
           "provider": "Google DeepMind",
-          "score": 158.81,
+          "score": 158.6,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 156.82,
-            "upper": 161.01
+            "lower": 156.56,
+            "upper": 160.85
           },
           "releaseDate": "2026-09-02",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1981,13 +2065,13 @@
         {
           "modelName": "Kimi K3",
           "provider": "Moonshot",
-          "score": 158.61,
+          "score": 158.37,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 156.66,
-            "upper": 160.8
+            "lower": 156.41,
+            "upper": 160.48
           },
           "releaseDate": "2026-07-16",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -1995,13 +2079,13 @@
         {
           "modelName": "Gemini 3.7 Flash",
           "provider": "Google DeepMind",
-          "score": 158.4,
+          "score": 158.21,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 156.47,
-            "upper": 160.58
+            "lower": 156.25,
+            "upper": 160.32
           },
           "releaseDate": "2026-08-13",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2009,13 +2093,13 @@
         {
           "modelName": "Muse Spark 1.3",
           "provider": "Meta AI",
-          "score": 158.24,
+          "score": 158.05,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 156.16,
-            "upper": 160.48
+            "lower": 156.02,
+            "upper": 160.26
           },
           "releaseDate": "2026-09-02",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2023,13 +2107,13 @@
         {
           "modelName": "Grok 4.6",
           "provider": "xAI",
-          "score": 157.82,
+          "score": 157.63,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 155.9,
-            "upper": 159.99
+            "lower": 155.69,
+            "upper": 159.75
           },
           "releaseDate": "2026-08-12",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2037,13 +2121,13 @@
         {
           "modelName": "Qwen 3.8 Max",
           "provider": "Alibaba",
-          "score": 157.55,
+          "score": 157.45,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 155.52,
-            "upper": 159.85
+            "lower": 155.42,
+            "upper": 159.64
           },
           "releaseDate": "2026-08-02",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2051,13 +2135,13 @@
         {
           "modelName": "GLM-5.3",
           "provider": "Z.ai (Zhipu AI)",
-          "score": 157.1,
+          "score": 156.87,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 155.01,
-            "upper": 159.42
+            "lower": 154.75,
+            "upper": 159.11
           },
           "releaseDate": "2026-08-14",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2065,13 +2149,13 @@
         {
           "modelName": "Claude Sonnet 5",
           "provider": "Anthropic",
-          "score": 156.9,
+          "score": 156.75,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 154.92,
-            "upper": 159.06
+            "lower": 154.74,
+            "upper": 158.91
           },
           "releaseDate": "2026-06-30",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2079,13 +2163,13 @@
         {
           "modelName": "GPT-5.6 Luna",
           "provider": "OpenAI",
-          "score": 156.72,
+          "score": 156.68,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
             "lower": 154.87,
-            "upper": 158.77
+            "upper": 158.64
           },
           "releaseDate": "2026-07-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2093,13 +2177,13 @@
         {
           "modelName": "GPT-6 Luna",
           "provider": "OpenAI",
-          "score": 156.45,
+          "score": 156.36,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 154.58,
-            "upper": 158.48
+            "lower": 154.49,
+            "upper": 158.4
           },
           "releaseDate": "2026-09-22",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2107,13 +2191,13 @@
         {
           "modelName": "Grok 4.7",
           "provider": "xAI",
-          "score": 156.43,
+          "score": 156.21,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 154.51,
-            "upper": 158.52
+            "lower": 154.39,
+            "upper": 158.24
           },
           "releaseDate": "2026-09-21",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2121,13 +2205,13 @@
         {
           "modelName": "Gemini 3.1 Pro",
           "provider": "Google DeepMind",
-          "score": 156.25,
+          "score": 156.11,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 154.53,
-            "upper": 158.16
+            "lower": 154.4,
+            "upper": 157.94
           },
           "releaseDate": "2026-02-19",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2135,13 +2219,13 @@
         {
           "modelName": "Qwen3.8 Max (0902)",
           "provider": "Alibaba",
-          "score": 155.99,
+          "score": 155.84,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 153.89,
-            "upper": 158.32
+            "lower": 153.76,
+            "upper": 158.1
           },
           "releaseDate": "2026-09-01",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2149,13 +2233,13 @@
         {
           "modelName": "DeepSeek V4 Pro 0813",
           "provider": "DeepSeek",
-          "score": 155.96,
+          "score": 155.85,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 154.05,
-            "upper": 158.06
+            "lower": 154.01,
+            "upper": 157.81
           },
           "releaseDate": "2026-08-13",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2163,13 +2247,13 @@
         {
           "modelName": "Muse Spark Open",
           "provider": "Meta AI",
-          "score": 155.47,
+          "score": 155.42,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
             "lower": 153.34,
-            "upper": 157.75
+            "upper": 157.64
           },
           "releaseDate": "2026-10-15",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2177,13 +2261,13 @@
         {
           "modelName": "Gemini 3.6 Flash",
           "provider": "Google DeepMind",
-          "score": 155.24,
+          "score": 155.14,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 153.42,
-            "upper": 157.26
+            "lower": 153.3,
+            "upper": 157.1
           },
           "releaseDate": "2026-07-21",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2191,13 +2275,13 @@
         {
           "modelName": "Muse Spark 1.2",
           "provider": "Meta AI",
-          "score": 155.02,
+          "score": 154.84,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 152.68,
-            "upper": 157.54
+            "lower": 152.48,
+            "upper": 157.32
           },
           "releaseDate": "2026-08-05",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2205,13 +2289,13 @@
         {
           "modelName": "Grok 4.5",
           "provider": "xAI",
-          "score": 154.98,
+          "score": 154.88,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 153.13,
-            "upper": 156.87
+            "lower": 153.11,
+            "upper": 156.83
           },
           "releaseDate": "2026-07-08",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2219,13 +2303,13 @@
         {
           "modelName": "Muse Spark 1.1",
           "provider": "Meta AI",
-          "score": 154.94,
+          "score": 154.8,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 152.38,
-            "upper": 157.72
+            "lower": 152.25,
+            "upper": 157.55
           },
           "releaseDate": "2026-07-09",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2233,13 +2317,13 @@
         {
           "modelName": "Mistral Large 4",
           "provider": "Mistral AI",
-          "score": 154.57,
+          "score": 154.48,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 151.81,
-            "upper": 157.43
+            "lower": 151.82,
+            "upper": 157.18
           },
           "releaseDate": "2026-10-29",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2247,13 +2331,13 @@
         {
           "modelName": "DeepSeek V4 Flash 0731",
           "provider": "DeepSeek",
-          "score": 154.43,
+          "score": 154.34,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 152.61,
-            "upper": 156.4
+            "lower": 152.5,
+            "upper": 156.33
           },
           "releaseDate": "2026-07-31",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2261,13 +2345,13 @@
         {
           "modelName": "GLM-5.3-Flash",
           "provider": "Z.ai (Zhipu AI)",
-          "score": 153.77,
+          "score": 153.58,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 151.95,
-            "upper": 155.78
+            "lower": 151.79,
+            "upper": 155.48
           },
           "releaseDate": "2026-08-20",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2275,13 +2359,13 @@
         {
           "modelName": "GLM-5.2",
           "provider": "Z.ai (Zhipu AI)",
-          "score": 153.07,
+          "score": 153.02,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
             "lower": 151.34,
-            "upper": 154.91
+            "upper": 154.82
           },
           "releaseDate": "2026-06-16",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2289,13 +2373,13 @@
         {
           "modelName": "Mistral Large 4 Preview",
           "provider": "Mistral AI",
-          "score": 152.74,
+          "score": 152.72,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 150.84,
-            "upper": 154.68
+            "lower": 150.92,
+            "upper": 154.66
           },
           "releaseDate": "2026-10-06",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2303,13 +2387,13 @@
         {
           "modelName": "Qwen 3.8 27B",
           "provider": "Alibaba",
-          "score": 152.63,
+          "score": 152.56,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 150.65,
-            "upper": 154.67
+            "lower": 150.58,
+            "upper": 154.68
           },
           "releaseDate": "2026-08-14",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2317,13 +2401,13 @@
         {
           "modelName": "Kimi K2.7 Code",
           "provider": "Moonshot",
-          "score": 151.17,
+          "score": 151.11,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 149.18,
-            "upper": 153.25
+            "lower": 149.09,
+            "upper": 153.13
           },
           "releaseDate": "2026-06-12",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2331,13 +2415,13 @@
         {
           "modelName": "Beam 1.0",
           "provider": "Reflection",
-          "score": 150.84,
+          "score": 150.8,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 148.56,
-            "upper": 153.14
+            "lower": 148.58,
+            "upper": 153.04
           },
           "releaseDate": "2026-10-05",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2345,13 +2429,13 @@
         {
           "modelName": "Inkling-Small",
           "provider": "Thinking Machines",
-          "score": 150.77,
+          "score": 150.72,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 149.02,
-            "upper": 152.54
+            "lower": 148.98,
+            "upper": 152.55
           },
           "releaseDate": "2026-07-15",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2359,13 +2443,13 @@
         {
           "modelName": "DeepSeek-V4-Pro",
           "provider": "DeepSeek",
-          "score": 150.19,
+          "score": 150.15,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 148.42,
-            "upper": 151.99
+            "lower": 148.45,
+            "upper": 152.01
           },
           "releaseDate": "2026-04-24",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2373,13 +2457,13 @@
         {
           "modelName": "GPT-5.4 Mini",
           "provider": "OpenAI",
-          "score": 149.37,
+          "score": 149.36,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 147.71,
-            "upper": 151.13
+            "lower": 147.73,
+            "upper": 151.06
           },
           "releaseDate": "2026-03-17",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2387,13 +2471,13 @@
         {
           "modelName": "Inkling",
           "provider": "Thinking Machines",
-          "score": 148.39,
+          "score": 148.35,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 146.76,
-            "upper": 150.08
+            "lower": 146.75,
+            "upper": 149.95
           },
           "releaseDate": "2026-07-15",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2401,13 +2485,13 @@
         {
           "modelName": "Qwen3.7-Plus",
           "provider": "Alibaba",
-          "score": 147.92,
+          "score": 147.9,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 145.96,
-            "upper": 150.02
+            "lower": 145.88,
+            "upper": 149.93
           },
           "releaseDate": "2026-06-02",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2415,13 +2499,13 @@
         {
           "modelName": "MiniMax-M3",
           "provider": "MiniMax",
-          "score": 147.84,
+          "score": 147.81,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 145.68,
-            "upper": 149.96
+            "lower": 145.76,
+            "upper": 149.97
           },
           "releaseDate": "2026-06-01",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2429,13 +2513,13 @@
         {
           "modelName": "Nemotron 3 Ultra",
           "provider": "Nvidia",
-          "score": 147.02,
+          "score": 146.97,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 144.86,
-            "upper": 149.16
+            "lower": 144.93,
+            "upper": 149.02
           },
           "releaseDate": "2026-06-04",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2443,13 +2527,13 @@
         {
           "modelName": "Qwen3.6 27B",
           "provider": "Alibaba",
-          "score": 146.72,
+          "score": 146.77,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 144.63,
-            "upper": 148.91
+            "lower": 144.64,
+            "upper": 148.95
           },
           "releaseDate": "2026-04-22",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2457,13 +2541,13 @@
         {
           "modelName": "Gemini 3.5 Flash-Lite",
           "provider": "Google DeepMind",
-          "score": 145.63,
+          "score": 145.58,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 144.02,
-            "upper": 147.23
+            "lower": 143.99,
+            "upper": 147.18
           },
           "releaseDate": "2026-07-21",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2471,13 +2555,13 @@
         {
           "modelName": "Gemini 3.1 Flash-Lite",
           "provider": "Google",
-          "score": 144.97,
+          "score": 145.01,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 142.78,
-            "upper": 147.09
+            "lower": 142.9,
+            "upper": 147.17
           },
           "releaseDate": "2026-03-03",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2485,13 +2569,13 @@
         {
           "modelName": "Qwen 3.6 35B-A3B",
           "provider": "Alibaba",
-          "score": 144.07,
+          "score": 144.11,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 142.18,
-            "upper": 145.89
+            "lower": 142.21,
+            "upper": 145.96
           },
           "releaseDate": "2026-04-14",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2499,13 +2583,13 @@
         {
           "modelName": "Qwen3.5-35B-A3B",
           "provider": "Alibaba",
-          "score": 144.05,
+          "score": 143.99,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 141.51,
-            "upper": 146.63
+            "lower": 141.57,
+            "upper": 146.52
           },
           "releaseDate": "2026-02-24",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2513,13 +2597,13 @@
         {
           "modelName": "Claude Opus 4",
           "provider": "Anthropic",
-          "score": 142.85,
+          "score": 142.76,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 141.26,
-            "upper": 144.43
+            "lower": 141.15,
+            "upper": 144.36
           },
           "releaseDate": "2025-05-22",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
@@ -2527,15 +2611,85 @@
         {
           "modelName": "Claude Sonnet 4",
           "provider": "Anthropic",
-          "score": 141.84,
+          "score": 141.82,
           "configuration": "Epoch combined estimate; underlying evaluation settings vary",
           "primary": true,
           "interval": {
             "kind": "Source-reported credible interval",
-            "lower": 140.33,
-            "upper": 143.29
+            "lower": 140.25,
+            "upper": 143.28
           },
           "releaseDate": "2025-05-22",
+          "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+        },
+        {
+          "modelName": "Gemini 4 Neon",
+          "provider": "Google DeepMind",
+          "score": 171.58,
+          "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+          "primary": true,
+          "interval": {
+            "kind": "Source-reported credible interval",
+            "lower": 168.27,
+            "upper": 175.32
+          },
+          "releaseDate": "2026-11-18",
+          "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+        },
+        {
+          "modelName": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "score": 168.08,
+          "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+          "primary": true,
+          "interval": {
+            "kind": "Source-reported credible interval",
+            "lower": 165.13,
+            "upper": 171.37
+          },
+          "releaseDate": "2026-11-17",
+          "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+        },
+        {
+          "modelName": "Qwen4-Max",
+          "provider": "Alibaba",
+          "score": 159.8,
+          "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+          "primary": true,
+          "interval": {
+            "kind": "Source-reported credible interval",
+            "lower": 157.54,
+            "upper": 162.25
+          },
+          "releaseDate": "2026-11-16",
+          "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+        },
+        {
+          "modelName": "Muse Ember",
+          "provider": "Meta AI",
+          "score": 158.14,
+          "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+          "primary": true,
+          "interval": {
+            "kind": "Source-reported credible interval",
+            "lower": 155.88,
+            "upper": 160.53
+          },
+          "releaseDate": "2026-11-09",
+          "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+        },
+        {
+          "modelName": "Inkling 2 Mini",
+          "provider": "Thinking Machines",
+          "score": 151.67,
+          "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+          "primary": true,
+          "interval": {
+            "kind": "Source-reported credible interval",
+            "lower": 149.82,
+            "upper": 153.63
+          },
+          "releaseDate": "2026-11-20",
           "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
         }
       ]

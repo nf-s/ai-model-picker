@@ -23,7 +23,7 @@ export const attributions: Attribution[] = [
     url: 'https://epoch.ai/eci',
     licence: ccBy,
     credit:
-      "Epoch AI, 'Epoch Capabilities Index'. Published online at epoch.ai. Retrieved from https://epoch.ai/eci. Accessed 21 November 2026.",
+      "Epoch AI, 'Epoch Capabilities Index'. Published online at epoch.ai. Retrieved from https://epoch.ai/eci. Accessed 5 December 2026.",
     changes:
       'A subset of models, with names matched to this site’s model list and scores reformatted.',
     checkedAt: '2026-11-18',
@@ -34,10 +34,10 @@ export const attributions: Attribution[] = [
     url: 'https://epoch.ai/benchmarks/use-this-data',
     licence: ccBy,
     credit:
-      'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 23 November 2026. Licensed under CC BY 4.0.',
+      'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 5 December 2026. Licensed under CC BY 4.0.',
     changes:
       'Epoch’s own runs of selected benchmarks only; results Epoch copies from other sources are not used. Models matched to this site’s model list by exact name, scores shown as percentages with a 95% interval from the standard error.',
-    checkedAt: '2026-11-23',
+    checkedAt: '2026-12-05',
   },
   {
     source: 'LMArena',
@@ -46,10 +46,10 @@ export const attributions: Attribution[] = [
     url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
     licence: ccBy,
     credit:
-      'Source: Arena leaderboard dataset (huggingface.co/datasets/lmarena-ai/leaderboard-dataset), latest split as published 9–22 November 2026. Licensed under CC BY 4.0.',
+      'Source: Arena leaderboard dataset (huggingface.co/datasets/lmarena-ai/leaderboard-dataset), latest split as published 19 November–3 December 2026. Licensed under CC BY 4.0.',
     changes:
       'Selected leaderboards from the latest split. Models matched to this site’s model list by exact name, with the effort setting and harness read from the name; ratings rounded.',
-    checkedAt: '2026-11-23',
+    checkedAt: '2026-12-05',
   },
   {
     source: 'OpenRouter',
@@ -58,10 +58,10 @@ export const attributions: Attribution[] = [
     url: 'https://openrouter.ai/rankings',
     licence: ccBy,
     credit:
-      'Source: OpenRouter (openrouter.ai/rankings), as of 2026-11-23T02:56:32.003Z. Licensed under CC BY 4.0.',
+      'Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-05T02:23:48.811Z. Licensed under CC BY 4.0.',
     changes:
       'Routes matched to this site’s model list by exact name, a free route counted with its model; token totals summed over the period. Usage only: it orders nothing.',
-    checkedAt: '2026-11-23',
+    checkedAt: '2026-12-05',
   },
   {
     source: 'SWE-rebench Team',

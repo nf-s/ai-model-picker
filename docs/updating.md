@@ -12,9 +12,9 @@ Nothing updates on its own. Each source is updated separately, and the published
 | The model list                                                         | [When the model list changes](#when-the-model-list-changes)                                   | Free, then a paid Hacker News review of the new names | Yes                  |
 | The job list                                                           | [When the job list changes](#when-the-job-list-changes)                                       | Free                                                  | Yes                  |
 | LMArena ratings and Epoch runs                                         | [LMArena and Epoch runs](#lmarena-and-epoch-runs)                                             | Free                                                  | Yes                  |
-| OpenRouter usage                                                       | [OpenRouter usage](#openrouter-usage)                                                         | Free; needs the owner's OpenRouter key                | Yes                  |
+| OpenRouter usage                                                       | [OpenRouter usage](#openrouter-usage)                                                         | Free with the configured OpenRouter key               | Yes                  |
 | People: practitioners' use records and method advice                   | [People](#people)                                                                             | Paid: about 10 US cents per 1,000 passages            | No                   |
-| Practitioner findings (the App guide's 13)                             | [Practitioner findings](#practitioner-findings)                                               | Free for existing reviewed findings                   | Yes                  |
+| Practitioner findings                                                  | [Practitioner findings](#practitioner-findings)                                               | Free for existing reviewed findings                   | Yes                  |
 | Article catalog (person pages)                                         | [Article catalog](#article-catalog)                                                           | Free for existing verified articles                   | No                   |
 | Published site                                                         | [Publish](#publish)                                                                           | Free                                                  | No                   |
 
@@ -295,7 +295,7 @@ The model list is the `models` array in `src/lib/snapshot.json`. It changes when
 - **arXiv:** the next `npm run arxiv:run` matches every stored paper again, without reading arXiv, in a few minutes. A paper whose matched models change loses its label until labelling runs again: on 21 November 2026, 22 new models left 18 labelled papers unlabelled. Nothing else is needed.
 - **Hacker News:** the reviewed run keeps being served, but `extend` refuses it with `checkpoint-configuration-mismatch` until it is retargeted, because it was scanned for the old names. Retargeting keeps every review, scans the six months again for the new names (free) and reviews only the comments that are new or that name a new model (paid). It does not work if a model `id` that some comment was reviewed for was removed: keep such models in the list.
 - **LMArena and Epoch runs:** an imported result or alias that names a model no longer in the list stops `npm run records:build` and the importers. A new model has no imported results until its exact source name is added as an alias. In both cases, run [LMArena and Epoch runs](#lmarena-and-epoch-runs) again after the change.
-- **OpenRouter usage:** the same holds for `research/openrouter-usage.json` and its aliases. Run steps 2 to 5 of [OpenRouter usage](#openrouter-usage) on the last download; a new download needs the owner.
+- **OpenRouter usage:** rerun steps 2 to 5 of [OpenRouter usage](#openrouter-usage) on the last download after a model-list change. For a full data update, fetch the new window in step 1.
 - **People:** a stored use record that names a model no longer in the list stops `npm run records:build` with `… is not in the snapshot`: keep such models in the list. A new model is matched only in passages reviewed after the change; the stored records keep the models they were reviewed with.
 - **Search and the records:** run `npm run records:build` after the change; `core.json`, the search index and the named records follow the new list.
 
@@ -441,24 +441,31 @@ Commit the changed files under `research/` and `src/lib/attribution.ts` by name.
 
 This imports how much public OpenRouter traffic each model carries: 30-day token shares and 7-day task tags. It is free but needs the owner's OpenRouter key, and changes only tracked files: `research/openrouter-usage.json` and, when you add names, `research/aliases/openrouter.json`. It never adds a model or changes `src/lib/snapshot.json`. Usage orders nothing: never use it to fill in a job that has no measure, to order a list or to break a tie. What the file holds is in [data provenance](data.md#openrouter-usage).
 
-### 1. Import (the owner, in their own terminal)
+### 1. Download current usage
 
-The key is read from the `OPENROUTER_API_KEY` environment variable for this one command. Only the owner runs this step. An agent does not look for the key, read it, print the environment or run the command; it starts at step 2 with the folder the owner names.
+Run this step as part of every requested full data update. On the update machine the saved OpenRouter key is in `~/.config/ai-help/openrouter.key`. The command uses an existing `OPENROUTER_API_KEY` when supplied, otherwise it reads that single file. It passes the key to the importer for the two OpenRouter Data API requests. Keep shell tracing off and the key out of chat, Git and logs.
 
 ```sh
-printf 'OpenRouter key: '; read -rs key; echo; OPENROUTER_API_KEY="$key" python3 -B scripts/import_openrouter.py; unset key
+(
+  set +x
+  if [ -z "${OPENROUTER_API_KEY:-}" ]; then
+    OPENROUTER_API_KEY=$(cat "$HOME/.config/ai-help/openrouter.key") || exit 1
+    export OPENROUTER_API_KEY
+  fi
+  exec python3 -B scripts/import_openrouter.py
+)
 ```
 
-The key is typed at the prompt, not shown, kept out of the shell history and passed to this command only. Expected: `Downloading into` and a new folder under `.local/imports/openrouter/`, a table with the rows read and kept for `rankings-daily (30 days)` and `classifications/task (7 days)`, `Wrote … N results.`, then the routes that matched no alias, one per line. The import makes two calls to the Data API, a few seconds apart; its limits are 30 requests a minute and 500 a day. On 23 November 2026 the same two responses gave 38 models with 30-day tokens and 29 task tags. Leave the download folder in place; the owner removes old ones.
+Expected: `Downloading into` and a new folder under `.local/imports/openrouter/`, a table with the rows read and kept for `rankings-daily (30 days)` and `classifications/task (7 days)`, `Wrote … N results.`, then the routes that matched no alias, one per line. The import makes two calls to the Data API, a few seconds apart; its limits are 30 requests a minute and 500 a day. On 23 November 2026 the same two responses gave 38 models with 30-day tokens and 29 task tags. Leave the download folder in place; the owner removes old ones.
 
-| Output                                                                                                                  | Meaning                                                                       | What to do                                                                          |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `OPENROUTER_API_KEY is not set`                                                                                         | The key was not given. Nothing was fetched or written.                        | Run the command again and type the key at the prompt.                               |
-| `HTTP 401` or `HTTP 403`                                                                                                | The key was refused. Nothing was written.                                     | Check the key in the OpenRouter settings and run it again.                          |
-| `HTTP 429`, `HTTP 5xx` or a connection error                                                                            | The Data API could not be read after four tries. Nothing was written.         | Run it again later.                                                                 |
-| `the response repeats the key, so it was not saved`                                                                     | A response contained the key. Nothing was written.                            | Stop and report the message only.                                                   |
-| `no "other" row`, `is not a share`, `the window is …`, `request shares add up to …` or any other message naming a field | The Data API's format changed. Nothing was written.                           | Stop and report.                                                                    |
-| `… names <id>, which is not in the snapshot`                                                                            | An alias points to a model that has left the model list. Nothing was written. | Remove that alias, or put the model back through the benchmark refresh, and repeat. |
+| Output                                                                                                                  | Meaning                                                                       | What to do                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `OPENROUTER_API_KEY is not set` or the saved file cannot be read                                                        | The importer has no usable key.                                               | Run step 1 above. If the file is missing, empty or unreadable, report the file problem. |
+| `HTTP 401` or `HTTP 403`                                                                                                | The key was refused. Nothing was written.                                     | Check the key in the OpenRouter settings and run it again.                              |
+| `HTTP 429`, `HTTP 5xx` or a connection error                                                                            | The Data API could not be read after four tries. Nothing was written.         | Run it again later.                                                                     |
+| `the response repeats the key, so it was not saved`                                                                     | A response contained the key. Nothing was written.                            | Stop and report the message only.                                                       |
+| `no "other" row`, `is not a share`, `the window is …`, `request shares add up to …` or any other message naming a field | The Data API's format changed. Nothing was written.                           | Stop and report.                                                                        |
+| `… names <id>, which is not in the snapshot`                                                                            | An alias points to a model that has left the model list. Nothing was written. | Remove that alias, or put the model back through the benchmark refresh, and repeat.     |
 
 ### 2. Add aliases for exact matches
 
@@ -651,7 +658,7 @@ Then run step 1, which checks both files, and the remaining steps.
 
 ## Practitioner findings
 
-These are the 13 hand-checked findings the App guide shows under its tasks in the Coding agents mode. Update [the reviewed selection](../research/practitioner-findings.json) by hand from existing reviewed findings. Check each summary, condition, date, attribution and match against the original public comment and the reply context. Keep family or tool mentions at the level the source supports, and use short paraphrases. Set `checkedAt` to the date of the source check. Run `npm test` and `npm run build`, then open the App guide's Coding agents mode in `npm run dev` and verify the original and context links. The findings are not in the Data download.
+The reviewed file holds 13 hand-checked findings. The App guide shows the six workflow advice entries under their matching tasks in Coding agents mode. Update [the reviewed selection](../research/practitioner-findings.json) by hand from existing reviewed findings. Check each summary, condition, date, attribution and match against the original public comment and the reply context. Keep family or tool mentions at the level the source supports, and use short paraphrases. Set `checkedAt` to the date of the source check. Run `npm test` and `npm run build`, then open the App guide's Coding agents mode in `npm run dev` and verify the original and context links. The findings are not in the Data download.
 
 ## Article catalog
 
@@ -899,7 +906,7 @@ Check at desktop width and at a phone's (390 CSS pixels): no page scrolls sidewa
 
 Nothing is scheduled today. These notes are for whoever sets that up.
 
-- **Safe to run unattended:** [Before any update](#before-any-update), the Hacker News steps 1 to 5, the arXiv steps 1 to 3, the [People](#people) steps 1 to 3 and step 1 of [LMArena and Epoch runs](#lmarena-and-epoch-runs). Every decision in them is a comparison of printed values. The review in its step 3 needs a person.
+- **Safe to run unattended:** [Before any update](#before-any-update), the Hacker News steps 1 to 5, the arXiv steps 1 to 3, the [People](#people) steps 1 to 3, step 1 of [LMArena and Epoch runs](#lmarena-and-epoch-runs), and step 1 of [OpenRouter usage](#openrouter-usage) with the configured key. Every decision in them is a comparison of printed values. The review in its step 3 needs a person.
 - **Order:** arXiv and Hacker News are independent and can run one after the other in either order. Do not build for publishing while the Hacker News update is between steps 3 and 5.
 - **People review:** step 4 of [People](#people) is paid and follows the same rules as the Hacker News review: an unattended job needs an API key for that one command and a cost limit the owner set, checked against step 3's estimate.
 - **Exit codes:** for the Hacker News review, exit code 1 with `classification-unresolved` is success. Decide from the step 1 command, not from the exit code alone.

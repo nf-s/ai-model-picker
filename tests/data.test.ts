@@ -28,7 +28,7 @@ function close(actual: number | undefined, expected: number) {
 test('snapshot validates every record, source URL, unique identifier and relationship', () => {
   assert.equal(snapshot.benchmarks.length, 4);
   // Benchmarks that cannot be republished are kept outside Git.
-  assert.equal(snapshot.results.length, 153);
+  assert.equal(snapshot.results.length, 163);
   assert.equal(snapshot.models.filter((entry) => entry.pricing).length, 23);
   assert.ok(snapshot.reports.length >= 14);
   assert.ok(snapshot.sources.length >= 25);
@@ -92,7 +92,7 @@ test('Terminal-Bench mean costs retain correct trial denominators', () => {
   const rows = snapshot.results.filter(
     (entry) => entry.benchmarkId === 'terminal-bench-4-1',
   );
-  assert.equal(rows.length, 66);
+  assert.equal(rows.length, 70);
   for (const row of rows) {
     assert.ok(row.totalCostUsd !== undefined && row.trials !== undefined);
     close(row.costUsd, row.totalCostUsd / row.trials);
@@ -172,23 +172,32 @@ test('long-context pricing respects inclusive and exclusive thresholds', () => {
 });
 
 test('announced rate changes and input-only versus unified limits are handled', () => {
+  const carbon = model('gemini-4-carbon');
+  assert.ok(carbon.pricing);
+  const scheduled = {
+    ...carbon,
+    pricing: {
+      ...carbon.pricing,
+      input: 2,
+      output: 10,
+      cachedInput: 0.1,
+      nextPricing: {
+        effectiveFrom: '2026-12-01',
+        input: 4,
+        output: 20,
+        cachedInput: 0.2,
+      },
+    },
+  };
+  close(estimateCost(scheduled, 10000, 2000, '2026-11-30'), 0.04);
+  close(estimateCost(scheduled, 10000, 2000, '2026-12-01'), 0.08);
+  close(estimateCost(carbon, 10000, 2000, snapshot.checkedAt), 0.08);
   close(
-    estimateCost(model('gemini-4-carbon'), 10000, 2000, '2026-11-30'),
-    0.04,
-  );
-  close(
-    estimateCost(model('gemini-4-carbon'), 10000, 2000, '2026-12-01'),
+    estimateCost(model('gemini-4-argon'), 10000, 2000, snapshot.checkedAt),
     0.08,
   );
   assert.equal(
-    horizontalValue(
-      model('gemini-4-carbon'),
-      undefined,
-      'output',
-      10000,
-      2000,
-      '2026-12-01',
-    ),
+    horizontalValue(scheduled, undefined, 'output', 10000, 2000, '2026-12-01'),
     20,
   );
   assert.equal(

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-22",
+  "checkedAt": "2026-12-05",
   "collectionStart": "2024-11-22",
   "collectionEnd": "2026-11-22",
   "findings": [
@@ -7,9 +7,9 @@
       "kind": "observed outcome",
       "attribution": "author observation",
       "date": "2026-11-10",
-      "title": "Three.js game prototype from one prompt",
+      "title": "Generated a Three.js game prototype",
       "summary": "The author linked a generated cat-and-mouse game and reported about 40 minutes for the run.",
-      "conditions": "Fable 5.2 at Extra effort. One prompt, with a link to the generated game.",
+      "conditions": "Fable 5.2 at Extra effort. The comment includes the prompt.",
       "targets": [{ "kind": "model", "id": "claude-fable-5-2" }],
       "sourceUrl": "https://news.ycombinator.com/item?id=50434508",
       "contextUrl": "https://news.ycombinator.com/item?id=50433659"
@@ -93,7 +93,7 @@
       "taskId": "subagents",
       "title": "Keep questions and results in the coordinating thread",
       "summary": "The author starts tasks in a Project and lets delegated threads do their work while the main thread collects questions and results.",
-      "conditions": "The author described less context switching in their Claude Code Projects workflow.",
+      "conditions": "The author described their Projects workflow in a discussion about reducing context switching in Claude Code.",
       "targets": [{ "kind": "tool", "id": "Claude Code" }],
       "sourceUrl": "https://news.ycombinator.com/item?id=50493211",
       "contextUrl": "https://news.ycombinator.com/item?id=50493172"
@@ -104,7 +104,7 @@
       "date": "2026-10-06",
       "taskId": "web-apps",
       "title": "Prototype several uses of a proposed API",
-      "summary": "The author uses coding agents to build disposable clients that exercise an API in different ways before committing to its design.",
+      "summary": "The author uses coding agents to build prototypes that exercise an API in different ways before committing to its design.",
       "conditions": "A design practice for APIs still in flux, based on the author's own use.",
       "targets": [],
       "sourceUrl": "https://news.ycombinator.com/item?id=49973136",

@@ -1,12 +1,12 @@
 # Benchmark snapshot provenance
 
-Checked 21 November 2026. `benchmarks.json` then contained 143 result rows across three datasets, covering 76 models after the build's spelling aliases. This is a curated snapshot, not an automatically refreshed copy of each leaderboard.
+Checked 5 December 2026. `benchmarks.json` contained 152 result rows across three datasets.
 
-| Dataset                                          | Imported results | Retrieval and interpretation                                                                                                                                                                                                                                               |
-| ------------------------------------------------ | ---------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Terminal-Bench 4.1](https://www.tbench.ai/)     |               66 | Public page's embedded leaderboard data, identified by board name `4-1-0`, data updated 20 November 2026. All published rows imported, covering 53 models. Preserves agent, effort, 95% confidence half-width, trial count, total cost, average trial duration and pass@5. |
-| [SWE-rebench](https://swe-rebench.com/)          |               13 | All model-only rows with numeric results in the 15 May–1 July 2026 window: 111 problems from 65 repositories. The four agent-product rows were excluded. On 21 November 2026 the site offered no later window.                                                             |
-| [Epoch Capabilities Index](https://epoch.ai/eci) |               64 | [Official CSV](https://epoch.ai/data/eci_scores.csv), updated 20 November 2026: every model released on or after 1 June 2026, and earlier models the app already lists. Credible bounds retained. Attribution: Epoch AI, CC-BY 4.0.                                        |
+| Dataset                                          | Imported results | Retrieval and interpretation                                                                                                                                                                                                                                                               |
+| ------------------------------------------------ | ---------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Terminal-Bench 4.1](https://www.tbench.ai/)     |               70 | Public page's embedded leaderboard data, identified by board name `4-1-0`, data updated 5 December 2026. All published rows imported, covering 57 models. Preserves agent, effort, 95% confidence half-width, trial count, total cost, average trial duration and pass@5.                  |
+| [SWE-rebench](https://swe-rebench.com/)          |               13 | All model-only rows with numeric results in the 15 May–1 July 2026 window: 111 problems from 65 repositories. The four agent-product rows were excluded.                                                                                                                                   |
+| [Epoch Capabilities Index](https://epoch.ai/eci) |               69 | [Official CSV](https://epoch.ai/data/eci_scores.csv), updated 5 December 2026. The selection covers models released on or after 1 June 2026 and earlier models the app already lists, with the model identity exception below. Credible bounds retained. Attribution: Epoch AI, CC-BY 4.0. |
 
 ## Cost and time
 
@@ -19,6 +19,8 @@ Epoch does not provide task costs or times in the imported CSV. Missing fields a
 ## Configuration and date caveats
 
 The `primary` flag selects an explicit initial configuration; it does not combine different runs. Terminal-Bench uses the first source-ranked run for each model. Alternate configurations remain available.
+
+Result IDs use the row's position within its dataset. On refresh, match each existing row to its source run or model release, update it in place, and append new rows in source order. Use the source ranking to choose the primary configuration. The app sorts rows for display.
 
 Terminal-Bench lists Copilot Fusion in its model column. [GitHub describes it](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) as a router that chooses and combines several models for each task, so its result does not belong to a single model. Terminal-Bench's Gemini 3.1 Pro row is stored under the Gemini 3.1 Pro Preview identity, because [Google released 3.1 Pro to developers as a preview](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/).
 

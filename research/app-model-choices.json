@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-21",
+  "checkedAt": "2026-12-05",
   "plans": [
     {
       "id": "chatgpt",
@@ -18,51 +18,46 @@
     {
       "id": "chat-instant",
       "planId": "chatgpt",
-      "name": "GPT-6",
+      "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Instant",
-      "modelId": "gpt-6-sol",
-      "summary": "GPT-6 Sol powers the fast setting in Chat.",
+      "summary": "Select Latest where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat", "openai-search"]
     },
     {
       "id": "chat-medium",
       "planId": "chatgpt",
-      "name": "GPT-6",
+      "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Medium",
-      "modelId": "gpt-6-sol",
-      "summary": "GPT-6 Sol with standard thinking.",
+      "summary": "Select Latest for standard thinking where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
       "id": "chat-high",
       "planId": "chatgpt",
-      "name": "GPT-6",
+      "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "High",
-      "modelId": "gpt-6-sol",
-      "summary": "GPT-6 Sol with extended thinking.",
+      "summary": "Select Latest for extended thinking where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
       "id": "chat-web-high",
       "planId": "chatgpt",
-      "name": "GPT-6",
+      "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "High",
-      "modelId": "gpt-6-sol",
-      "summary": "Ask for a self-contained prototype. Chat can preview mini apps in interactive code blocks.",
+      "summary": "Ask for a self-contained prototype. Chat can preview mini apps in interactive code blocks. In the older picker, select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat", "openai-release-notes"]
     },
     {
       "id": "chat-extra-high",
       "planId": "chatgpt",
-      "name": "GPT-6",
+      "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Extra High",
-      "modelId": "gpt-6-sol",
-      "summary": "The deepest GPT-6 Sol setting in Chat.",
+      "summary": "Select Latest for Extra High where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
@@ -72,7 +67,7 @@
       "surface": "ChatGPT",
       "setting": "Pro",
       "modelId": "gpt-6-astra",
-      "summary": "Powered by GPT-6 Astra. Parallel agents are rolling out to eligible accounts.",
+      "summary": "Select Latest → 6 Pro, or GPT-6 → Pro in the older picker. Powered by GPT-6 Astra. Parallel agents are rolling out to eligible accounts.",
       "sourceIds": ["openai-chat", "openai-release-notes"]
     },
     {
@@ -82,8 +77,8 @@
       "surface": "ChatGPT",
       "setting": "Instant to Extra High",
       "modelId": "gpt-5-6-sol",
-      "summary": "Select this family explicitly in Chat. It also has its own Pro option.",
-      "sourceIds": ["openai-chat"]
+      "summary": "Select this family explicitly in Chat. It has its own Pro option. OpenAI targets 23 Dec 2026 for retirement in Chat.",
+      "sourceIds": ["openai-chat", "openai-model-release-notes"]
     },
     {
       "id": "work-62-sol",
@@ -292,7 +287,7 @@
       "surface": "Claude Code",
       "setting": "Medium with Haiku 5.5 Explore workers",
       "modelId": "claude-opus-5-5",
-      "summary": "Configure a read-only Explore worker for focused code search.",
+      "summary": "Define a read-only Explore subagent with model: haiku to use Haiku for focused code search. Built-in Explore inherits Opus in this setup.",
       "sourceIds": ["claude-code-models", "claude-code-subagents"]
     },
     {
@@ -301,7 +296,7 @@
       "name": "Research",
       "surface": "Claude",
       "setting": "+ → Research, web search on",
-      "summary": "Runs a series of searches across the web and enabled connectors. It uses Opus 5.5 whichever model is selected.",
+      "summary": "Runs a series of searches across the web and enabled connectors. It uses Opus 5.5 and falls back to Opus 4.8 when needed, regardless of the selected chat model.",
       "sourceIds": ["claude-research"]
     },
     {
@@ -383,7 +378,7 @@
         {
           "choiceId": "chat-instant",
           "when": "One or two current sources can answer the question.",
-          "tradeoff": "Select View all tools, then Search, for a quick lookup with sources."
+          "tradeoff": "Select +, then Web search, for a quick lookup with sources."
         }
       ],
       "evidence": []
@@ -409,14 +404,14 @@
         {
           "choiceId": "claude-code-fable-low",
           "when": "You are recreating a complex reference app.",
-          "tradeoff": "Its strongest replication run used Low effort and still averaged roughly six hours per app."
+          "tradeoff": "Low effort averaged just over six hours per app. Max scored 3.8 percentage points higher and cost about three times as much."
         }
       ],
       "evidence": [
         {
           "kind": "result",
           "id": "plato-web-clone-bench:1",
-          "note": "Fable 5.2 Low scored 62% on nine app clones, about six hours per run. Each model ran in its own provider's coding harness."
+          "note": "Fable 5.2 Low scored 62% across nine app clones, averaging $523.65 and 6 hours 7 minutes per run. Each model ran in its own provider's coding harness."
         }
       ],
       "codingDefault": {
@@ -574,6 +569,11 @@
       "id": "openai-release-notes",
       "name": "OpenAI · ChatGPT release notes",
       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+      "id": "openai-model-release-notes",
+      "name": "OpenAI · Model release notes",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
     },
     {
       "id": "openai-deep-research",
