@@ -32,7 +32,7 @@ test('regular chat recommendations use real app labels and cover both subscripti
   assert.ok(chat);
   assert.equal(chat.name, 'GPT-6.2');
   assert.equal(chat.modelId, undefined);
-  assert.match(chat.summary, /older picker, select GPT-6 for GPT-6 Sol/);
+  assert.match(chat.summary, /Select GPT-6 for GPT-6 Sol/);
 });
 
 test('coding workflows keep their agent models and effort separate from chat choices', () => {

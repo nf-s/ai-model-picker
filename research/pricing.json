@@ -1,9 +1,31 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-14",
   "currency": "USD",
   "priceUnit": "per 1 million tokens",
   "scope": "Standard public provider API text-token pricing at short context; DeepSeek peak rates. Not subscription pricing or measured task cost.",
   "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "apiId": "gpt-6.3-astra",
+      "inputUsdPerMillion": 8,
+      "outputUsdPerMillion": 40,
+      "cachedInputUsdPerMillion": 0.4,
+      "contextTokens": 1050000,
+      "priceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "pricingNotes": "Standard API, up to 272K input tokens. Longer prompts: 2× input/cache, 1.5× output. Cache writes and tools cost extra. No Flex processing.",
+      "description": "Provider positions 6.3 Astra as its flagship model, for complex coding, visual design and research.",
+      "status": "current",
+      "longContextPricing": {
+        "thresholdTokens": 272000,
+        "thresholdOperator": ">",
+        "inputUsdPerMillion": 16,
+        "outputUsdPerMillion": 60,
+        "cachedInputUsdPerMillion": 0.8
+      }
+    },
     {
       "id": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
@@ -16,8 +38,8 @@
       "priceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "pricingNotes": "Standard API, up to 272K input tokens. Longer prompts: 2× input/cache, 1.5× output. Cache writes and tools cost extra. No Flex processing.",
-      "description": "Provider positions 6.2 Astra as its most capable model, for software, computer use and documents.",
-      "status": "current",
+      "description": "Previous Astra version; the provider's catalog names GPT-6.3 Astra as its flagship.",
+      "status": "previous",
       "longContextPricing": {
         "thresholdTokens": 272000,
         "thresholdOperator": ">",
@@ -251,7 +273,7 @@
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
-      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
+      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only. From 12 Jan 2027 cache writes cost 1.25× input.",
       "description": "Provider positions Carbon for complex reasoning and software engineering.",
       "status": "current",
       "contextType": "unified"
@@ -267,7 +289,7 @@
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-argon",
-      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
+      "pricingNotes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only. From 12 Jan 2027 cache writes cost 1.25× input.",
       "description": "Deprecated Gemini 4 reasoning model. Requests automatically route to Gemini 4 Carbon at Carbon rates from 15 Dec 2026.",
       "status": "previous",
       "contextType": "unified"
@@ -283,7 +305,7 @@
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-neon",
-      "pricingNotes": "Standard paid API; no free tier. Thinking counts as output; only implicit caching. Grounding tools add charges.",
+      "pricingNotes": "Standard paid API; no free tier. Thinking counts as output; only implicit caching. From 12 Jan 2027 cache writes cost 1.25× input. Grounding tools add charges.",
       "description": "Provider positions Neon for fast task completion in software engineering, knowledge work and science.",
       "status": "current",
       "contextType": "unified"
@@ -299,7 +321,7 @@
       "contextTokens": 1048576,
       "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
       "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
-      "pricingNotes": "Standard paid API. Thinking counts as output; only implicit caching. Grounding tools add charges.",
+      "pricingNotes": "Standard paid API. Thinking counts as output; only implicit caching. From 12 Jan 2027 cache writes cost 1.25× input. Grounding tools add charges.",
       "description": "Provider positions Hydrogen for everyday coding and agent workflows.",
       "status": "current",
       "contextType": "unified"
@@ -442,7 +464,7 @@
       "contextTokens": 256000,
       "priceUrl": "https://docs.x.ai/developers/pricing",
       "modelUrl": "https://docs.x.ai/developers/models/grok-build-0.1",
-      "pricingNotes": "Rates as listed on 16 Nov 2026. On 21 Nov 2026 the xAI pricing table no longer listed this model and its model page redirected to the model list.",
+      "pricingNotes": "Rates as listed on 16 Nov 2026. xAI release notes say it reached end of life on 19 Nov 2026 and is no longer served on the API.",
       "description": "Coding model for agentic coding workflows, released in early access.",
       "status": "previous",
       "longContextPricing": {
@@ -493,7 +515,7 @@
       "kind": "Official pricing",
       "coverage": "Paid standard token rates, promotional periods, context tiers and grounding charges.",
       "access": "Public documentation",
-      "limitations": "Thinking tokens are billed as output. Free and Contributor tiers differ. Argon requests route to Carbon at Carbon rates from 15 Dec 2026."
+      "limitations": "Thinking tokens are billed as output. Free and Contributor tiers differ. Argon requests route to Carbon at Carbon rates from 15 Dec 2026. Gemini 4 cache writes cost 1.25× input from 12 Jan 2027."
     },
     {
       "name": "DeepSeek models and pricing",
@@ -509,7 +531,7 @@
       "kind": "Official pricing",
       "coverage": "Grok standard, long-context and regional token rates.",
       "access": "Public documentation",
-      "limitations": "The pricing table applies long-context rates from 200,000 input tokens, including the threshold. Grok Build 0.1 was last listed in the 16 November 2026 price check."
+      "limitations": "The pricing table applies long-context rates from 200,000 input tokens, including the threshold. Grok Build 0.1 was last listed in the 16 November 2026 price check; the release notes give its end of life as 19 November 2026."
     }
   ]
 }

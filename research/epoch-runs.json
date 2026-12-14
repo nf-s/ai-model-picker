@@ -5,10 +5,10 @@
     "download": "https://epoch.ai/data/benchmark_data.zip",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 5 December 2026. Licensed under CC BY 4.0."
+    "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 14 December 2026. Licensed under CC BY 4.0."
   },
-  "fetchedAt": "2026-12-05",
-  "checkedAt": "2026-12-05",
+  "fetchedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
   "files": [
     {
       "id": "epoch-otis_mock_aime_2024_2025",
@@ -18,8 +18,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025",
-      "rows": 327,
-      "kept": 91
+      "rows": 333,
+      "kept": 94
     },
     {
       "id": "epoch-gpqa_diamond",
@@ -29,8 +29,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/gpqa-diamond",
-      "rows": 349,
-      "kept": 86
+      "rows": 355,
+      "kept": 89
     },
     {
       "id": "epoch-frontiermath_tiers_1_3_v2",
@@ -40,8 +40,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2",
-      "rows": 134,
-      "kept": 66
+      "rows": 136,
+      "kept": 69
     },
     {
       "id": "epoch-frontiermath_tier_4_v2",
@@ -51,8 +51,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/frontiermath-tier-4-v2",
-      "rows": 90,
-      "kept": 60
+      "rows": 93,
+      "kept": 63
     },
     {
       "id": "epoch-chess_puzzles",
@@ -62,8 +62,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/chess-puzzles",
-      "rows": 175,
-      "kept": 79
+      "rows": 180,
+      "kept": 83
     },
     {
       "id": "epoch-simpleqa_verified",
@@ -73,8 +73,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/simple-qa-verified",
-      "rows": 113,
-      "kept": 52
+      "rows": 118,
+      "kept": 55
     },
     {
       "id": "epoch-furniture_assembly",
@@ -84,8 +84,8 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/furniture-assembly",
-      "rows": 48,
-      "kept": 38
+      "rows": 51,
+      "kept": 40
     },
     {
       "id": "epoch-mirrorcode",
@@ -95,11 +95,23 @@
       "unit": "%",
       "scale": "percent",
       "url": "https://epoch.ai/benchmarks/mirrorcode",
-      "rows": 52,
-      "kept": 40
+      "rows": 53,
+      "kept": 41
     }
   ],
   "results": [
+    {
+      "file": "otis_mock_aime_2024_2025",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 97.2,
+      "mean": 97.2,
+      "stderr": 1.37,
+      "date": "2026-12-02",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F79Q2QUT6JgPFvfsiHdjtoW.eval",
+      "run": "79Q2QUT6JgPFvfsiHdjtoW"
+    },
     {
       "file": "otis_mock_aime_2024_2025",
       "model": "Inkling_xhigh",
@@ -147,6 +159,18 @@
       "date": "2026-10-15",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhB4XzBdWkdpG3WJVYqeRM8.eval",
       "run": "hB4XzBdWkdpG3WJVYqeRM8"
+    },
+    {
+      "file": "otis_mock_aime_2024_2025",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 96.7,
+      "mean": 96.7,
+      "stderr": 1.559,
+      "date": "2026-12-08",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmhHE7HfJ2kcHVfZSBGdrbE.eval",
+      "run": "mhHE7HfJ2kcHVfZSBGdrbE"
     },
     {
       "file": "otis_mock_aime_2024_2025",
@@ -923,10 +947,10 @@
       "effort": "xhigh",
       "score": 92.5,
       "mean": 92.5,
-      "stderr": 3.357,
-      "date": "2026-11-25",
-      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhhJkmDbRiebqzHeRLuardV.eval",
-      "run": "hhJkmDbRiebqzHeRLuardV"
+      "stderr": 3.427,
+      "date": "2026-12-08",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjJEXBRd5nY5xJ2VQnDHM2G.eval",
+      "run": "jJEXBRd5nY5xJ2VQnDHM2G"
     },
     {
       "file": "otis_mock_aime_2024_2025",
@@ -1011,6 +1035,18 @@
       "date": "2026-11-19",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnZUF7ahsSbH2hAZGWixCza.eval",
       "run": "nZUF7ahsSbH2hAZGWixCza"
+    },
+    {
+      "file": "otis_mock_aime_2024_2025",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 99.7,
+      "mean": 99.7,
+      "stderr": 0.278,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "BG8YL9AucYUkjJNigaui3q"
     },
     {
       "file": "otis_mock_aime_2024_2025",
@@ -1194,6 +1230,18 @@
     },
     {
       "file": "gpqa_diamond",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 91.5,
+      "mean": 91.5,
+      "stderr": 1.671,
+      "date": "2026-12-02",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKnePW5CKfnPUogPwmptYFa.eval",
+      "run": "KnePW5CKfnPUogPwmptYFa"
+    },
+    {
+      "file": "gpqa_diamond",
       "model": "Inkling_xhigh",
       "modelId": "inkling",
       "effort": "xhigh",
@@ -1239,6 +1287,18 @@
       "date": "2026-10-15",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJnKpor8c3EKWGvmyjLFVzH.eval",
       "run": "JnKpor8c3EKWGvmyjLFVzH"
+    },
+    {
+      "file": "gpqa_diamond",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 88.0,
+      "mean": 88.0,
+      "stderr": 1.961,
+      "date": "2026-12-08",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval",
+      "run": "SZGDApfMM5CeyBWBD56CvT"
     },
     {
       "file": "gpqa_diamond",
@@ -1989,12 +2049,12 @@
       "model": "inkling-2-mini_xhigh",
       "modelId": "inkling-2-mini",
       "effort": "xhigh",
-      "score": 86.8,
-      "mean": 86.8,
-      "stderr": 2.002,
+      "score": 86.9,
+      "mean": 86.9,
+      "stderr": 1.966,
       "date": "2026-11-25",
-      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBprTp4gfi2vmANoqed5g9C.eval",
-      "run": "BprTp4gfi2vmANoqed5g9C"
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbFSuJiUU6rwsG37vAHDJrj.eval",
+      "run": "bFSuJiUU6rwsG37vAHDJrj"
     },
     {
       "file": "gpqa_diamond",
@@ -2067,6 +2127,18 @@
       "date": "2026-10-12",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEkx5phukyiJhAcQodMfS2p.eval",
       "run": "Ekx5phukyiJhAcQodMfS2p"
+    },
+    {
+      "file": "gpqa_diamond",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 92.3,
+      "mean": 92.3,
+      "stderr": 1.61,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "eWS7GkVRBou456gV4bfgt6"
     },
     {
       "file": "gpqa_diamond",
@@ -2226,6 +2298,18 @@
     },
     {
       "file": "frontiermath_tiers_1_3_v2",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 69.8,
+      "mean": 69.8,
+      "stderr": 2.724,
+      "date": "2026-12-02",
+      "log": "",
+      "run": "4wdT6wckQPaqATuWBP2tKJ"
+    },
+    {
+      "file": "frontiermath_tiers_1_3_v2",
       "model": "Inkling_xhigh",
       "modelId": "inkling",
       "effort": "xhigh",
@@ -2247,6 +2331,18 @@
       "date": "2026-10-15",
       "log": "",
       "run": "e3e3h9r7Fouu4wsAeVzTnV"
+    },
+    {
+      "file": "frontiermath_tiers_1_3_v2",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 49.5,
+      "mean": 49.5,
+      "stderr": 2.967,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "UvPaA6UADaEy2yTxoRSe3h"
     },
     {
       "file": "frontiermath_tiers_1_3_v2",
@@ -2886,6 +2982,18 @@
     },
     {
       "file": "frontiermath_tiers_1_3_v2",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 80.0,
+      "mean": 80.0,
+      "stderr": 2.374,
+      "date": "2026-12-11",
+      "log": "",
+      "run": "Zv6jrqFMeYSdS9GBVwGqqW"
+    },
+    {
+      "file": "frontiermath_tiers_1_3_v2",
       "model": "muse-spark-1.3_max",
       "modelId": "muse-spark-1-3",
       "effort": "max",
@@ -3018,6 +3126,18 @@
     },
     {
       "file": "frontiermath_tier_4_v2",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 51.2,
+      "mean": 51.2,
+      "stderr": 7.903,
+      "date": "2026-12-02",
+      "log": "",
+      "run": "89yZKyWVXdkuF9D5E4wStK"
+    },
+    {
+      "file": "frontiermath_tier_4_v2",
       "model": "Inkling_xhigh",
       "modelId": "inkling",
       "effort": "xhigh",
@@ -3039,6 +3159,18 @@
       "date": "2026-10-15",
       "log": "",
       "run": "YifYkfNddMSuE8uBNdbvLi"
+    },
+    {
+      "file": "frontiermath_tier_4_v2",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 14.6,
+      "mean": 14.6,
+      "stderr": 5.589,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "AqJod9mLwNjcEtXEJjhRev"
     },
     {
       "file": "frontiermath_tier_4_v2",
@@ -3666,6 +3798,18 @@
     },
     {
       "file": "frontiermath_tier_4_v2",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 65.9,
+      "mean": 65.9,
+      "stderr": 7.498,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "fdv7xnsZkX6fHzTCRgeZdb"
+    },
+    {
+      "file": "frontiermath_tier_4_v2",
       "model": "muse-spark-1.3_max",
       "modelId": "muse-spark-1-3",
       "effort": "max",
@@ -3738,6 +3882,18 @@
     },
     {
       "file": "chess_puzzles",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 40.0,
+      "mean": 40.0,
+      "stderr": 4.924,
+      "date": "2026-12-02",
+      "log": "",
+      "run": "89SAmEChCeW3z3evyYMbgd"
+    },
+    {
+      "file": "chess_puzzles",
       "model": "Inkling_xhigh",
       "modelId": "inkling",
       "effort": "xhigh",
@@ -3771,6 +3927,18 @@
       "date": "2026-10-13",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWs3g7xtto2fZ7AhuXJfecf.eval",
       "run": "Ws3g7xtto2fZ7AhuXJfecf"
+    },
+    {
+      "file": "chess_puzzles",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 20.0,
+      "mean": 20.0,
+      "stderr": 4.02,
+      "date": "2026-12-08",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQz9kUMgTb9ko745Ld6hech.eval",
+      "run": "Qz9kUMgTb9ko745Ld6hech"
     },
     {
       "file": "chess_puzzles",
@@ -4218,6 +4386,18 @@
     },
     {
       "file": "chess_puzzles",
+      "model": "glm-5.4_max",
+      "modelId": "glm-5-4",
+      "effort": "max",
+      "score": 39.0,
+      "mean": 39.0,
+      "stderr": 4.902,
+      "date": "2026-12-03",
+      "log": "",
+      "run": "T2gPwXWBsr8KH6qL6Z47LM"
+    },
+    {
+      "file": "chess_puzzles",
       "model": "gpt-5.5-pro_xhigh",
       "modelId": "gpt-5-5-pro",
       "effort": "xhigh",
@@ -4509,12 +4689,12 @@
       "model": "inkling-2-mini_xhigh",
       "modelId": "inkling-2-mini",
       "effort": "xhigh",
-      "score": 39.0,
-      "mean": 39.0,
-      "stderr": 4.902,
+      "score": 42.0,
+      "mean": 42.0,
+      "stderr": 4.96,
       "date": "2026-11-25",
-      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSCas4rmf3i7hksNRnbiPc7.eval",
-      "run": "SCas4rmf3i7hksNRnbiPc7"
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXqL6PEHmTqEm9XNGxdK5yK.eval",
+      "run": "XqL6PEHmTqEm9XNGxdK5yK"
     },
     {
       "file": "chess_puzzles",
@@ -4587,6 +4767,18 @@
       "date": "2026-11-19",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkyJEu8dSd6wXiVaRdJjh4b.eval",
       "run": "kyJEu8dSd6wXiVaRdJjh4b"
+    },
+    {
+      "file": "chess_puzzles",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 47.0,
+      "mean": 47.0,
+      "stderr": 5.016,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "guH78FuCpREgtd4u5mN347"
     },
     {
       "file": "chess_puzzles",
@@ -4686,6 +4878,18 @@
     },
     {
       "file": "simpleqa_verified",
+      "model": "Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "effort": "",
+      "score": 39.3,
+      "mean": 39.3,
+      "stderr": 1.545,
+      "date": "2026-12-02",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FauEB5bUpZzBCWLUf9rJyfv.eval",
+      "run": "auEB5bUpZzBCWLUf9rJyfv"
+    },
+    {
+      "file": "simpleqa_verified",
       "model": "Inkling_xhigh",
       "modelId": "inkling",
       "effort": "xhigh",
@@ -4707,6 +4911,18 @@
       "date": "2026-10-15",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdNuxLdV4DWqfSvtTq6NnK8.eval",
       "run": "dNuxLdV4DWqfSvtTq6NnK8"
+    },
+    {
+      "file": "simpleqa_verified",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 12.9,
+      "mean": 12.9,
+      "stderr": 1.061,
+      "date": "2026-12-08",
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
+      "run": "7RQ4abX6PfmL9cWTb8YQNV"
     },
     {
       "file": "simpleqa_verified",
@@ -5181,12 +5397,12 @@
       "model": "inkling-2-mini_xhigh",
       "modelId": "inkling-2-mini",
       "effort": "xhigh",
-      "score": 9.0,
-      "mean": 9.0,
-      "stderr": 0.905,
+      "score": 8.6,
+      "mean": 8.6,
+      "stderr": 0.887,
       "date": "2026-11-25",
-      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiknVxrjw7i3eAx5FyBzmXU.eval",
-      "run": "iknVxrjw7i3eAx5FyBzmXU"
+      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBe4tQutqhefHtcCuqYBcbW.eval",
+      "run": "Be4tQutqhefHtcCuqYBcbW"
     },
     {
       "file": "simpleqa_verified",
@@ -5235,6 +5451,18 @@
       "date": "2026-10-09",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhvNNKdnzLvr9X8zVxWKcfk.eval",
       "run": "hvNNKdnzLvr9X8zVxWKcfk"
+    },
+    {
+      "file": "simpleqa_verified",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 29.6,
+      "mean": 29.6,
+      "stderr": 1.444,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "ZkBM4S2PAWdY6jtakf4GcL"
     },
     {
       "file": "simpleqa_verified",
@@ -5307,6 +5535,18 @@
       "date": "2026-11-20",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval",
       "run": "kJsZPr4qVFgYzKv39fBRk6"
+    },
+    {
+      "file": "furniture_assembly",
+      "model": "Qwen4-35B-A3B_xhigh",
+      "modelId": "qwen4-35b-a3b",
+      "effort": "xhigh",
+      "score": 29.2,
+      "mean": 29.2,
+      "stderr": 5.857,
+      "date": "2026-12-08",
+      "log": "",
+      "run": "3RCeYgRG2KGKor2PbrrUzG"
     },
     {
       "file": "furniture_assembly",
@@ -5718,6 +5958,18 @@
     },
     {
       "file": "furniture_assembly",
+      "model": "muse-ember-1.1_max",
+      "modelId": "muse-ember-1-1",
+      "effort": "max",
+      "score": 52.5,
+      "mean": 52.5,
+      "stderr": 6.447,
+      "date": "2026-12-10",
+      "log": "",
+      "run": "XS7idP6Wiiqx7NexLxmER4"
+    },
+    {
+      "file": "furniture_assembly",
       "model": "muse-wonder-1.0_max",
       "modelId": "muse-wonder-1-0",
       "effort": "max",
@@ -5787,6 +6039,18 @@
       "date": "2026-09-09",
       "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fj3QzF2QVnNghvyFneqEuiu.eval",
       "run": "j3QzF2QVnNghvyFneqEuiu"
+    },
+    {
+      "file": "mirrorcode",
+      "model": "claude-fable-5-2_max",
+      "modelId": "claude-fable-5-2",
+      "effort": "max",
+      "score": 98.9,
+      "mean": 98.9,
+      "stderr": 1.111,
+      "date": "2026-11-06",
+      "log": "",
+      "run": "fable52-max-mc-fixup-e3-28g8wg5nj2387he1"
     },
     {
       "file": "mirrorcode",

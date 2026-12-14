@@ -28,8 +28,8 @@ function close(actual: number | undefined, expected: number) {
 test('snapshot validates every record, source URL, unique identifier and relationship', () => {
   assert.equal(snapshot.benchmarks.length, 4);
   // Benchmarks that cannot be republished are kept outside Git.
-  assert.equal(snapshot.results.length, 163);
-  assert.equal(snapshot.models.filter((entry) => entry.pricing).length, 23);
+  assert.equal(snapshot.results.length, 170);
+  assert.equal(snapshot.models.filter((entry) => entry.pricing).length, 24);
   assert.ok(snapshot.reports.length >= 14);
   assert.ok(snapshot.sources.length >= 25);
   assert.equal(
@@ -92,7 +92,7 @@ test('Terminal-Bench mean costs retain correct trial denominators', () => {
   const rows = snapshot.results.filter(
     (entry) => entry.benchmarkId === 'terminal-bench-4-1',
   );
-  assert.equal(rows.length, 70);
+  assert.equal(rows.length, 72);
   for (const row of rows) {
     assert.ok(row.totalCostUsd !== undefined && row.trials !== undefined);
     close(row.costUsd, row.totalCostUsd / row.trials);

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-14",
   "scope": "Status of models without an API price record; priced models take theirs from pricing.json. previous: a newer model of the same line exists in the data or the provider names a replacement. preview: named as a preview and not replaced. current: the newest of its line in the data. Models not listed have no status, because the data does not settle it.",
   "models": [
     {
@@ -9,6 +9,11 @@
     },
     {
       "name": "Qwen3.6-35B-A3B",
+      "status": "previous",
+      "reason": "Replaced by Qwen4-35B-A3B."
+    },
+    {
+      "name": "Qwen4-35B-A3B",
       "status": "current",
       "reason": "No newer model of this line in the data."
     },
@@ -159,6 +164,11 @@
     },
     {
       "name": "Muse Ember",
+      "status": "previous",
+      "reason": "Replaced by Muse Ember 1.1."
+    },
+    {
+      "name": "Muse Ember 1.1",
       "status": "current",
       "reason": "No newer model of this line in the data."
     },

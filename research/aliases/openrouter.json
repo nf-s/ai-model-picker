@@ -109,6 +109,9 @@
     "tencent/hy4-preview-20260827": "hy4-preview",
     "thinkingmachines/inkling-2-mini-20261120": "inkling-2-mini",
     "z-ai/glm-5.2-20260616": "glm-5-2",
-    "z-ai/glm-5.4-20261202": "glm-5-4"
+    "z-ai/glm-5.4-20261202": "glm-5-4",
+    "openai/gpt-6.3-astra-20261211": "gpt-6.3-astra",
+    "meta/muse-ember-1.1-20261208": "muse-ember-1-1",
+    "qwen/qwen4-35b-a3b-20261203": "qwen4-35b-a3b"
   }
 }

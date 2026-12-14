@@ -1,12 +1,37 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-14",
   "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "apiId": "gpt-6.3-astra",
+      "description": "Provider positions 6.3 Astra as its flagship model, for complex coding, visual design and research.",
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cachedInput": 0.4,
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "notes": "Standard API, up to 272K input tokens. Longer prompts: 2× input/cache, 1.5× output. Cache writes and tools cost extra. No Flex processing.",
+        "contextType": "unified",
+        "contextTokens": 1050000,
+        "longContext": {
+          "input": 16,
+          "output": 60,
+          "cachedInput": 0.8,
+          "thresholdTokens": 272000,
+          "inclusive": false
+        }
+      },
+      "status": "current"
+    },
     {
       "id": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
       "apiId": "gpt-6.2-astra",
-      "description": "Provider positions 6.2 Astra as its most capable model, for software, computer use and documents.",
+      "description": "Previous Astra version; the provider's catalog names GPT-6.3 Astra as its flagship.",
       "pricing": {
         "input": 8,
         "output": 40,
@@ -24,7 +49,7 @@
           "inclusive": false
         }
       },
-      "status": "current"
+      "status": "previous"
     },
     {
       "id": "gpt-6.2-sol",
@@ -285,7 +310,7 @@
         "cachedInput": 0.2,
         "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
         "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
-        "notes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
+        "notes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only. From 12 Jan 2027 cache writes cost 1.25× input.",
         "contextType": "unified",
         "contextTokens": 1048576
       },
@@ -303,7 +328,7 @@
         "cachedInput": 0.2,
         "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
         "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-argon",
-        "notes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only.",
+        "notes": "Standard rates since 1 Dec 2026. Thinking counts as output. Implicit caching only. From 12 Jan 2027 cache writes cost 1.25× input.",
         "contextType": "unified",
         "contextTokens": 1048576
       },
@@ -321,7 +346,7 @@
         "cachedInput": 0.15,
         "url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
         "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-neon",
-        "notes": "Standard paid API; no free tier. Thinking counts as output; only implicit caching. Grounding tools add charges.",
+        "notes": "Standard paid API; no free tier. Thinking counts as output; only implicit caching. From 12 Jan 2027 cache writes cost 1.25× input. Grounding tools add charges.",
         "contextType": "unified",
         "contextTokens": 1048576
       },
@@ -339,7 +364,7 @@
         "cachedInput": 0.075,
         "url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
         "modelUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
-        "notes": "Standard paid API. Thinking counts as output; only implicit caching. Grounding tools add charges.",
+        "notes": "Standard paid API. Thinking counts as output; only implicit caching. From 12 Jan 2027 cache writes cost 1.25× input. Grounding tools add charges.",
         "contextType": "unified",
         "contextTokens": 1048576
       },
@@ -498,7 +523,7 @@
         "cachedInput": 0.2,
         "url": "https://docs.x.ai/developers/pricing",
         "modelUrl": "https://docs.x.ai/developers/models/grok-build-0.1",
-        "notes": "Rates as listed on 16 Nov 2026. On 21 Nov 2026 the xAI pricing table no longer listed this model and its model page redirected to the model list.",
+        "notes": "Rates as listed on 16 Nov 2026. xAI release notes say it reached end of life on 19 Nov 2026 and is no longer served on the API.",
         "contextType": "unified",
         "contextTokens": 256000,
         "longContext": {
@@ -539,7 +564,7 @@
       "id": "muse-ember",
       "name": "Muse Ember",
       "provider": "Meta",
-      "status": "current"
+      "status": "previous"
     },
     {
       "id": "tencent-hy4",
@@ -770,6 +795,12 @@
       "status": "current"
     },
     {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "provider": "Meta",
+      "status": "current"
+    },
+    {
       "id": "glm-5-2",
       "name": "GLM-5.2",
       "provider": "Z.ai",
@@ -797,7 +828,7 @@
       "id": "qwen3-6-35b-a3b",
       "name": "Qwen3.6-35B-A3B",
       "provider": "Alibaba",
-      "status": "current"
+      "status": "previous"
     },
     {
       "id": "qwen3-5-35b-a3b",
@@ -908,6 +939,12 @@
       "status": "current"
     },
     {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "provider": "Alibaba",
+      "status": "current"
+    },
+    {
       "id": "muse-wonder-1-0",
       "name": "Muse Wonder 1.0",
       "provider": "Meta"
@@ -982,7 +1019,7 @@
       "url": "https://www.tbench.ai/",
       "costMethod": "Derived mean per trial: reported total evaluation cost divided by reported trial count. Raw totals retained; not a per-success cost.",
       "timeMethod": "Source-reported average trial duration in seconds.",
-      "updatedAt": "2026-12-05T00:15:14.436836+00:00"
+      "updatedAt": "2026-12-12T05:30:27.410125+00:00"
     },
     {
       "id": "swe-rebench-2026-05-15-2026-07-01",
@@ -1003,7 +1040,7 @@
       "category": "general",
       "unit": "ECI points",
       "description": "A capability estimate fitted across benchmarks; ECI is unbounded and is not a percentage.",
-      "methodology": "A capability estimate fitted across benchmarks; ECI is unbounded and is not a percentage. Methodology: https://epoch.ai/eci 69 models: every model in the CSV released on or after 1 June 2026, and earlier models the app already lists. The CSV row named DeepSeek V4.1 Flash (released 9 September 2026) is left out because that name is the app identity for the later 1017 release. Attribution: Epoch AI, CC-BY 4.0",
+      "methodology": "A capability estimate fitted across benchmarks; ECI is unbounded and is not a percentage. Methodology: https://epoch.ai/eci 74 models: every model in the CSV released on or after 1 June 2026, and earlier models the app already lists. The CSV row named DeepSeek V4.1 Flash (released 9 September 2026) is left out because that name is the app identity for the later 1017 release. Attribution: Epoch AI, CC-BY 4.0",
       "url": "https://epoch.ai/eci",
       "costMethod": "No task costs are reported in this dataset.",
       "timeMethod": "No task durations are reported in this dataset."
@@ -2003,6 +2040,34 @@
       "interval": "±3.8 · 95% confidence interval"
     },
     {
+      "id": "terminal-bench-4-1:71",
+      "modelId": "gpt-6.3-astra",
+      "benchmarkId": "terminal-bench-4-1",
+      "score": 68.18,
+      "configuration": "Codex · max effort",
+      "details": "",
+      "sourceUrl": "https://www.tbench.ai/",
+      "costUsd": 5.009152,
+      "timeSeconds": 1516.2,
+      "totalCostUsd": 1653.02,
+      "trials": 330,
+      "interval": "±2.1 · 95% confidence interval"
+    },
+    {
+      "id": "terminal-bench-4-1:72",
+      "modelId": "muse-ember-1-1",
+      "benchmarkId": "terminal-bench-4-1",
+      "score": 47.27,
+      "configuration": "Muse Code · xhigh effort",
+      "details": "",
+      "sourceUrl": "https://www.tbench.ai/",
+      "costUsd": 0.101667,
+      "timeSeconds": 4205.3,
+      "totalCostUsd": 33.55,
+      "trials": 330,
+      "interval": "±3.64 · 95% confidence interval"
+    },
+    {
       "id": "swe-rebench-2026-05-15-2026-07-01:1",
       "modelId": "claude-fable-5",
       "benchmarkId": "swe-rebench-2026-05-15-2026-07-01",
@@ -2149,131 +2214,131 @@
       "id": "epoch-eci:1",
       "modelId": "claude-fable-5-2",
       "benchmarkId": "epoch-eci",
-      "score": 172.87,
+      "score": 172.35,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "169.46–176.52 · Source-reported credible interval"
+      "interval": "169.23–175.91 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:2",
       "modelId": "gpt-6.2-astra",
       "benchmarkId": "epoch-eci",
-      "score": 171.38,
+      "score": 170.77,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "168.13–174.92 · Source-reported credible interval"
+      "interval": "167.75–174.29 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:3",
       "modelId": "gemini-4-carbon",
       "benchmarkId": "epoch-eci",
-      "score": 168.89,
+      "score": 168.45,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "166.0–172.1 · Source-reported credible interval"
+      "interval": "165.69–171.67 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:4",
       "modelId": "gpt-6-astra",
       "benchmarkId": "epoch-eci",
-      "score": 168.87,
+      "score": 168.5,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "166.01–171.94 · Source-reported credible interval"
+      "interval": "165.84–171.53 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:5",
       "modelId": "claude-opus-5-5",
       "benchmarkId": "epoch-eci",
-      "score": 168.27,
+      "score": 167.89,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "165.47–171.32 · Source-reported credible interval"
+      "interval": "165.29–170.88 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:6",
       "modelId": "gpt-6.1-sol",
       "benchmarkId": "epoch-eci",
-      "score": 168.29,
+      "score": 167.96,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "165.52–171.41 · Source-reported credible interval"
+      "interval": "165.22–171.05 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:7",
       "modelId": "gpt-6.1-terra",
       "benchmarkId": "epoch-eci",
-      "score": 167.13,
+      "score": 166.79,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "164.32–170.17 · Source-reported credible interval"
+      "interval": "164.14–169.84 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:8",
       "modelId": "claude-fable-5-1",
       "benchmarkId": "epoch-eci",
-      "score": 166.71,
+      "score": 166.37,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "164.08–169.58 · Source-reported credible interval"
+      "interval": "163.97–169.13 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:9",
       "modelId": "gemini-4-hydrogen",
       "benchmarkId": "epoch-eci",
-      "score": 166.29,
+      "score": 166.06,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "163.51–169.3 · Source-reported credible interval"
+      "interval": "163.46–169.14 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:10",
       "modelId": "claude-sonnet-5-5",
       "benchmarkId": "epoch-eci",
-      "score": 166.15,
+      "score": 165.86,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "163.56–168.93 · Source-reported credible interval"
+      "interval": "163.44–168.71 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:11",
       "modelId": "gemini-4-argon",
       "benchmarkId": "epoch-eci",
-      "score": 166.28,
+      "score": 165.89,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "163.65–169.09 · Source-reported credible interval"
+      "interval": "163.45–168.7 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:12",
       "modelId": "claude-opus-5",
       "benchmarkId": "epoch-eci",
-      "score": 164.41,
+      "score": 164.16,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "161.98–167.07 · Source-reported credible interval"
+      "interval": "161.92–166.81 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:13",
       "modelId": "claude-fable-5",
       "benchmarkId": "epoch-eci",
-      "score": 163.93,
+      "score": 163.76,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "161.53–166.54 · Source-reported credible interval"
+      "interval": "161.51–166.37 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:14",
@@ -2283,97 +2348,97 @@
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "161.22–166.11 · Source-reported credible interval"
+      "interval": "161.26–166.15 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:15",
       "modelId": "gpt-5-6-sol",
       "benchmarkId": "epoch-eci",
-      "score": 162.79,
+      "score": 162.72,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "160.51–165.26 · Source-reported credible interval"
+      "interval": "160.58–165.21 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:16",
       "modelId": "gpt-5-5-pro",
       "benchmarkId": "epoch-eci",
-      "score": 162.69,
+      "score": 162.65,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "160.06–165.56 · Source-reported credible interval"
+      "interval": "160.05–165.63 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:17",
       "modelId": "muse-wonder",
       "benchmarkId": "epoch-eci",
-      "score": 161.66,
+      "score": 161.59,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "159.46–164.12 · Source-reported credible interval"
+      "interval": "159.49–164.11 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:18",
       "modelId": "kimi-k3-1-pro",
       "benchmarkId": "epoch-eci",
-      "score": 160.92,
+      "score": 160.93,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "158.72–163.31 · Source-reported credible interval"
+      "interval": "158.79–163.31 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:19",
       "modelId": "gpt-5-6-terra",
       "benchmarkId": "epoch-eci",
-      "score": 160.62,
+      "score": 160.66,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "158.37–163.06 · Source-reported credible interval"
+      "interval": "158.48–162.97 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:20",
       "modelId": "claude-haiku-5-5",
       "benchmarkId": "epoch-eci",
-      "score": 160.08,
+      "score": 160.1,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "157.93–162.45 · Source-reported credible interval"
+      "interval": "158.11–162.3 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:21",
       "modelId": "gpt-5-4-pro",
       "benchmarkId": "epoch-eci",
-      "score": 160.19,
+      "score": 160.17,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "157.76–162.9 · Source-reported credible interval"
+      "interval": "157.84–162.75 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:22",
       "modelId": "claude-opus-4-8",
       "benchmarkId": "epoch-eci",
-      "score": 159.71,
+      "score": 159.67,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "157.7–161.98 · Source-reported credible interval"
+      "interval": "157.79–161.81 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:23",
       "modelId": "deepseek-flash",
       "benchmarkId": "epoch-eci",
-      "score": 159.23,
+      "score": 158.85,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "157.07–161.6 · Source-reported credible interval"
+      "interval": "156.75–161.13 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:24",
@@ -2383,387 +2448,387 @@
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "156.56–160.85 · Source-reported credible interval"
+      "interval": "156.72–160.71 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:25",
       "modelId": "kimi-k3",
       "benchmarkId": "epoch-eci",
-      "score": 158.37,
+      "score": 158.41,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "156.41–160.48 · Source-reported credible interval"
+      "interval": "156.57–160.49 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:26",
       "modelId": "gemini-3-7-flash",
       "benchmarkId": "epoch-eci",
-      "score": 158.21,
+      "score": 158.15,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "156.25–160.32 · Source-reported credible interval"
+      "interval": "156.3–160.23 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:27",
       "modelId": "muse-spark-1-3",
       "benchmarkId": "epoch-eci",
-      "score": 158.05,
+      "score": 158.33,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "156.02–160.26 · Source-reported credible interval"
+      "interval": "156.36–160.54 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:28",
       "modelId": "grok-4-6",
       "benchmarkId": "epoch-eci",
-      "score": 157.63,
+      "score": 157.75,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "155.69–159.75 · Source-reported credible interval"
+      "interval": "155.91–159.85 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:29",
       "modelId": "qwen-3-8-max",
       "benchmarkId": "epoch-eci",
-      "score": 157.45,
+      "score": 157.43,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "155.42–159.64 · Source-reported credible interval"
+      "interval": "155.48–159.64 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:30",
       "modelId": "glm-5-3",
       "benchmarkId": "epoch-eci",
-      "score": 156.87,
+      "score": 157.0,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.75–159.11 · Source-reported credible interval"
+      "interval": "155.1–159.11 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:31",
       "modelId": "claude-sonnet-5",
       "benchmarkId": "epoch-eci",
-      "score": 156.75,
+      "score": 156.74,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.74–158.91 · Source-reported credible interval"
+      "interval": "154.84–158.91 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:32",
       "modelId": "gpt-5-6-luna",
       "benchmarkId": "epoch-eci",
-      "score": 156.68,
+      "score": 156.8,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.87–158.64 · Source-reported credible interval"
+      "interval": "155.04–158.77 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:33",
       "modelId": "gpt-6-luna",
       "benchmarkId": "epoch-eci",
-      "score": 156.36,
+      "score": 156.74,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.49–158.4 · Source-reported credible interval"
+      "interval": "154.95–158.74 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:34",
       "modelId": "grok-4.7",
       "benchmarkId": "epoch-eci",
-      "score": 156.21,
+      "score": 156.46,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.39–158.24 · Source-reported credible interval"
+      "interval": "154.65–158.43 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:35",
       "modelId": "gemini-3.1-pro-preview",
       "benchmarkId": "epoch-eci",
-      "score": 156.11,
+      "score": 156.07,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.4–157.94 · Source-reported credible interval"
+      "interval": "154.38–157.89 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:36",
       "modelId": "qwen3-8-max-0902",
       "benchmarkId": "epoch-eci",
-      "score": 155.84,
+      "score": 155.93,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "153.76–158.1 · Source-reported credible interval"
+      "interval": "153.99–158.11 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:37",
       "modelId": "deepseek-v4-pro",
       "benchmarkId": "epoch-eci",
-      "score": 155.85,
+      "score": 155.86,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "154.01–157.81 · Source-reported credible interval"
+      "interval": "154.15–157.81 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:38",
       "modelId": "muse-spark-open",
       "benchmarkId": "epoch-eci",
-      "score": 155.42,
+      "score": 155.52,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "153.34–157.64 · Source-reported credible interval"
+      "interval": "153.54–157.65 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:39",
       "modelId": "gemini-3-6-flash",
       "benchmarkId": "epoch-eci",
-      "score": 155.14,
+      "score": 155.12,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "153.3–157.1 · Source-reported credible interval"
+      "interval": "153.4–157.0 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:40",
       "modelId": "muse-spark-1-2",
       "benchmarkId": "epoch-eci",
-      "score": 154.84,
+      "score": 154.87,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "152.48–157.32 · Source-reported credible interval"
+      "interval": "152.58–157.3 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:41",
       "modelId": "grok-4-5",
       "benchmarkId": "epoch-eci",
-      "score": 154.88,
+      "score": 154.91,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "153.11–156.83 · Source-reported credible interval"
+      "interval": "153.21–156.77 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:42",
       "modelId": "muse-spark-1-1",
       "benchmarkId": "epoch-eci",
-      "score": 154.8,
+      "score": 154.78,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "152.25–157.55 · Source-reported credible interval"
+      "interval": "152.21–157.51 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:43",
       "modelId": "mistral-large-4",
       "benchmarkId": "epoch-eci",
-      "score": 154.48,
+      "score": 154.93,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "151.82–157.18 · Source-reported credible interval"
+      "interval": "152.52–157.54 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:44",
       "modelId": "deepseek-v4-flash-0731",
       "benchmarkId": "epoch-eci",
-      "score": 154.34,
+      "score": 154.33,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "152.5–156.33 · Source-reported credible interval"
+      "interval": "152.54–156.33 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:45",
       "modelId": "glm-5-3-flash",
       "benchmarkId": "epoch-eci",
-      "score": 153.58,
+      "score": 153.71,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "151.79–155.48 · Source-reported credible interval"
+      "interval": "152.07–155.52 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:46",
       "modelId": "glm-5-2",
       "benchmarkId": "epoch-eci",
-      "score": 153.02,
+      "score": 153.1,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "151.34–154.82 · Source-reported credible interval"
+      "interval": "151.56–154.8 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:47",
       "modelId": "mistral-large-4-preview",
       "benchmarkId": "epoch-eci",
-      "score": 152.72,
+      "score": 152.98,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "150.92–154.66 · Source-reported credible interval"
+      "interval": "151.34–154.72 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:48",
       "modelId": "qwen-3-8-27b",
       "benchmarkId": "epoch-eci",
-      "score": 152.56,
+      "score": 151.34,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "150.58–154.68 · Source-reported credible interval"
+      "interval": "149.62–153.15 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:49",
       "modelId": "kimi-k2-7-code",
       "benchmarkId": "epoch-eci",
-      "score": 151.11,
+      "score": 151.22,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "149.09–153.13 · Source-reported credible interval"
+      "interval": "149.24–153.24 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:50",
       "modelId": "beam-1-0",
       "benchmarkId": "epoch-eci",
-      "score": 150.8,
+      "score": 151.17,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "148.58–153.04 · Source-reported credible interval"
+      "interval": "149.08–153.3 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:51",
       "modelId": "inkling-small",
       "benchmarkId": "epoch-eci",
-      "score": 150.72,
+      "score": 150.78,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "148.98–152.55 · Source-reported credible interval"
+      "interval": "149.13–152.52 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:52",
       "modelId": "reported-deepseek-v4-pro",
       "benchmarkId": "epoch-eci",
-      "score": 150.15,
+      "score": 150.21,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "148.45–152.01 · Source-reported credible interval"
+      "interval": "148.49–151.96 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:53",
       "modelId": "gpt-5-4-mini",
       "benchmarkId": "epoch-eci",
-      "score": 149.36,
+      "score": 149.47,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "147.73–151.06 · Source-reported credible interval"
+      "interval": "147.82–151.12 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:54",
       "modelId": "inkling",
       "benchmarkId": "epoch-eci",
-      "score": 148.35,
+      "score": 148.47,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "146.75–149.95 · Source-reported credible interval"
+      "interval": "147.0–150.0 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:55",
       "modelId": "qwen3-7-plus",
       "benchmarkId": "epoch-eci",
-      "score": 147.9,
+      "score": 147.99,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "145.88–149.93 · Source-reported credible interval"
+      "interval": "146.02–150.08 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:56",
       "modelId": "minimax-m3",
       "benchmarkId": "epoch-eci",
-      "score": 147.81,
+      "score": 148.87,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "145.76–149.97 · Source-reported credible interval"
+      "interval": "146.87–150.93 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:57",
       "modelId": "nemotron-3-ultra",
       "benchmarkId": "epoch-eci",
-      "score": 146.97,
+      "score": 147.33,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "144.93–149.02 · Source-reported credible interval"
+      "interval": "145.34–149.32 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:58",
       "modelId": "qwen3-6-27b",
       "benchmarkId": "epoch-eci",
-      "score": 146.77,
+      "score": 146.83,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "144.64–148.95 · Source-reported credible interval"
+      "interval": "144.73–148.88 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:59",
       "modelId": "gemini-3-5-flash-lite",
       "benchmarkId": "epoch-eci",
-      "score": 145.58,
+      "score": 145.5,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "143.99–147.18 · Source-reported credible interval"
+      "interval": "143.93–147.11 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:60",
       "modelId": "gemini-3.1-flash-lite",
       "benchmarkId": "epoch-eci",
-      "score": 145.01,
+      "score": 144.59,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "142.9–147.17 · Source-reported credible interval"
+      "interval": "142.62–146.51 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:61",
       "modelId": "qwen3-6-35b-a3b",
       "benchmarkId": "epoch-eci",
-      "score": 144.11,
+      "score": 144.21,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "142.21–145.96 · Source-reported credible interval"
+      "interval": "142.3–146.07 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:62",
       "modelId": "qwen3-5-35b-a3b",
       "benchmarkId": "epoch-eci",
-      "score": 143.99,
+      "score": 144.02,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "141.57–146.52 · Source-reported credible interval"
+      "interval": "141.5–146.55 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:63",
@@ -2773,7 +2838,7 @@
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "141.15–144.36 · Source-reported credible interval"
+      "interval": "141.2–144.26 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:64",
@@ -2783,57 +2848,107 @@
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "140.25–143.28 · Source-reported credible interval"
+      "interval": "140.32–143.34 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:65",
       "modelId": "gemini-4-neon",
       "benchmarkId": "epoch-eci",
-      "score": 171.58,
+      "score": 170.75,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "168.27–175.32 · Source-reported credible interval"
+      "interval": "167.7–174.28 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:66",
       "modelId": "gpt-6.2-sol",
       "benchmarkId": "epoch-eci",
-      "score": 168.08,
+      "score": 167.58,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "165.13–171.37 · Source-reported credible interval"
+      "interval": "164.86–170.73 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:67",
       "modelId": "qwen4-max",
       "benchmarkId": "epoch-eci",
-      "score": 159.8,
+      "score": 159.81,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "157.54–162.25 · Source-reported credible interval"
+      "interval": "157.73–162.27 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:68",
       "modelId": "muse-ember",
       "benchmarkId": "epoch-eci",
-      "score": 158.14,
+      "score": 158.27,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "155.88–160.53 · Source-reported credible interval"
+      "interval": "156.15–160.64 · Source-reported credible interval"
     },
     {
       "id": "epoch-eci:69",
       "modelId": "inkling-2-mini",
       "benchmarkId": "epoch-eci",
-      "score": 151.67,
+      "score": 151.58,
       "configuration": "Epoch combined estimate; underlying evaluation settings vary",
       "details": "",
       "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
-      "interval": "149.82–153.63 · Source-reported credible interval"
+      "interval": "149.79–153.46 · Source-reported credible interval"
+    },
+    {
+      "id": "epoch-eci:70",
+      "modelId": "muse-ember-1-1",
+      "benchmarkId": "epoch-eci",
+      "score": 160.3,
+      "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+      "details": "",
+      "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
+      "interval": "157.86–162.95 · Source-reported credible interval"
+    },
+    {
+      "id": "epoch-eci:71",
+      "modelId": "inkling-2-small",
+      "benchmarkId": "epoch-eci",
+      "score": 158.85,
+      "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+      "details": "",
+      "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
+      "interval": "156.38–161.55 · Source-reported credible interval"
+    },
+    {
+      "id": "epoch-eci:72",
+      "modelId": "amazon-ergo-1-0",
+      "benchmarkId": "epoch-eci",
+      "score": 157.76,
+      "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+      "details": "",
+      "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
+      "interval": "155.41–160.22 · Source-reported credible interval"
+    },
+    {
+      "id": "epoch-eci:73",
+      "modelId": "glm-5-4",
+      "benchmarkId": "epoch-eci",
+      "score": 156.77,
+      "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+      "details": "",
+      "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
+      "interval": "154.68–159.02 · Source-reported credible interval"
+    },
+    {
+      "id": "epoch-eci:74",
+      "modelId": "qwen4-35b-a3b",
+      "benchmarkId": "epoch-eci",
+      "score": 151.26,
+      "configuration": "Epoch combined estimate; underlying evaluation settings vary",
+      "details": "",
+      "sourceUrl": "https://epoch.ai/data/eci_scores.csv",
+      "interval": "149.34–153.3 · Source-reported credible interval"
     },
     {
       "id": "plato-web-clone-bench:1",
@@ -3518,6 +3633,67 @@
         }
       ],
       "modelIds": []
+    },
+    {
+      "id": "vals-astra-6-3-effort",
+      "title": "GPT-6.3 Astra on the Vals Index at five effort settings",
+      "sourceName": "Vals AI",
+      "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+      "category": "general",
+      "evidenceType": "benchmark",
+      "modelNames": ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5"],
+      "configuration": "Vals Index and sub-benchmarks; GPT-6.3 Astra at Low, Medium, High, Extra High and Max; Claude Fable 5.2 at High; Claude Opus 5.5 at Max on selected benchmarks; harness and number of runs not stated",
+      "summary": "At Max, GPT-6.3 Astra scored 71.74% on the Vals Index, against 70.35% for Fable 5.2 at High. Extra High was within one point of Max on 9 benchmarks. Astra scored 43.1% on SWE-bench Multimodal, against 62.3% for Fable 5.2 and 70.2% for Opus 5.5.",
+      "limitation": "The post gives no confidence intervals, harness or number of runs. Index cost and time are given only for Low, High and Max; cost is per test. Fable 5.2 was compared at High only.",
+      "publishedAt": "2026-12-11",
+      "metrics": [
+        {
+          "label": "Astra Max Vals Index",
+          "value": 71.74,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Extra High Vals Index",
+          "value": 69.2,
+          "unit": "%"
+        },
+        {
+          "label": "Astra High Vals Index",
+          "value": 68.0,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Medium Vals Index",
+          "value": 66.1,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Low Vals Index",
+          "value": 56.3,
+          "unit": "%"
+        },
+        {
+          "label": "Fable 5.2 High Vals Index",
+          "value": 70.35,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Max time per task",
+          "value": 56.6,
+          "unit": "min"
+        },
+        {
+          "label": "Astra High time per task",
+          "value": 16.8,
+          "unit": "min"
+        },
+        {
+          "label": "Astra Max cost per test",
+          "value": 19.7,
+          "unit": "USD"
+        }
+      ],
+      "modelIds": ["gpt-6.3-astra", "claude-fable-5-2", "claude-opus-5-5"]
     }
   ],
   "sources": [
@@ -3564,7 +3740,7 @@
       "kind": "Official pricing",
       "coverage": "Paid standard token rates, promotional periods, context tiers and grounding charges.",
       "access": "Public documentation",
-      "limitations": "Thinking tokens are billed as output. Free and Contributor tiers differ. Argon requests route to Carbon at Carbon rates from 15 Dec 2026."
+      "limitations": "Thinking tokens are billed as output. Free and Contributor tiers differ. Argon requests route to Carbon at Carbon rates from 15 Dec 2026. Gemini 4 cache writes cost 1.25× input from 12 Jan 2027."
     },
     {
       "id": "deepseek-models-and-pricing",
@@ -3582,7 +3758,7 @@
       "kind": "Official pricing",
       "coverage": "Grok standard, long-context and regional token rates.",
       "access": "Public documentation",
-      "limitations": "The pricing table applies long-context rates from 200,000 input tokens, including the threshold. Grok Build 0.1 was last listed in the 16 November 2026 price check."
+      "limitations": "The pricing table applies long-context rates from 200,000 input tokens, including the threshold. Grok Build 0.1 was last listed in the 16 November 2026 price check; the release notes give its end of life as 19 November 2026."
     },
     {
       "id": "terminal-bench",
@@ -3790,6 +3966,15 @@
       "coverage": "Parallelism, coordination and sequential dependencies",
       "access": "Public research summary with paper",
       "limitations": "Aggregate architecture findings, not model recommendations."
+    },
+    {
+      "id": "vals-ai-gpt-6-3-astra-evaluation",
+      "name": "Vals AI GPT-6.3 Astra evaluation",
+      "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+      "kind": "agent benchmark",
+      "coverage": "GPT-6.3 Astra at five effort settings on the Vals Index and sub-benchmarks, compared with Claude Fable 5.2 and Claude Opus 5.5.",
+      "access": "Public report",
+      "limitations": "No intervals, harness or run count in the post."
     }
   ]
 }

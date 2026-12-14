@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-14",
   "reports": [
     {
       "id": "contra-frontier-design-december",
@@ -503,6 +503,66 @@
           "unit": "%"
         }
       ]
+    },
+    {
+      "id": "vals-astra-6-3-effort",
+      "title": "GPT-6.3 Astra on the Vals Index at five effort settings",
+      "sourceName": "Vals AI",
+      "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+      "category": "general",
+      "evidenceType": "benchmark",
+      "modelNames": ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5"],
+      "configuration": "Vals Index and sub-benchmarks; GPT-6.3 Astra at Low, Medium, High, Extra High and Max; Claude Fable 5.2 at High; Claude Opus 5.5 at Max on selected benchmarks; harness and number of runs not stated",
+      "summary": "At Max, GPT-6.3 Astra scored 71.74% on the Vals Index, against 70.35% for Fable 5.2 at High. Extra High was within one point of Max on 9 benchmarks. Astra scored 43.1% on SWE-bench Multimodal, against 62.3% for Fable 5.2 and 70.2% for Opus 5.5.",
+      "limitation": "The post gives no confidence intervals, harness or number of runs. Index cost and time are given only for Low, High and Max; cost is per test. Fable 5.2 was compared at High only.",
+      "publishedAt": "2026-12-11",
+      "metrics": [
+        {
+          "label": "Astra Max Vals Index",
+          "value": 71.74,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Extra High Vals Index",
+          "value": 69.2,
+          "unit": "%"
+        },
+        {
+          "label": "Astra High Vals Index",
+          "value": 68.0,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Medium Vals Index",
+          "value": 66.1,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Low Vals Index",
+          "value": 56.3,
+          "unit": "%"
+        },
+        {
+          "label": "Fable 5.2 High Vals Index",
+          "value": 70.35,
+          "unit": "%"
+        },
+        {
+          "label": "Astra Max time per task",
+          "value": 56.6,
+          "unit": "min"
+        },
+        {
+          "label": "Astra High time per task",
+          "value": 16.8,
+          "unit": "min"
+        },
+        {
+          "label": "Astra Max cost per test",
+          "value": 19.7,
+          "unit": "USD"
+        }
+      ]
     }
   ],
   "sources": [
@@ -649,6 +709,14 @@
       "coverage": "Parallelism, coordination and sequential dependencies",
       "access": "Public research summary with paper",
       "limitations": "Aggregate architecture findings, not model recommendations."
+    },
+    {
+      "name": "Vals AI GPT-6.3 Astra evaluation",
+      "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+      "kind": "agent benchmark",
+      "coverage": "GPT-6.3 Astra at five effort settings on the Vals Index and sub-benchmarks, compared with Claude Fable 5.2 and Claude Opus 5.5.",
+      "access": "Public report",
+      "limitations": "No intervals, harness or run count in the post."
     }
   ]
 }

@@ -69,6 +69,7 @@ aliases = {
     'Qwen3.6 27B': 'Qwen3.6-27B',
     'Qwen 3.6 35B-A3B': 'Qwen3.6-35B-A3B',
     'Gemini 3.1 Pro': 'Gemini 3.1 Pro Preview',
+    'Amazon Ergo': 'Amazon Ergo 1.0',
 }
 
 def provider_for(name, reported=None):

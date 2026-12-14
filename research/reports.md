@@ -1,6 +1,6 @@
 # Evidence snapshot
 
-Retrieved 5 December 2026. `reports.json` contained 16 cited reports and 18 source entries. `creative-benchmarks.json` contained 11 numeric rows from one benchmark. All source links are primary publisher pages.
+Retrieved 14 December 2026. `reports.json` contained 17 cited reports and 19 source entries. `creative-benchmarks.json` contained 11 numeric rows from one benchmark. All source links are primary publisher pages.
 
 ## Interpretation and integration
 
@@ -14,13 +14,15 @@ Retrieved 5 December 2026. `reports.json` contained 16 cited reports and 18 sour
 
 ## Numeric benchmark coverage
 
-| Dataset                                                             | Rows | Snapshot                                    | Selection                                                                                                |
-| ------------------------------------------------------------------- | ---: | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [Plato Web Clone Bench](https://plato.so/research/web-clone-bench/) |   11 | Retrieved 5 Dec 2026; page dated 5 Oct 2026 | Highest-scoring effort for all ten models, plus Fable 5.2 Low, the configuration cited by the App guide. |
+| Dataset                                                             | Rows | Snapshot                                     | Selection                                                                                                |
+| ------------------------------------------------------------------- | ---: | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [Plato Web Clone Bench](https://plato.so/research/web-clone-bench/) |   11 | Retrieved 14 Dec 2026; page dated 5 Oct 2026 | Highest-scoring effort for all ten models, plus Fable 5.2 Low, the configuration cited by the App guide. |
 
 The source reports Fable 5.2 Max at 65.8%, $1,585.74 and 6 hours 39 minutes per run, and Low at 62%, $523.65 and 6 hours 7 minutes. Durations are shown rounded to minutes and stored in seconds. Max was appended to preserve the App guide's link to Low and existing result IDs.
 
 The 3 December Contra report records a later round of the Frontier Design Benchmark and has its own entry. The November report keeps its dated results.
+
+On 14 December 2026 none of the sources read on 5 December had published a report after 3 December, and none reported a measured result for GPT-6.3 Astra. All their values matched. One source was added: the [Vals AI evaluation of GPT-6.3 Astra](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation), published 11 December 2026. It gives the Vals Index at five effort settings and compares Fable 5.2 at High only. The post states no intervals, harness or number of runs, and its page carries no reuse licence, so the entry holds a paraphrase, a few figures and the link. The index mixes several kinds of work and maps to no job.
 
 ## Access and limitations
 

@@ -228,6 +228,12 @@
           "job": null,
           "fit": "none",
           "note": "Compares ways of running agents, not a task."
+        },
+        {
+          "label": "vals-astra-6-3-effort",
+          "job": null,
+          "fit": "none",
+          "note": "A composite index across several kinds of work, not one task."
         }
       ]
     },

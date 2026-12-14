@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-14",
   "plans": [
     {
       "id": "chatgpt",
       "name": "ChatGPT Pro 500",
-      "usage": "GPT-6 Pro in Chat has a weekly limit. Work and Codex share a separate allowance with no five-hour limit. Ultrafast is available for GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra and GPT-6.1 Sol in Work and Codex.",
+      "usage": "GPT-6 Pro in Chat has a weekly limit. Work and Codex share a separate allowance with no five-hour limit. GPT-6.3 Astra gets about 3× the included usage of GPT-6.2 Astra at Standard speed. Ultrafast is available for GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra and GPT-6.1 Sol in Work and Codex.",
       "sourceIds": ["chatgpt-pro", "openai-work-codex", "openai-work-limits"]
     },
     {
@@ -21,7 +21,7 @@
       "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Instant",
-      "summary": "Select Latest where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
+      "summary": "Select GPT-6.2 in the picker, then Instant. Select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat", "openai-search"]
     },
     {
@@ -30,7 +30,7 @@
       "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Medium",
-      "summary": "Select Latest for standard thinking where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
+      "summary": "Select GPT-6.2 in the picker, then Medium. Select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
@@ -39,7 +39,7 @@
       "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "High",
-      "summary": "Select Latest for extended thinking where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
+      "summary": "Select GPT-6.2 in the picker, then High. Select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
@@ -48,7 +48,7 @@
       "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "High",
-      "summary": "Ask for a self-contained prototype. Chat can preview mini apps in interactive code blocks. In the older picker, select GPT-6 for GPT-6 Sol.",
+      "summary": "Ask for a self-contained prototype. Chat can preview mini apps in interactive code blocks. Select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat", "openai-release-notes"]
     },
     {
@@ -57,7 +57,7 @@
       "name": "GPT-6.2",
       "surface": "ChatGPT",
       "setting": "Extra High",
-      "summary": "Select Latest for Extra High where GPT-6.2 has rolled out. In the older picker, select GPT-6 for GPT-6 Sol.",
+      "summary": "Select GPT-6.2 in the picker, then Extra High, which Pro adds. Select GPT-6 for GPT-6 Sol.",
       "sourceIds": ["openai-chat"]
     },
     {
@@ -67,7 +67,7 @@
       "surface": "ChatGPT",
       "setting": "Pro",
       "modelId": "gpt-6-astra",
-      "summary": "Select Latest → 6 Pro, or GPT-6 → Pro in the older picker. Powered by GPT-6 Astra. Parallel agents are rolling out to eligible accounts.",
+      "summary": "Select 6 Pro beside the thinking levels, or Pro under GPT-6. Powered by GPT-6 Astra. Parallel agents are rolling out to eligible accounts.",
       "sourceIds": ["openai-chat", "openai-release-notes"]
     },
     {
@@ -85,14 +85,10 @@
       "planId": "chatgpt",
       "name": "GPT-6.2 Sol",
       "surface": "ChatGPT Work",
-      "setting": "Light",
+      "setting": "Default effort",
       "modelId": "gpt-6.2-sol",
-      "summary": "New Work chats on supported consumer plans start here. OpenAI suggests it for drafting reports and plans from several sources.",
-      "sourceIds": [
-        "openai-work-codex",
-        "openai-work-models",
-        "openai-release-notes"
-      ]
+      "summary": "OpenAI suggests it for everyday work such as drafting a report or turning several sources into a plan.",
+      "sourceIds": ["openai-work-codex", "openai-work-models"]
     },
     {
       "id": "work-terra",
@@ -125,38 +121,19 @@
       "sourceIds": ["openai-work-codex", "openai-work-models"]
     },
     {
-      "id": "codex-62-astra",
+      "id": "codex-63-astra",
       "planId": "chatgpt",
-      "name": "GPT-6.2 Astra",
+      "name": "GPT-6.3 Astra",
       "surface": "ChatGPT Work / Codex",
       "setting": "Default effort",
-      "modelId": "gpt-6.2-astra",
-      "summary": "OpenAI suggests it for demanding work across code, apps and research, such as tracing a bug across services.",
-      "sourceIds": ["openai-work-codex", "openai-work-models"]
-    },
-    {
-      "id": "codex-sol-medium",
-      "planId": "chatgpt",
-      "name": "GPT-6.1 Sol",
-      "surface": "Codex",
-      "setting": "Medium",
-      "modelId": "gpt-6.1-sol",
-      "summary": "Close to GPT-6 Astra on complex work at lower cost. Also listed for the Codex IDE extension.",
+      "modelId": "gpt-6.3-astra",
+      "summary": "OpenAI suggests it for demanding work across code, apps and research, such as tracing a bug across services. On Pro, new Work chats can start here at Medium. Access rolls out in stages.",
       "sourceIds": [
         "openai-work-codex",
         "openai-work-models",
-        "openai-subagents"
+        "openai-chat",
+        "openai-release-notes"
       ]
-    },
-    {
-      "id": "codex-sol-high",
-      "planId": "chatgpt",
-      "name": "GPT-6.1 Sol",
-      "surface": "Codex",
-      "setting": "High",
-      "modelId": "gpt-6.1-sol",
-      "summary": "OpenAI suggests 6.1 Sol for repeated, long-running work across code and apps. Allow more time for multi-file work.",
-      "sourceIds": ["openai-work-models"]
     },
     {
       "id": "codex-astra-light",
@@ -277,7 +254,7 @@
       "surface": "Claude Code",
       "setting": "Medium",
       "modelId": "claude-sonnet-5-5",
-      "summary": "Claude Code documents this as an everyday choice for clear engineering tasks.",
+      "summary": "Claude Code suggests Sonnet for lighter, well-scoped tasks. Anthropic lists bug fixing among its strengths.",
       "sourceIds": ["claude-code-models", "claude-sonnet-release"]
     },
     {
@@ -397,9 +374,9 @@
           "tradeoff": "Good for trying one flow. Use a coding agent to edit and test your repo."
         },
         {
-          "choiceId": "codex-sol-high",
-          "when": "Your design is settled and you need iterative changes in an existing repo.",
-          "tradeoff": "A practical starting point for implementation and verification."
+          "choiceId": "codex-63-astra",
+          "when": "You have a sketch or mockup to build into a screen in your repo.",
+          "tradeoff": "OpenAI suggests Astra for building a screen from a mockup. In Codex it can test the changes it makes."
         },
         {
           "choiceId": "claude-code-fable-low",
@@ -438,9 +415,9 @@
           "tradeoff": "Suited to tight reproduce, edit and test loops."
         },
         {
-          "choiceId": "codex-62-astra",
+          "choiceId": "codex-63-astra",
           "when": "The bug is intermittent, crosses services or survives the first pass.",
-          "tradeoff": "OpenAI suggests Astra for tracing a bug across services. It uses more credits per token than GPT-6.2 Sol."
+          "tradeoff": "OpenAI suggests Astra to trace a bug across services, fix it and test the change. Higher reasoning levels use the allowance faster."
         }
       ],
       "evidence": [
@@ -547,8 +524,8 @@
     },
     {
       "id": "openai-chat",
-      "name": "OpenAI · GPT-6 in ChatGPT",
-      "url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      "name": "OpenAI · Choosing a model in ChatGPT",
+      "url": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
     },
     {
       "id": "openai-work-codex",
