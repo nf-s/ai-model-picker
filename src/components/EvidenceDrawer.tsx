@@ -25,10 +25,12 @@ import { emptyFilter } from '../lib/hn-insights';
 import { tagNoJobText } from '../lib/job-rules';
 import { dollars } from '../lib/metrics';
 import type { NamedRecord } from '../lib/named';
+import type { Comparison, ProjectionDetail } from '../lib/outlook';
 import type { EvidenceRecord } from '../lib/records';
 import { lineHref, modelHref, routeHref } from '../lib/route';
 import type { HnData } from '../lib/site-data';
 import { NamedCard } from './Named';
+import { ComparisonEvidence, ProjectionEvidence } from './OutlookEvidence';
 import { CommentStream } from './parts';
 import './evidence-drawer.css';
 
@@ -37,7 +39,13 @@ import './evidence-drawer.css';
 // index holds them, or the Hacker News comments behind a crowd count or a
 // stated preference.
 export type EvidenceSpec = { title: string; note?: string } & (
-  | { kind: 'measured'; data: BriefData; records: EvidenceRecord[] }
+  | {
+      kind: 'measured';
+      data: BriefData;
+      records: EvidenceRecord[];
+      comparison?: Comparison;
+    }
+  | { kind: 'projection'; detail: ProjectionDetail }
   | { kind: 'crowd'; data: BriefData; records: EvidenceRecord[] }
   | { kind: 'named'; records: NamedRecord[] }
   | {
@@ -135,8 +143,20 @@ export default function EvidenceDrawer({
         </header>
         <div className="rd-drawer-body">
           {spec.note && <p className="rd-note">{spec.note}</p>}
-          {spec.kind === 'measured' ? (
-            <MeasuredList data={spec.data} records={spec.records} />
+          {spec.kind === 'projection' ? (
+            <ProjectionEvidence detail={spec.detail} />
+          ) : spec.kind === 'measured' ? (
+            <>
+              {spec.comparison && (
+                <ComparisonEvidence
+                  comparison={spec.comparison}
+                  data={spec.data}
+                />
+              )}
+              {(!spec.comparison || spec.records.length > 0) && (
+                <MeasuredList data={spec.data} records={spec.records} />
+              )}
+            </>
           ) : spec.kind === 'crowd' ? (
             <RecordPages
               records={spec.records}

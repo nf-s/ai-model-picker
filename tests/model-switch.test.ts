@@ -25,6 +25,7 @@ import {
 } from '../src/lib/model-page.ts';
 import type { PageTarget } from '../src/lib/model-page.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // An invented core.json: models a, b and c, a product line holding a and b,
 // a percentage benchmark with intervals, an arena rating, a general index,
@@ -198,6 +199,8 @@ function makeCore(): Core {
     coverage: { sources: [], rows: [], pending: [], tagged: [] },
     usage: null,
     namedBehindSignIn: false,
+    outlook: recordFixtures.outlook,
+    local: recordFixtures.local,
   });
 }
 

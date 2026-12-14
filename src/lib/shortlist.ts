@@ -10,6 +10,7 @@ import { benchmarkKind, computeBrief, plural } from './brief.ts';
 import type { Benchmark, BriefData, BriefFilters } from './brief.ts';
 import type { CoreJob } from './core-schema.ts';
 import { openFields } from './fields.ts';
+import { fits, memoryChoices } from './local.ts';
 import type { ShortlistRoute } from './route.ts';
 
 // The Shortlist: the models left after a few questions, in the order of one
@@ -17,7 +18,10 @@ import type { ShortlistRoute } from './route.ts';
 // ordering benchmark keeps its own scale, and a model without a result on it
 // is listed apart, never placed.
 
-export type Answers = Pick<ShortlistRoute, 'runs' | 'price' | 'current'>;
+export type Answers = Pick<
+  ShortlistRoute,
+  'runs' | 'memory' | 'price' | 'current'
+>;
 export type Step = { removed: number; label: string };
 export type Narrowed = { total: number; steps: Step[]; rows: MatrixRow[] };
 
@@ -33,8 +37,13 @@ export function narrow(rows: readonly MatrixRow[], answers: Answers): Narrowed {
   };
   if (answers.current)
     step((row) => row.model.status === 'current', 'not current');
+  // A model removed here may not be open-weight, may have no recorded size
+  // or may be too large; the label is true of each.
   if (answers.runs === 'local')
-    step((row) => row.local.passes, 'not in local use');
+    step(
+      (row) => fits(row.local, answers.memory),
+      `not recorded as fitting ${answers.memory} GB`,
+    );
   if (answers.runs === 'priced')
     step((row) => row.model.output !== null, 'no API price recorded');
   const ceiling = answers.price;
@@ -52,13 +61,27 @@ export function narrow(rows: readonly MatrixRow[], answers: Answers): Narrowed {
 export type Advice = { label: string; change: Partial<Answers>; left: number };
 
 // When no model meets the answers: each single answer that, set back to its
-// default, would leave models, and how many.
+// default, would leave models, and how many; with On this machine, also the
+// smallest larger memory choice that would.
 export function advice(rows: readonly MatrixRow[], answers: Answers): Advice[] {
   const tries: { label: string; change: Partial<Answers> }[] = [];
   if (answers.price !== null)
     tries.push({
       label: 'setting Output price to Any',
       change: { price: null },
+    });
+  const more =
+    answers.runs === 'local'
+      ? memoryChoices.find(
+          (memory) =>
+            memory > answers.memory &&
+            narrow(rows, { ...answers, memory }).rows.length > 0,
+        )
+      : undefined;
+  if (more !== undefined)
+    tries.push({
+      label: `choosing more memory (${more} GB)`,
+      change: { memory: more },
     });
   if (answers.runs !== 'any')
     tries.push({ label: 'setting Runs to Any', change: { runs: 'any' } });

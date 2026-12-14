@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "rule": "Exact Arena names to the Epoch name whose release date they take.",
+  "aliases": {
+    "Atlas 1": "Atlas 1",
+    "Atlas 2 (High)": "Atlas 2",
+    "Cedar 30B": "Cedar 30B"
+  }
+}

@@ -3,7 +3,6 @@ import { Pin } from 'lucide-react';
 import {
   cellText,
   highest,
-  localUseRule,
   publishedInterval,
   sourceLabel,
 } from '../lib/benchmark-matrix';
@@ -40,6 +39,7 @@ import {
 import type { Choice, ShortlistList } from '../lib/shortlist';
 import { measuredSpec } from './Bands';
 import { EvidenceButton } from './EvidenceDrawer';
+import { LocalFigures, LocalNote, MemorySelect } from './Memory';
 import './shortlist.css';
 
 const go = (route: ShortlistRoute) => {
@@ -48,7 +48,7 @@ const go = (route: ShortlistRoute) => {
 
 const runLabels: Record<ShortlistRuns, string> = {
   any: 'Any',
-  local: 'Local use',
+  local: 'On this machine',
   priced: 'API price recorded',
 };
 
@@ -173,12 +173,25 @@ function Questions({
                 {runLabels[runs]}
               </Chip>
             ))}
+            {route.runs === 'local' && (
+              <MemorySelect
+                local={data.core.local}
+                value={route.memory}
+                onChange={(memory) => {
+                  if (memory !== null) go({ ...route, memory });
+                }}
+              />
+            )}
           </div>
-          <p className="rd-note rd-sl-def">
-            Local use: {localUseRule.labels} or more Hacker News labels in a
-            local setting and at least {localUseRule.share * 100}% of the
-            model&rsquo;s labels. The model list does not record open weights.
-          </p>
+          {route.runs === 'local' && (
+            <div className="rd-sl-def">
+              <LocalNote
+                local={data.core.local}
+                memory={route.memory}
+                outlook={advanced}
+              />
+            </div>
+          )}
         </div>
       )}
       <div className="rd-sl-q">
@@ -391,6 +404,11 @@ function Row({
           {model.provider}
           {model.status && model.status !== 'current' && ` · ${model.status}`}
         </small>
+        {route.runs === 'local' && row.local && (
+          <div className="rd-sl-local">
+            <LocalFigures local={data.core.local} entry={row.local} />
+          </div>
+        )}
       </div>
       <div className="rd-sl-meta">
         {model.output === null ? (

@@ -1,0 +1,22 @@
+/* The memory choice and a model's recorded size, shared by Shortlist,
+   Benchmarks, Profiles and Local outlook. */
+.rd-memory {
+  max-width: 100%;
+  min-height: 32px;
+}
+.rd-local {
+  color: var(--rd-ink2);
+  font-size: 12px;
+}
+.rd-local a {
+  color: var(--rd-ink);
+  white-space: nowrap;
+  text-decoration-color: var(--rd-line);
+  text-underline-offset: 3px;
+}
+.rd-local a:hover {
+  text-decoration-color: var(--rd-accent);
+}
+.rd-local-basis {
+  color: var(--rd-ink3);
+}

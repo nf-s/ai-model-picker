@@ -1,0 +1,206 @@
+{
+  "source": {
+    "name": "Epoch AI benchmarking hub",
+    "url": "https://epoch.ai/benchmarks/use-this-data",
+    "download": "https://epoch.ai/data/benchmark_data.zip",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 1 December 2025. Licensed under CC BY 4.0."
+  },
+  "fetchedAt": "2025-12-01",
+  "checkedAt": "2025-12-01",
+  "index": {
+    "id": "epoch-eci",
+    "file": "epoch_capabilities_index/eci_scores.csv",
+    "name": "Epoch Capabilities Index",
+    "unit": "ECI",
+    "url": "https://epoch.ai/eci",
+    "rows": 8,
+    "undated": 0
+  },
+  "models": [
+    {
+      "name": "Atlas 1",
+      "released": "2024-01-15",
+      "accessibility": "API access",
+      "score": 120.0,
+      "lower": 118.0,
+      "upper": 122.0
+    },
+    {
+      "name": "Pine 7B",
+      "released": "2024-03-01",
+      "accessibility": "Open weights (unrestricted)",
+      "score": 110.0,
+      "lower": 108.0,
+      "upper": 112.0
+    },
+    {
+      "name": "Atlas 2",
+      "released": "2024-09-01",
+      "accessibility": "API access",
+      "score": 130.0,
+      "lower": 128.0,
+      "upper": 132.0
+    },
+    {
+      "name": "Cedar 30B",
+      "released": "2025-03-01",
+      "accessibility": "Open weights (restricted use)",
+      "score": 125.0,
+      "lower": 123.0,
+      "upper": 127.0
+    },
+    {
+      "name": "Oak 300B",
+      "released": "2025-06-01",
+      "accessibility": "Open weights (unrestricted)",
+      "score": 135.0,
+      "lower": 133.0,
+      "upper": 137.0
+    },
+    {
+      "name": "Atlas 3",
+      "released": "2025-09-01",
+      "accessibility": "API access",
+      "score": 140.0,
+      "lower": 138.0,
+      "upper": 142.0
+    },
+    {
+      "name": "Birch Mini",
+      "released": "2025-10-01",
+      "accessibility": "Unknown",
+      "score": 128.0,
+      "lower": 126.0,
+      "upper": 130.0
+    },
+    {
+      "name": "Elm",
+      "released": "2025-11-01",
+      "accessibility": "Open weights (non-commercial)",
+      "score": 150.0,
+      "lower": 148.0,
+      "upper": 152.0
+    }
+  ],
+  "files": [
+    {
+      "id": "epoch-otis_mock_aime_2024_2025",
+      "file": "otis_mock_aime_2024_2025",
+      "name": "OTIS Mock AIME 2024-2025 (Epoch run)",
+      "unit": "%",
+      "url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025",
+      "rows": 2,
+      "leftOut": 0,
+      "groups": 2
+    },
+    {
+      "id": "epoch-gpqa_diamond",
+      "file": "gpqa_diamond",
+      "name": "GPQA Diamond (Epoch run)",
+      "unit": "%",
+      "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "rows": 2,
+      "leftOut": 0,
+      "groups": 2
+    },
+    {
+      "id": "epoch-simpleqa_verified",
+      "file": "simpleqa_verified",
+      "name": "SimpleQA Verified (Epoch run)",
+      "unit": "%",
+      "url": "https://epoch.ai/benchmarks/simple-qa-verified",
+      "rows": 2,
+      "leftOut": 0,
+      "groups": 2
+    }
+  ],
+  "groups": [
+    {
+      "file": "otis_mock_aime_2024_2025",
+      "name": "Atlas 2",
+      "released": "2024-09-01",
+      "accessibility": "API access",
+      "score": 80.0
+    },
+    {
+      "file": "otis_mock_aime_2024_2025",
+      "name": "Cedar 30B",
+      "released": "2025-03-01",
+      "accessibility": "Open weights (restricted use)",
+      "score": 60.0
+    },
+    {
+      "file": "gpqa_diamond",
+      "name": "Atlas 2",
+      "released": "2024-09-01",
+      "accessibility": "API access",
+      "score": 80.0
+    },
+    {
+      "file": "gpqa_diamond",
+      "name": "Cedar 30B",
+      "released": "2025-03-01",
+      "accessibility": "Open weights (restricted use)",
+      "score": 60.0
+    },
+    {
+      "file": "simpleqa_verified",
+      "name": "Atlas 2",
+      "released": "2024-09-01",
+      "accessibility": "API access",
+      "score": 80.0
+    },
+    {
+      "file": "simpleqa_verified",
+      "name": "Cedar 30B",
+      "released": "2025-03-01",
+      "accessibility": "Open weights (restricted use)",
+      "score": 60.0
+    }
+  ],
+  "releases": [
+    {
+      "name": "Atlas 1",
+      "released": "2024-01-15",
+      "accessibility": "API access"
+    },
+    {
+      "name": "Pine 7B",
+      "released": "2024-03-01",
+      "accessibility": "Open weights (unrestricted)"
+    },
+    {
+      "name": "Atlas 2",
+      "released": "2024-09-01",
+      "accessibility": "API access"
+    },
+    {
+      "name": "Cedar 30B",
+      "released": "2025-03-01",
+      "accessibility": "Open weights (restricted use)"
+    },
+    {
+      "name": "Oak 300B",
+      "released": "2025-06-01",
+      "accessibility": "Open weights (unrestricted)"
+    },
+    {
+      "name": "Atlas 3",
+      "released": "2025-09-01",
+      "accessibility": "API access"
+    },
+    {
+      "name": "Birch Mini",
+      "released": "2025-10-01",
+      "accessibility": "Unknown"
+    },
+    {
+      "name": "Elm",
+      "released": "2025-11-01",
+      "accessibility": "Open weights (non-commercial)"
+    }
+  ],
+  "conflicting": []
+}

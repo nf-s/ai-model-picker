@@ -52,6 +52,29 @@ export const attributions: Attribution[] = [
     checkedAt: '2026-12-14',
   },
   {
+    source: 'Epoch AI local outlook',
+    material:
+      'Index scores, release dates, weight availability and benchmark runs',
+    url: 'https://epoch.ai/benchmarks/use-this-data',
+    licence: ccBy,
+    credit:
+      'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource]. Accessed 14 December 2026. Licensed under CC BY 4.0.',
+    changes:
+      'Compared dated results by memory limit and fitted rates of change to the monthly best scores.',
+    checkedAt: '2026-12-14',
+  },
+  {
+    source: 'LMArena local outlook',
+    material: 'Ratings and licences for eight Arena leaderboards',
+    url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+    licence: ccBy,
+    credit:
+      'Source: Arena leaderboard dataset (huggingface.co/datasets/lmarena-ai/leaderboard-dataset), latest split as published 19 November–10 December 2026. Licensed under CC BY 4.0.',
+    changes:
+      'Matched release dates to Epoch and compared the best rating for each release by memory limit.',
+    checkedAt: '2026-12-14',
+  },
+  {
     source: 'OpenRouter',
     material:
       'Usage from the OpenRouter Data API: 30-day token shares per model and 7-day task tags with their top models',

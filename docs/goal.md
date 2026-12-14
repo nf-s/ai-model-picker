@@ -19,6 +19,8 @@ A job is a real piece of work with its limits: the kind of task, the app or codi
 5. It states its conditions. A result belongs to a model, a tool, an effort level and a date, and is not carried over to another.
 6. It says when the evidence is thin, old or about a replaced model. Missing values are not estimated.
 
+Local outlook is the only view that projects future scores. It labels the projection, shows its back-test and never uses it to order models or fill gaps in measured results. The memory filter distinguishes published sizes from calculated estimates.
+
 ## What the project collects
 
 - Published benchmark results and official API prices, read by hand.

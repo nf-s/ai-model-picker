@@ -1,0 +1,4 @@
+Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group,model_versions
+Gemini 4 Neon,Gemini 4 Neon,170.75,167.7,174.28,2026-11-18,Google DeepMind,United States of America,API access,Closed weights,
+DeepSeek V4 Pro 0813,DeepSeek V4 Pro 0813,158.1,155.9,160.4,2026-08-13,DeepSeek,China,Open weights (unrestricted),Open weights,
+Spruce,Spruce,101.5,,,,Invented Lab,,Unknown,Other,

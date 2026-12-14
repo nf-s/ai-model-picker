@@ -1,5 +1,16 @@
 /* Profiles: the pinned models, then one strip per benchmark, each on its own
    axis. Two strips side by side from 900 px. */
+.rd-pf,
+.rd-pf-pick,
+.rd-pf-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rd-pf-model {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
 .rd-pf-pick {
   display: grid;
   gap: 12px;
@@ -28,6 +39,17 @@
 .rd-pf-set:disabled {
   opacity: 0.5;
   cursor: default;
+}
+.rd-pf-set-pick {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.rd-pf-set-pick .rd-memory {
+  min-height: 40px;
 }
 .rd-pf-x {
   color: var(--rd-ink3);

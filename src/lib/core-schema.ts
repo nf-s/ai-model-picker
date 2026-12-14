@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { hnThemeSchema } from './hn-published.ts';
+import { memoryChoices } from './local.ts';
 import { recordSchema, stances } from './records.ts';
 
 // build/records/core.json as `npm run records:build` writes it. The app reads
@@ -134,6 +135,248 @@ const usageSchema = z.strictObject({
   }),
 });
 
+// Open-weight models' recorded sizes from research/local-models.json, entered
+// by hand from the linked sources. Every model here has a memory figure for a
+// 4-bit build: stated by a source, or computed from the parameters by
+// `method`.
+const localSchema = z.strictObject({
+  checkedAt: day,
+  method: z.strictObject({
+    gbPerBillion: z.number().positive(),
+    overhead: z.number().positive(),
+    bits: z.number().int().positive(),
+  }),
+  tiers: z.array(z.strictObject({ gb: z.number().positive(), label: text })),
+  models: z.array(
+    z.strictObject({
+      modelId: text,
+      released: z.strictObject({ date: day, url: z.httpUrl() }),
+      licence: z.strictObject({
+        class: z.enum([
+          'unrestricted',
+          'restricted',
+          'non-commercial',
+          'unknown',
+        ]),
+        name: z.string(),
+        url: z.httpUrl(),
+      }),
+      parameters: z.strictObject({
+        totalB: z.number().positive(),
+        // null for a dense model.
+        activeB: z.number().positive().nullable(),
+        basis: z.enum(['card', 'name']),
+        url: z.httpUrl(),
+        note: z.string(),
+      }),
+      memory: z.strictObject({
+        gb: z.number().positive(),
+        basis: z.enum(['stated', 'computed']),
+        url: z.httpUrl(),
+        note: z.string(),
+      }),
+    }),
+  ),
+});
+
+// The outlook uses source rows, including models outside the model list.
+// Only open rows used to compare memory choices carry size fields.
+const outlookRow = z.strictObject({
+  name: text,
+  modelId: text.nullable(),
+  released: day,
+  score: z.number(),
+  url: z.httpUrl(),
+});
+const hostedRow = outlookRow.extend({ open: z.literal(false) });
+const openRow = outlookRow.extend({ open: z.literal(true) });
+const sizedRow = openRow
+  .extend({
+    needGb: z.number().positive().nullable(),
+    sizeUrl: z.httpUrl().nullable(),
+    totalB: z.number().positive().nullable(),
+    activeB: z.number().positive().nullable(),
+  })
+  .refine(
+    ({ needGb, sizeUrl, totalB, activeB }) =>
+      (needGb === null) === (sizeUrl === null) &&
+      (needGb === null) === (totalB === null) &&
+      (activeB === null || (totalB !== null && activeB <= totalB)),
+  );
+
+const backtestRow = z.strictObject({
+  origin: day,
+  target: day,
+  low: z.number(),
+  mid: z.number(),
+  high: z.number(),
+  actual: z.number(),
+  actualModel: openRow,
+  error: z.number(),
+});
+const backtestSchema = z
+  .strictObject({
+    horizon: z.literal(12),
+    forecasts: z.number().int().positive(),
+    meanError: z.number(),
+    meanAbsError: z.number().nonnegative(),
+    inRange: count,
+    ranHigh: count,
+    latest: backtestRow,
+    rows: z.array(backtestRow),
+  })
+  .refine(
+    ({ forecasts, rows, inRange, ranHigh }) =>
+      forecasts === rows.length && inRange <= forecasts && ranHigh <= forecasts,
+  );
+const projectedScore = z.strictObject({
+  score: z.number(),
+  // Below the first hosted record: null. Above the last: months past it,
+  // which are themselves null when there is no positive hosted pace.
+  matches: z
+    .union([
+      hostedRow,
+      z.strictObject({ monthsPast: z.number().nonnegative().nullable() }),
+    ])
+    .nullable(),
+});
+const windowMonths = z.literal([12, 24, 36]);
+const inWindowOrder = (rows: { months: number }[]) =>
+  rows.map((row) => row.months).join() === '12,24,36';
+const projectionSchema = z.strictObject({
+  builtFrom: day,
+  paces: z
+    .array(
+      z.strictObject({
+        months: windowMonths,
+        pointsPerYear: z.number().nonnegative().nullable(),
+      }),
+    )
+    .refine(inWindowOrder),
+  slowestYearGain: z.number().nonnegative().nullable(),
+  uses: z.strictObject({
+    low: z.union([windowMonths, z.literal('year')]),
+    mid: windowMonths,
+    high: windowMonths,
+  }),
+  horizons: z
+    .array(
+      z.strictObject({
+        months: windowMonths,
+        date: day,
+        low: projectedScore,
+        mid: projectedScore,
+        high: projectedScore,
+      }),
+    )
+    .refine(inWindowOrder),
+  records: z.array(sizedRow),
+  hosted: z.array(hostedRow),
+  backtest: backtestSchema.nullable(),
+});
+
+const outlookBenchmark = z.strictObject({
+  id: text,
+  name: text,
+  url: z.httpUrl(),
+  readAt: day,
+});
+const outlookJob = z
+  .strictObject({
+    benchmark: z.union([
+      outlookBenchmark.extend({
+        source: z.literal('lmarena'),
+        unit: z.literal('Arena rating'),
+        publishedAt: day,
+      }),
+      outlookBenchmark.extend({
+        source: z.literal('epoch'),
+        unit: z.literal('%'),
+        publishedAt: z.null(),
+      }),
+    ]),
+    job: z.strictObject({ id: jobId, label: text }).nullable(),
+    best: sizedRow.nullable(),
+    hosted: hostedRow.nullable(),
+    hostedBest: hostedRow.nullable(),
+    lagMonths: z.number().nonnegative().nullable(),
+    reason: text.nullable(),
+    hostedLeftOut: count.nullable(),
+  })
+  .refine(
+    ({ benchmark, hostedLeftOut }) =>
+      (benchmark.source === 'epoch') === (hostedLeftOut === null),
+  );
+const outlookMemory = z.literal([...memoryChoices]).nullable();
+const outlookTier = z.strictObject({
+  gb: outlookMemory,
+  label: text,
+  now: z.strictObject({
+    best: sizedRow.nullable(),
+    gap: z.number().nullable(),
+    lagMonths: z.number().nonnegative().nullable(),
+    matched: hostedRow.nullable(),
+    reason: text.nullable(),
+  }),
+  byJob: z.array(outlookJob),
+  more: z.array(
+    z
+      .strictObject({
+        gb: outlookMemory,
+        best: sizedRow.nullable(),
+        gapNow: z.number().nonnegative().nullable(),
+        monthsAhead: count,
+        monthsCompared: count,
+        largestGap: z.number().nonnegative().nullable(),
+        comparisons: z.array(
+          z.strictObject({
+            date: day,
+            base: z.number(),
+            larger: z.number(),
+            ahead: z.boolean(),
+          }),
+        ),
+      })
+      .refine(
+        ({ monthsAhead, monthsCompared, comparisons }) =>
+          monthsCompared === comparisons.length &&
+          monthsAhead === comparisons.filter((row) => row.ahead).length,
+      ),
+  ),
+  projection: projectionSchema.nullable(),
+});
+const outlookSource = z.strictObject({
+  attribution: text,
+  fetchedAt: day,
+  checkedAt: day,
+});
+export const coreOutlookSchema = z
+  .strictObject({
+    asOf: day,
+    index: outlookSource.extend({
+      id: text,
+      name: text,
+      url: z.httpUrl(),
+      unit: text,
+    }),
+    arena: outlookSource,
+    hosted: z.strictObject({
+      best: hostedRow,
+      pointsPerYear: z.number().nonnegative(),
+    }),
+    openWithoutSize: count,
+    openRows: count,
+    tiers: z
+      .array(outlookTier)
+      .refine(
+        (tiers) =>
+          tiers.map((tier) => tier.gb).join() ===
+          [...memoryChoices, null].join(),
+        'expected the memory choices followed by any size',
+      ),
+  })
+  .refine(({ openWithoutSize, openRows }) => openWithoutSize <= openRows);
+
 export const coreSchema = z
   .strictObject({
     sources: z.strictObject({
@@ -236,6 +479,8 @@ export const coreSchema = z
     }),
     usage: usageSchema.nullable(),
     namedBehindSignIn: z.boolean(),
+    local: localSchema,
+    outlook: coreOutlookSchema,
   })
   .superRefine((core, ctx) => {
     const issue = (message: string) =>
@@ -266,6 +511,19 @@ export const coreSchema = z
       if (typeof benchmark === 'string' && !benchmarks.has(benchmark))
         issue(`${record.id}: unknown benchmark`);
     }
+    // The pages offer these memory choices and label each with its tier.
+    if (core.local.tiers.map((tier) => tier.gb).join() !== memoryChoices.join())
+      issue(`local tiers: not the memory choices ${memoryChoices.join(', ')}`);
+    const local = new Set<string>();
+    for (const entry of core.local.models) {
+      if (!models.has(entry.modelId))
+        issue(`local ${entry.modelId}: unknown model`);
+      if (local.has(entry.modelId)) issue(`local ${entry.modelId}: repeated`);
+      local.add(entry.modelId);
+      const { activeB, totalB } = entry.parameters;
+      if (activeB !== null && activeB > totalB)
+        issue(`local ${entry.modelId}: more active than total parameters`);
+    }
   });
 
 export type Core = z.infer<typeof coreSchema>;
@@ -274,3 +532,7 @@ export type CoreBenchmark = z.infer<typeof coreBenchmarkSchema>;
 export type CoreModel = Core['models'][number];
 export type CoreUsage = NonNullable<Core['usage']>;
 export type Preference = Core['preferences'][number];
+export type CoreLocal = Core['local'];
+export type CoreOutlook = Core['outlook'];
+export type OutlookRow = z.infer<typeof outlookRow> & { open: boolean };
+export type LocalModel = CoreLocal['models'][number];

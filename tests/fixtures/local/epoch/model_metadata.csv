@@ -1,0 +1,9 @@
+model_version,model_group,date,display_name,organization,country,accessibility,training_compute_flop
+,,,,,,,
+gemini-4-neon_xhigh,Gemini 4 Neon,2026-11-18,Gemini 4 Neon (xhigh),Google DeepMind,United States of America,API access,
+claude-opus-5-5_max,Claude Opus 5.5,2026-09-22,Claude Opus 5.5 (max),Anthropic,United States of America,API access,
+claude-opus-5-5-fallback_max,Claude Opus 5.5,2026-09-22,Claude Opus 5.5 fallback (max),Anthropic,United States of America,API access,
+claude-sonnet-4-6_32K,Claude Sonnet 4.6,2026-02-17,Claude Sonnet 4.6 (32K),Anthropic,United States of America,API access,
+deepseek-v4-pro-0813_max,DeepSeek V4 Pro 0813,2026-08-13,DeepSeek V4 Pro 0813 (max),DeepSeek,China,Open weights (unrestricted),
+deepseek-v4-pro-0813_max,DeepSeek V4 Pro 0813,2026-08-14,DeepSeek V4 Pro 0813 (max),DeepSeek,China,Open weights (unrestricted),
+spruce-base,Spruce,,Spruce,Invented Lab,,,

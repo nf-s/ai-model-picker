@@ -3,6 +3,7 @@ import type {
   CoreJob,
   CoreModel,
   CoreUsage,
+  LocalModel,
   Preference,
 } from './core-schema.ts';
 import { hnThemeSchema } from './hn-published.ts';
@@ -71,6 +72,8 @@ export type BriefData = {
   measuredByModel: Map<string, EvidenceRecord[]>;
   // Restricted benchmarks by the job their category maps to.
   restrictedByJob: Map<string, string[]>;
+  // Open-weight models' recorded sizes, by model id.
+  localById: Map<string, LocalModel>;
   // The last day of the Hacker News collection; periods count back from it.
   end: string;
 };
@@ -318,6 +321,9 @@ export function prepareBrief(
     measured,
     measuredByModel,
     restrictedByJob,
+    localById: new Map(
+      core.local.models.map((entry) => [entry.modelId, entry]),
+    ),
     end: core.sources.hn.endAt.slice(0, 10),
   };
 }

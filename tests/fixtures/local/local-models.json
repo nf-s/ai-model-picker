@@ -1,0 +1,157 @@
+{
+  "checkedAt": "2025-12-01",
+  "method": {
+    "gbPerBillion": 0.606,
+    "overhead": 1.1,
+    "bits": 4,
+    "basis": "Invented fixture."
+  },
+  "tiers": [
+    {
+      "gb": 22,
+      "label": "22 GB fixture"
+    },
+    {
+      "gb": 48,
+      "label": "48 GB fixture"
+    },
+    {
+      "gb": 75,
+      "label": "75 GB fixture"
+    },
+    {
+      "gb": 100,
+      "label": "100 GB fixture"
+    },
+    {
+      "gb": 200,
+      "label": "200 GB fixture"
+    },
+    {
+      "gb": 400,
+      "label": "400 GB fixture"
+    }
+  ],
+  "models": [
+    {
+      "name": "Pine 7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Pine 7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-03-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Cedar 30B",
+      "modelId": "cedar-30b",
+      "names": {
+        "epoch": ["Cedar 30B"],
+        "arena": ["Cedar 30B"]
+      },
+      "released": {
+        "date": "2025-03-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 30,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Oak 300B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Oak 300B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-06-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 300,
+        "activeB": 20,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Birch Mini",
+      "modelId": "birch-mini",
+      "names": {
+        "epoch": ["Birch Mini"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-10-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 24,
+        "activeB": 3,
+        "basis": "card",
+        "url": "https://example.org/birch-mini",
+        "note": ""
+      },
+      "memory": {
+        "gb": 15,
+        "basis": "stated",
+        "url": "https://example.org/birch-mini",
+        "note": "Native 4-bit checkpoint."
+      }
+    }
+  ]
+}

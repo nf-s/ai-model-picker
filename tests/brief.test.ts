@@ -22,6 +22,7 @@ import type { BriefFilters, Signal } from '../src/lib/brief.ts';
 import { coreSchema } from '../src/lib/core-schema.ts';
 import type { Core } from '../src/lib/core-schema.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // A small invented core.json: models a to f, a coding job measured by two
 // benchmarks for coding agents and an arena rating for chat, a sub-job
@@ -239,6 +240,8 @@ function makeCore(): Core {
     coverage: { sources: [], rows: [], pending: [], tagged: [] },
     usage: null,
     namedBehindSignIn: false,
+    outlook: recordFixtures.outlook,
+    local: recordFixtures.local,
   });
 }
 

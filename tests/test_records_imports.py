@@ -34,6 +34,8 @@ SAMPLE_BOARDS = tuple(
     if (board[0], board[1]) in {('webdev', 'overall'), ('agent', 'overall'), ('text_style_control', 'math')}
 )
 SAMPLE_FILES = tuple(entry for entry in import_epoch.FILES if entry[0] == 'gpqa_diamond')
+SAMPLE_HISTORY = (('webdev', 'overall'), ('text_style_control', 'math'))
+SAMPLE_GROUP_FILES = ('gpqa_diamond',)
 LMARENA_ALIASES = import_common.read_aliases(ROOT / 'research/aliases/lmarena.json', SNAPSHOT_IDS)
 EPOCH_ALIASES = import_common.read_aliases(ROOT / 'research/aliases/epoch.json', SNAPSHOT_IDS)
 OPENROUTER_ALIASES = import_common.read_aliases(ROOT / 'research/aliases/openrouter.json', SNAPSHOT_IDS)
@@ -197,15 +199,58 @@ class TestLmarenaImport(Folder):
             import_lmarena.download(folder, get=get, pause=lambda _seconds: None)
 
 
+class TestLmarenaHistory(Folder):
+    """research/lmarena-history.json: every row of the listed leaderboards, matched or not, with its licence."""
+
+    def convert(self, folder=FIXTURES / 'lmarena'):
+        with patch.object(import_lmarena, 'HISTORY', SAMPLE_HISTORY):
+            return import_lmarena.convert_history(folder)
+
+    def test_sample_rows(self):
+        data, counts = self.convert()
+        self.assertEqual(counts, {'webdev/overall': 4, 'text_style_control/math': 4})
+        self.assertEqual(len(data['rows']), 8)
+        names = {row['model'] for row in data['rows']}
+        # Names without an alias in research/aliases/lmarena.json are kept here.
+        self.assertIn('DeepSeek-V4.1-Flash-20260910 (Max)', names)
+        row = next(r for r in data['rows'] if r['leaderboard'] == 'text_style_control/math' and r['model'] == 'GPT-6.2 Sol (Max)')
+        self.assertEqual(set(row), {'leaderboard', 'model', 'licence', 'rating', 'lower', 'upper'})
+        self.assertLessEqual(row['lower'], row['rating'])
+        self.assertLessEqual(row['rating'], row['upper'])
+        self.assertEqual(data['checkedAt'], '')
+        self.assertEqual(data['fetchedAt'], '2026-11-23')
+        self.assertTrue(data['source']['attribution'].endswith('Licensed under CC BY 4.0.'))
+        self.assertEqual([b['leaderboard'] for b in data['leaderboards']], ['webdev/overall', 'text_style_control/math'])
+
+    def test_a_row_without_a_licence_stops_the_import(self):
+        folder = self.root / 'download'
+        shutil.copytree(FIXTURES / 'lmarena', folder)
+        path = folder / 'webdev.overall.json'
+        rows = json.loads(path.read_text(encoding='utf-8'))
+        rows[0]['license'] = ''
+        path.write_text(json.dumps(rows), encoding='utf-8')
+        with self.assertRaisesRegex(SourceError, 'no licence'):
+            self.convert(folder)
+
+    def test_changed_licence_stops_the_import(self):
+        folder = self.root / 'download'
+        shutil.copytree(FIXTURES / 'lmarena', folder)
+        (folder / 'dataset.json').write_text(json.dumps({'cardData': {'license': 'other'}}), encoding='utf-8')
+        with self.assertRaisesRegex(SourceError, "licence is now 'other'"):
+            self.convert(folder)
+
+
 # ---- Epoch -----------------------------------------------------------------------------
 
 
-def epoch_zip(folder, readme=None, csv_text=None):
+def epoch_zip(folder, readme=None, csv_text=None, index_text=None):
     """A download folder holding an archive in the ZIP's layout, from the saved sample."""
     folder.mkdir(parents=True)
     with zipfile.ZipFile(folder / import_epoch.ZIP_NAME, 'w') as archive:
         archive.writestr('README.md', readme or (FIXTURES / 'epoch/README.md').read_text(encoding='utf-8'))
         archive.writestr('gpqa_diamond.csv', csv_text or (FIXTURES / 'epoch/gpqa_diamond.csv').read_text(encoding='utf-8'))
+        archive.writestr(import_epoch.INDEX_FILE, index_text or (FIXTURES / 'local/epoch/eci_scores.csv').read_text(encoding='utf-8'))
+        archive.writestr(import_epoch.METADATA_FILE, (FIXTURES / 'local/epoch/model_metadata.csv').read_text(encoding='utf-8'))
         # An external file: another publisher's results, never read.
         archive.writestr('gpqa_diamond_external.csv', 'Model version,score\nclaude-opus-5-5_max,0.5\n')
     (folder / 'download.json').write_text(json.dumps({'fetchedAt': '2026-11-23T09:57:00Z'}), encoding='utf-8')
@@ -273,6 +318,50 @@ class TestEpochImport(Folder):
         self.assertEqual(sorted(path.name for path in folder.iterdir()), ['benchmark_data.zip', 'download.json'])
         data, _counts, _unmatched = self.convert(folder)
         self.assertEqual(len(data['results']), 3)
+
+
+class TestEpochIndex(Folder):
+    """research/epoch-index.json: the index with dates and accessibility, run groups and release dates."""
+
+    def convert(self, folder):
+        with patch.object(import_epoch, 'GROUP_FILES', SAMPLE_GROUP_FILES):
+            return import_epoch.convert_index(folder)
+
+    def test_sample_index(self):
+        data, counts = self.convert(epoch_zip(self.root / 'download'))
+        self.assertEqual([m['name'] for m in data['models']], ['DeepSeek V4 Pro 0813', 'Gemini 4 Neon'])
+        self.assertEqual(data['index']['undated'], 1)
+        neon = data['models'][1]
+        self.assertEqual(neon, {'name': 'Gemini 4 Neon', 'released': '2026-11-18', 'accessibility': 'API access',
+                                'score': 170.75, 'lower': 167.7, 'upper': 174.28})
+        self.assertEqual(counts[import_epoch.INDEX_FILE], (3, 2))
+        self.assertEqual(data['checkedAt'], '')
+        self.assertTrue(data['source']['attribution'].endswith('Accessed 23 November 2026. Licensed under CC BY 4.0.'))
+
+    def test_run_groups_join_on_the_exact_version(self):
+        data, _counts = self.convert(epoch_zip(self.root / 'download'))
+        groups = {g['name']: g for g in data['groups']}
+        # The fallback route shares the group of Claude Opus 5.5: its best score counts.
+        self.assertEqual(groups['Claude Opus 5.5']['score'], 94.07)
+        self.assertEqual(groups['Claude Sonnet 4.6']['released'], '2026-02-17')
+        # A version not in the metadata, and one listed twice with different dates, are left out.
+        self.assertEqual(sorted(groups), ['Claude Opus 5.5', 'Claude Sonnet 4.6', 'Gemini 4 Neon'])
+        self.assertEqual(data['files'][0]['leftOut'], 2)
+        self.assertEqual(data['conflicting'], ['deepseek-v4-pro-0813_max'])
+        # Release dates by model group; undated groups are left out.
+        self.assertEqual({r['name'] for r in data['releases']}, {'Gemini 4 Neon', 'Claude Opus 5.5', 'Claude Sonnet 4.6'})
+
+    def test_changed_format_stops_the_import(self):
+        sample = (FIXTURES / 'local/epoch/eci_scores.csv').read_text(encoding='utf-8')
+        cases = [
+            (sample.replace('Model accessibility', 'Access'), 'columns missing'),
+            (sample.replace('170.75,167.7', '170.75,171.0'), 'outside its interval'),
+            (sample.replace('DeepSeek V4 Pro 0813,DeepSeek V4 Pro 0813', 'Gemini 4 Neon,Gemini 4 Neon'), 'listed twice'),
+            (sample.replace('2026-11-18', 'soon'), 'is not a date'),
+        ]
+        for number, (text, message) in enumerate(cases):
+            with self.subTest(message=message), self.assertRaisesRegex(SourceError, message):
+                self.convert(epoch_zip(self.root / str(number), index_text=text))
 
 
 # ---- OpenRouter --------------------------------------------------------------------------
@@ -560,13 +649,19 @@ class TestNoNewModels(Folder):
     def test_imports_leave_the_snapshot_unchanged(self):
         before = digest(import_common.SNAPSHOT)
         lmarena_out, epoch_out = self.root / 'lmarena.json', self.root / 'epoch-runs.json'
-        with patch.object(import_lmarena, 'LEADERBOARDS', SAMPLE_BOARDS):
+        history_out, index_out = self.root / 'lmarena-history.json', self.root / 'epoch-index.json'
+        tracked = {path: digest(path) for path in (import_lmarena.HISTORY_OUT, import_epoch.INDEX_OUT)}
+        with patch.object(import_lmarena, 'LEADERBOARDS', SAMPLE_BOARDS), patch.object(import_lmarena, 'HISTORY', SAMPLE_HISTORY):
             printed = self.run_main(import_lmarena, '--from', str(FIXTURES / 'lmarena'), '--out', str(lmarena_out))
         self.assertIn('8 results', printed)
         self.assertIn('DeepSeek-V4.1-Flash-20260910 (Max)', printed)
-        with patch.object(import_epoch, 'FILES', SAMPLE_FILES):
+        self.assertIn('8 rows of 2 leaderboards', printed)
+        with patch.object(import_epoch, 'FILES', SAMPLE_FILES), patch.object(import_epoch, 'GROUP_FILES', SAMPLE_GROUP_FILES):
             printed = self.run_main(import_epoch, '--from', str(epoch_zip(self.root / 'epoch')), '--out', str(epoch_out))
         self.assertIn('3 results', printed)
+        self.assertIn('2 index rows (1 undated left out)', printed)
+        self.assertEqual({path: digest(path) for path in tracked}, tracked)
+        self.assertTrue(history_out.is_file() and index_out.is_file())
         openrouter_out = self.root / 'openrouter-usage.json'
         printed = self.run_main(import_openrouter, '--from', str(FIXTURES / 'openrouter'), '--out', str(openrouter_out))
         self.assertIn('deepseek/deepseek-v4.1-flash-20260910', printed)

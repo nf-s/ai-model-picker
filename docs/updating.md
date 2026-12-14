@@ -12,6 +12,7 @@ Nothing updates on its own. Each source is updated separately, and the published
 | The model list                                                         | [When the model list changes](#when-the-model-list-changes)                                   | Free, then a paid Hacker News review of the new names | Yes                  |
 | The job list                                                           | [When the job list changes](#when-the-job-list-changes)                                       | Free                                                  | Yes                  |
 | LMArena ratings and Epoch runs                                         | [LMArena and Epoch runs](#lmarena-and-epoch-runs)                                             | Free                                                  | Yes                  |
+| Open-weight model sizes for the local outlook                          | [Local models](#local-models)                                                                 | Free, but someone has to read the cards               | Yes                  |
 | OpenRouter usage                                                       | [OpenRouter usage](#openrouter-usage)                                                         | Free with the configured OpenRouter key               | Yes                  |
 | People: practitioners' use records and method advice                   | [People](#people)                                                                             | Paid: about 10 US cents per 1,000 passages            | No                   |
 | Practitioner findings                                                  | [Practitioner findings](#practitioner-findings)                                               | Free for existing reviewed findings                   | Yes                  |
@@ -369,7 +370,7 @@ On 24 November 2026 one restricted benchmark's category in `.local/restricted/re
 
 ## LMArena and Epoch runs
 
-This imports the latest Arena leaderboard dataset from Hugging Face and the results of Epoch AI's own benchmark runs. Both are free, need no key and no sign-in, and change only tracked files: `research/lmarena.json`, `research/epoch-runs.json` and, when you add names, `research/aliases/lmarena.json` and `research/aliases/epoch.json`. Neither importer adds a model or changes `src/lib/snapshot.json`: a name that has no alias is listed and left out. What each file holds is in [data provenance](data.md#lmarena-and-epoch-runs).
+This imports the latest Arena leaderboard dataset from Hugging Face and the results of Epoch AI's own benchmark runs. Both are free, need no key and no sign-in, and change only tracked files: `research/lmarena.json`, `research/epoch-runs.json`, the local outlook's `research/lmarena-history.json` and `research/epoch-index.json` and, when you add names, `research/aliases/lmarena.json`, `research/aliases/epoch.json` and `research/aliases/local-outlook.json`. Neither importer adds a model or changes `src/lib/snapshot.json`: a name that has no alias is listed and left out. What each file holds is in [data provenance](data.md#lmarena-and-epoch-runs) and [the local outlook](data.md#local-outlook).
 
 ### 1. Import
 
@@ -381,7 +382,7 @@ python3 -B scripts/import_lmarena.py
 python3 -B scripts/import_epoch.py
 ```
 
-Expected for each: `Downloading into` and a new folder under `.local/imports/`, a table with the rows read and the results kept per leaderboard or file, `Wrote … N results.`, then the names that matched no alias, one per line. The LMArena import makes about 50 requests to the Hugging Face datasets server, half a second apart; the Epoch import downloads one ZIP of about 2 MB. On 23 November 2026 the LMArena import kept 391 results from 16 leaderboards and the Epoch import 193 from 8 files. Leave the download folders in place; the owner removes old ones.
+Expected for each: `Downloading into` and a new folder under `.local/imports/`, a table with the rows read and the results kept per leaderboard or file, `Wrote … N results.`, then the names that matched no alias, one per line. Then the LMArena import prints `Wrote …/research/lmarena-history.json: N rows of 8 leaderboards, every model, for the local outlook.`, and the Epoch import a second table (the index, the three run files read by model group and `model_metadata.csv`) and `Wrote …/research/epoch-index.json: N index rows (N undated left out), N run groups, N release dates.`, followed by any model versions `listed twice with different values`, which are left out. On 14 December 2026 these were 2,114 Arena rows, 269 index rows, 575 run groups and 594 release dates, with one version left out. The LMArena import makes about 50 requests to the Hugging Face datasets server, half a second apart; the Epoch import downloads one ZIP of about 2 MB. On 23 November 2026 the LMArena import kept 391 results from 16 leaderboards and the Epoch import 193 from 8 files. Leave the download folders in place; the owner removes old ones.
 
 | Output                                                                                                                   | Meaning                                                                        | What to do                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
@@ -396,7 +397,9 @@ Expected for each: `Downloading into` and a new folder under `.local/imports/`, 
 
 Read the unmatched names. Add a name to the `aliases` table of `research/aliases/lmarena.json` or `research/aliases/epoch.json` only when it names exactly a model in `src/lib/snapshot.json`, read with the table's `rule`. The importer itself takes out the effort setting and harness of an LMArena name (`GPT-6.2 Sol (Max)` is looked up as `GPT-6.2 Sol`) and the reasoning setting of an Epoch version (`gpt-6.2-astra_high` as `gpt-6.2-astra`). Never take out anything else: a date, a version, a size, a quantisation, a provider suffix or a resolution marks a different release, which stays out. A model that is not in the model list stays out too. Adding one goes through [Benchmarks, prices, reports and the app guide](#benchmarks-prices-reports-and-the-app-guide) and then [When the model list changes](#when-the-model-list-changes).
 
-After changing an alias table, run the importer again on the same download, without fetching:
+For the local outlook, read the Arena names that appear in `research/lmarena-history.json` but not in `research/aliases/local-outlook.json`. Add a pair from an Arena name to the Epoch name whose release date it takes (an index row in `models` or a model group in `releases` of `research/epoch-index.json`) only when both name the same release, read with the table's `rule`: settings in brackets (effort, thinking, search, grounding, a harness) are the same release; a date, a snapshot code such as `(0125)`, a preview against a general release, another size, a quantisation or a variant is not. Where Epoch lists the release under a dated name (`GPT-4o (Aug 2024)` for `GPT-4o (2024-08-06)`), pair it with that name. A name with no pair is left out of the outlook and counted. This table needs no new import: `npm run records:build` reads it.
+
+After changing `research/aliases/lmarena.json` or `research/aliases/epoch.json`, run the importer again on the same download, without fetching:
 
 ```sh
 python3 -B scripts/import_lmarena.py --from .local/imports/lmarena/<folder from step 1>
@@ -411,10 +414,10 @@ Expected: the same table, with more results kept and the added names gone from t
 ### 3. Review the import
 
 ```sh
-git diff --stat research/lmarena.json research/epoch-runs.json
+git diff --stat research/lmarena.json research/epoch-runs.json research/lmarena-history.json research/epoch-index.json
 ```
 
-Read the diff. Each leaderboard's `publishedAt` and `rows`, and each file's `rows`, say what the source published; a result that appears or disappears should follow from a new publication date, a new run or an alias you changed. Open three or more changed results at their source (each leaderboard's `url` opens the dataset viewer; each Epoch result has its `log` link or the file's `url`) and compare the score, interval, count, rank and date. Then set `checkedAt` at the top of each file you reviewed to today's date. The importer leaves it empty, and `npm run records:build` stops on an empty one.
+Read the diff. Each leaderboard's `publishedAt` and `rows`, and each file's `rows`, say what the source published; a result that appears or disappears should follow from a new publication date, a new run or an alias you changed. Open three or more changed results at their source (each leaderboard's `url` opens the dataset viewer; each Epoch result has its `log` link or the file's `url`) and compare the score, interval, count, rank and date. For `research/epoch-index.json`, compare three or more new index rows (score, interval, release date, accessibility) with the index page at its `index.url`. Then set `checkedAt` at the top of each file you reviewed to today's date. The importer leaves it empty, and `npm run records:build` stops on an empty one.
 
 ### 4. Update the attribution lines
 
@@ -426,13 +429,18 @@ Each file's `source.attribution` must appear word for word as the `credit` of it
 npm run records:build
 ```
 
-Expected: the coverage table, which has an Arena column, then `LMArena: N records, fetched <date>, checked <date>.` and `Epoch runs: N records, …` with the counts from step 1 or 2. In a worktree, add `-- --hn-root <main checkout>` (see [data provenance](data.md#shared-records-and-the-job-list)).
+Expected: the coverage table, which has an Arena column, then `LMArena: N records, fetched <date>, checked <date>.` and `Epoch runs: N records, …` with the counts from step 1 or 2, and `Local outlook (no records): N models of the list with a memory figure, 7 memory choices, as of <date of the Epoch download>, checked <date>.` In a worktree, add `-- --hn-root <main checkout>` (see [data provenance](data.md#shared-records-and-the-job-list)).
 
-| Output                                             | Meaning                                                                 | What to do                                                                                                                                                            |
-| -------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `checkedAt is not set`                             | Step 3 was skipped.                                                     | Do step 3.                                                                                                                                                            |
-| `arena:… is not in the crosswalk` or `epoch-run:…` | The importer now reads a leaderboard or file the job file does not map. | Add it to `arena-leaderboard` or `epoch-run` in `research/jobs.json` with its job (or `null`) and fit, and to a job's `benchmarks` if it should set that job's order. |
-| `model … is not in the snapshot`                   | The model list changed after the import.                                | Run step 1 again.                                                                                                                                                     |
+To read the outlook's figures without a build, run `python3 -B scripts/local_outlook.py`. Expected: the as-of date, the hosted best and its pace, how many open-weight index rows have no memory figure, then per memory choice its best model, the gap, the lag, the projection at 12, 24 and 36 months and the back-test line. Compare them with the previous figures: a change should follow from a new release, a new size in `research/local-models.json` or an alias you changed.
+
+| Output                                                                                                  | Meaning                                                                   | What to do                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `checkedAt is not set`                                                                                  | Step 3 was skipped.                                                       | Do step 3.                                                                                                                                                            |
+| `arena:… is not in the crosswalk` or `epoch-run:…`                                                      | The importer now reads a leaderboard or file the job file does not map.   | Add it to `arena-leaderboard` or `epoch-run` in `research/jobs.json` with its job (or `null`) and fit, and to a job's `benchmarks` if it should set that job's order. |
+| `model … is not in the snapshot`                                                                        | The model list changed after the import.                                  | Run step 1 again.                                                                                                                                                     |
+| `local-outlook.json: <name> is not an Arena name …` or `… names '<name>', which is not an Epoch name …` | A new import no longer lists a name that the alias table pairs.           | Read the new import: correct the pair to the name the source now uses, or remove it.                                                                                  |
+| `local-models.json: <entry>: '<name>' is not an Epoch name …`                                           | A name that an entry carries is no longer in `research/epoch-index.json`. | Correct the name in that entry under [Local models](#local-models).                                                                                                   |
+| `local-models.json: <entry>: modelId <id> is not in the model list`                                     | A model left the list.                                                    | Set that entry's `modelId` to `null`, or put the model back through the benchmark refresh.                                                                            |
 
 ```sh
 npm test
@@ -443,6 +451,36 @@ npm run format && npm run format:check
 ```
 
 Commit the changed files under `research/` and `src/lib/attribution.ts` by name. The site shows the new ratings and runs only after it is built and published.
+
+## Local models
+
+`research/local-models.json` records, for each open-weight model, its licence, its total and active parameters, the memory a 4-bit build needs and its release date, each with the link it was read from. It is kept by hand. Add an entry when a new open-weight model appears in `research/epoch-index.json` (an index row whose `accessibility` starts with `Open weights`) or in the Arena rows the outlook reads; correct one when a card changes. What each field holds is in [data provenance](data.md#local-outlook). Nothing here is paid or downloads anything.
+
+### 1. Read the sources
+
+For the model's card (Hugging Face or the developer's page), note the total parameters, the active parameters for a mixture of experts and the licence name. When the name states the size (`Qwen 3.8 27B`, `Qwen3.5 397B-A17B`), the name is the source: `parameters.basis` is `name` and the link is Epoch's index page. A memory figure goes in only when a page states it for a 4-bit or native quantised build. A figure without a link stays out; so does a figure measured on one machine.
+
+### 2. Write the entry
+
+Copy the nearest entry and change it. `names.epoch` lists the exact Epoch names (index rows and model groups) of this release; `names.arena` lists the exact Arena names that `research/aliases/local-outlook.json` pairs with one of them. If a release appears only in Arena, leave `names.epoch` empty, use the exact Arena name and link the developer’s dated announcement in `released`. This adds no index score. `modelId` is the model's id in `src/lib/snapshot.json` when its name is exactly that model's name or is mapped to it by the `aliases` table of `scripts/build-snapshot.py`; otherwise `null`. Two entries cannot share a `modelId`. `released.date` and `licence.class` normally come from Epoch's index (`unrestricted`, `restricted`, `non-commercial`, or `unknown` when Epoch gives none and no card was read). `licence.name` is `""` when no card or licence file was read. `memory` is `{"gb": <figure>, "basis": "stated", "url": …, "note": …}` for a stated figure, else `{"gb": null, "basis": "computed", "url": null, "note": ""}`: the build computes total parameters × `method.gbPerBillion` × `method.overhead`. When a card states no active count, either take it from a sibling's card and name that card in `parameters.note`, or leave it out of the entry.
+
+### 3. Check
+
+```sh
+python3 -B scripts/local_outlook.py
+```
+
+Expected: the summary as in [LMArena and Epoch runs](#5-build-and-check). A message naming `local-models.json` and an entry says which value is missing or does not resolve; fix that entry and repeat. Then set `checkedAt` at the top of the file to today's date and run:
+
+```sh
+python3 -B -m unittest discover -s tests -p "test_records_local.py"
+```
+
+```sh
+npm run format && npm run format:check
+```
+
+Expected: the tests pass and the format check is clean. Commit `research/local-models.json` and, if you changed it, `research/aliases/local-outlook.json` by name.
 
 ## OpenRouter usage
 

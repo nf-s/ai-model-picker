@@ -1,8 +1,10 @@
-import { matrixColumns, groupLabel, localUse } from './benchmark-matrix.ts';
+import { matrixColumns, groupLabel } from './benchmark-matrix.ts';
 import type { MatrixColumn } from './benchmark-matrix.ts';
 import { benchmarkValue } from './brief.ts';
 import type { BriefData, SignalValue } from './brief.ts';
 import type { CoreModel } from './core-schema.ts';
+import { fits } from './local.ts';
+import type { Memory } from './local.ts';
 import { profileSlots } from './route.ts';
 
 // Profiles: one strip per benchmark for up to five pinned models. Each strip
@@ -104,10 +106,12 @@ const byResults =
     a.name.localeCompare(b.name);
 
 // The sets that pin a group in one step, each the models with the most
-// results that pass its rule.
+// results that pass its rule. On this machine keeps the models recorded as
+// fitting `memory`.
 export function profileSets(
   data: BriefData,
   columns: readonly ProfileColumn[],
+  memory: Memory,
 ): ProfileSet[] {
   const top = (keep: (model: CoreModel) => boolean) =>
     data.models
@@ -118,8 +122,8 @@ export function profileSets(
   return [
     {
       id: 'local',
-      label: 'Local use',
-      ids: top((model) => localUse(data, model.id).passes),
+      label: 'On this machine',
+      ids: top((model) => fits(data.localById.get(model.id), memory)),
     },
     {
       id: 'current',

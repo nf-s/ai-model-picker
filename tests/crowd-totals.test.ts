@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { coreSchema } from '../src/lib/core-schema.ts';
 import { labelTotal } from '../src/lib/crowd-totals.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // The App guide's Hacker News figures come from core.json's
 // aggregates, not from the comment parts. Invented counts.
@@ -73,6 +74,13 @@ const core = coreSchema.parse({
   coverage: { sources: [], rows: [], pending: [], tagged: [] },
   usage: null,
   namedBehindSignIn: false,
+  outlook: recordFixtures.outlook,
+  local: {
+    ...recordFixtures.local,
+    models: recordFixtures.local.models.filter(
+      (entry) => entry.modelId === 'a',
+    ),
+  },
 });
 
 test('comment totals sum every job and month of a target', () => {

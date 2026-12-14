@@ -1,47 +1,20 @@
 import {
   benchmarkValue,
-  crowdTally,
   jobSet,
-  modelKey,
   recordBenchmark,
   recordInterval,
   recordScore,
-  tallyTotal,
 } from './brief.ts';
 import type { Benchmark, BriefData, SignalValue } from './brief.ts';
 import { sourceNames } from './benchmark-page.ts';
-import type { CoreModel } from './core-schema.ts';
-import { openFields } from './fields.ts';
+import type { CoreModel, LocalModel } from './core-schema.ts';
+import { fits } from './local.ts';
+import type { Memory } from './local.ts';
 
 // The Benchmarks table: every model against every benchmark, each model's
 // best result in the benchmark's own unit. Columns are grouped by the job
 // their results carry. Nothing is summed, averaged or compared across
 // columns, and a model without a result has an empty cell.
-
-// The model list has no open-weights field. A model counts as discussed in
-// local use when this many of its Hacker News labels are in a local setting
-// and they are at least this share of its labels.
-export const localUseRule = { labels: 10, share: 0.15 };
-
-export type LocalUse = { local: number; total: number; passes: boolean };
-
-export function localUse(data: BriefData, modelId: string): LocalUse {
-  const key = modelKey(modelId);
-  const total = tallyTotal(
-    crowdTally(data, key, null, { since: '', fields: openFields }),
-  );
-  const local = tallyTotal(
-    crowdTally(data, key, null, {
-      since: '',
-      fields: { ...openFields, setting: 'local' },
-    }),
-  );
-  return {
-    local,
-    total,
-    passes: local >= localUseRule.labels && local >= localUseRule.share * total,
-  };
-}
 
 export type MatrixColumn = {
   benchmark: Benchmark;
@@ -61,7 +34,8 @@ export type MatrixRow = {
   // One per column, in column order.
   cells: (MatrixCell | null)[];
   results: number;
-  local: LocalUse;
+  // The model's recorded size for local use; null when none is recorded.
+  local: LocalModel | null;
 };
 export type Matrix = {
   columns: MatrixColumn[];
@@ -72,8 +46,8 @@ export type Matrix = {
 };
 export type MatrixFilters = {
   inScope: (modelId: string) => boolean;
-  // Only models discussed in local use.
-  local: boolean;
+  // Only models recorded as fitting this much usable memory; null for any.
+  memory: Memory | null;
   // The job whose benchmarks are the columns; null for every benchmark.
   job: string | null;
   // The benchmark that orders the rows; null orders by number of results.
@@ -150,7 +124,7 @@ function everyRow(
       model,
       cells,
       results: cells.filter((cell) => cell !== null).length,
-      local: localUse(data, model.id),
+      local: data.localById.get(model.id) ?? null,
     };
   });
 }
@@ -181,7 +155,8 @@ export function buildMatrix(data: BriefData, filters: MatrixFilters): Matrix {
   }
   const all = everyRow(data, columns).filter(
     (row) =>
-      filters.inScope(row.model.id) && (!filters.local || row.local.passes),
+      filters.inScope(row.model.id) &&
+      (filters.memory === null || fits(row.local, filters.memory)),
   );
   const rows = all.filter((row) => row.results > 0);
   const sorted = columns.findIndex(

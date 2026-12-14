@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { jobFromAddress } from './job-rules.ts';
+import { defaultMemory, memoryFrom } from './local.ts';
+import type { Memory } from './local.ts';
 
 // A model page names one exact model or one product line; a line's records
 // are never merged into a model.
@@ -20,10 +22,13 @@ export type Route =
   // job in the list; `order` names the benchmark that orders the list, `pins`
   // the models chosen for the comparison sheet, which `compare` opens, and
   // `shared` keeps the benchmarks every pinned model has a result on.
+  // `memory` is the usable memory Runs "On this machine" ('local') keeps
+  // models to.
   | ({
       view: 'shortlist';
       job: string | null;
       runs: ShortlistRuns;
+      memory: Memory;
       price: number | null;
       current: boolean;
       order: string | null;
@@ -33,8 +38,14 @@ export type Route =
     } & Retired)
   // One strip per benchmark for the pinned models. A slot keeps its marker,
   // so an empty slot between two models is null; no slots opens the default
-  // set. `shared` keeps the benchmarks every pinned model has a result on.
-  | { view: 'profiles'; slots: (string | null)[]; shared: boolean }
+  // set. `shared` keeps the benchmarks every pinned model has a result on;
+  // `memory` is the usable memory of the "On this machine" set.
+  | {
+      view: 'profiles';
+      slots: (string | null)[];
+      shared: boolean;
+      memory: Memory | null;
+    }
   | ({
       view: 'brief';
       job: string | null;
@@ -55,18 +66,21 @@ export type Route =
   // Word search; the job filters the results.
   | ({ view: 'search'; words: string; job: string | null } & Retired)
   // The table of models against benchmarks. `job` limits its columns to one
-  // job's benchmarks, `sort` names the benchmark that orders the rows, `local`
-  // keeps the models discussed in local use, and `models` are the models
-  // chosen for the side-by-side layout, which `compare` shows.
+  // job's benchmarks, `sort` names the benchmark that orders the rows,
+  // `memory` keeps the models recorded as fitting that much usable memory
+  // (null: any model), and `models` are the models chosen for the
+  // side-by-side layout, which `compare` shows.
   | ({
       view: 'benchmarks';
       job: string | null;
       models: string[];
       compare: boolean;
-      local: boolean;
+      memory: Memory | null;
       sort: string | null;
     } & Retired)
   | { view: 'benchmark'; id: string }
+  // What models of each size may fit a chosen amount of usable memory.
+  | { view: 'outlook'; memory: Memory }
   | { view: 'apps' }
   // `papers` marks the line saying why arXiv papers were removed, where old
   // Papers links land.
@@ -75,13 +89,14 @@ export type Route =
 export type ShortlistRoute = Extract<Route, { view: 'shortlist' }>;
 export type ProfilesRoute = Extract<Route, { view: 'profiles' }>;
 export type BenchmarksRoute = Extract<Route, { view: 'benchmarks' }>;
+export type OutlookRoute = Extract<Route, { view: 'outlook' }>;
 
 export const allBenchmarks: BenchmarksRoute = {
   view: 'benchmarks',
   job: null,
   models: [],
   compare: false,
-  local: false,
+  memory: null,
   sort: null,
 };
 
@@ -89,6 +104,7 @@ export const home: ShortlistRoute = {
   view: 'shortlist',
   job: null,
   runs: 'any',
+  memory: defaultMemory,
   price: null,
   current: true,
   order: null,
@@ -101,7 +117,22 @@ export const defaultProfiles: ProfilesRoute = {
   view: 'profiles',
   slots: [],
   shared: false,
+  memory: null,
 };
+
+export const defaultOutlook: OutlookRoute = {
+  view: 'outlook',
+  memory: defaultMemory,
+};
+
+// The memory choice of Shortlist, Benchmarks, Profiles and Local outlook is
+// one field, `memory=<GB>`, on all four; a value that is not one of the
+// choices is ignored.
+export const memoryField = (query: URLSearchParams) =>
+  memoryFrom(query.get('memory'));
+function setMemory(query: URLSearchParams, memory: Memory | null) {
+  if (memory !== null) query.set('memory', String(memory));
+}
 
 // Hashes from the redesign period (`#/redesign/model/...`) keep working.
 // Those that opened the Board (`#/board`, `#/redesign/board`), like the root
@@ -224,6 +255,7 @@ export function parseRoute(hash: string): Route {
       // An old job that is no longer one opens every job, with the notice.
       job: asked.retired ? 'any' : job,
       runs: runs ?? 'any',
+      memory: memoryField(query) ?? defaultMemory,
       price: price ?? null,
       current: query.get('current') !== '0',
       order: query.get('order') || null,
@@ -243,7 +275,12 @@ export function parseRoute(hash: string): Route {
         seen.add(id);
         return id;
       });
-    return { view, slots, shared: query.get('shared') === '1' };
+    return {
+      view,
+      slots,
+      shared: query.get('shared') === '1',
+      memory: memoryField(query),
+    };
   }
   // arXiv papers left the app; old Papers links open the Data page at the
   // line that says why.
@@ -257,12 +294,17 @@ export function parseRoute(hash: string): Route {
       job,
       models: chosen,
       compare: chosen.length > 0 && query.get('compare') === '1',
-      local: query.get('local') === '1',
+      // The old Local use toggle (`local=1`) reads as the default memory.
+      memory:
+        memoryField(query) ??
+        (query.get('local') === '1' ? defaultMemory : null),
       sort: query.get('sort') || null,
       ...retired,
     };
   }
   if (view === 'benchmark' && value) return { view, id: value };
+  if (view === 'outlook')
+    return { view, memory: memoryField(query) ?? defaultMemory };
   if (view === 'apps') return { view };
   if (view === 'people') return { view, name: value, job, ...retired };
   if (view === 'search') return { view, words: value ?? '', job, ...retired };
@@ -280,6 +322,8 @@ export function routeHref(route: Route) {
     const query = new URLSearchParams();
     if (route.job) query.set('job', route.job);
     if (route.runs !== 'any') query.set('runs', route.runs);
+    // Always written with On this machine, so a link keeps its choice.
+    if (route.runs === 'local') setMemory(query, route.memory);
     if (route.price !== null) query.set('price', String(route.price));
     if (!route.current) query.set('current', '0');
     if (route.order) query.set('order', route.order);
@@ -295,6 +339,7 @@ export function routeHref(route: Route) {
     const query = new URLSearchParams();
     if (slots.length > 0) query.set('m', slots.map((id) => id ?? '').join(','));
     if (route.shared) query.set('shared', '1');
+    setMemory(query, route.memory);
     const text = query.toString();
     return `#/profiles${text ? `?${text}` : ''}`;
   }
@@ -308,7 +353,7 @@ export function routeHref(route: Route) {
   if (route.view === 'benchmarks') {
     const query = new URLSearchParams();
     if (route.job) query.set('job', route.job);
-    if (route.local) query.set('local', '1');
+    setMemory(query, route.memory);
     if (route.sort) query.set('sort', route.sort);
     if (route.models.length > 0) query.set('models', route.models.join(','));
     if (route.compare && route.models.length > 0) query.set('compare', '1');
@@ -317,6 +362,11 @@ export function routeHref(route: Route) {
   }
   if (route.view === 'benchmark')
     return `#/benchmark/${encodeURIComponent(route.id)}`;
+  if (route.view === 'outlook') {
+    const query = new URLSearchParams();
+    setMemory(query, route.memory);
+    return `#/outlook?${query}`;
+  }
   if (route.view === 'apps') return '#/apps';
   if (route.view === 'data')
     return route.section ? `#/data/${route.section}` : '#/data';
@@ -349,6 +399,25 @@ export const lineHref = (name: string, job: string | null = null) =>
     job,
     comments: false,
   });
+
+export const outlookHref = (memory: Memory) =>
+  routeHref({ view: 'outlook', memory });
+
+// A memory choice travels between the four views that understand it.
+// The brand link always opens the unfiltered home page.
+export function navigationHref(from: Route, to: Route) {
+  if (
+    !('memory' in from) ||
+    from.memory === null ||
+    (from.view === 'shortlist' && from.runs !== 'local')
+  )
+    return routeHref(to);
+  const { memory } = from;
+  if (to.view === 'shortlist')
+    return routeHref({ ...to, runs: 'local', memory });
+  if ('memory' in to) return routeHref({ ...to, memory });
+  return routeHref(to);
+}
 
 export const personHref = (name: string, job: string | null = null) =>
   routeHref({ view: 'people', name, job });

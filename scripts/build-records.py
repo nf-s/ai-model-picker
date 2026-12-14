@@ -2,7 +2,8 @@
 
 Reads, and never writes: src/lib/snapshot.json (models, benchmark results and published
 reports), research/lmarena.json and research/epoch-runs.json (imported arena ratings and
-Epoch runs), research/openrouter-usage.json (OpenRouter usage), research/app-model-choices.json (App guide tasks), research/jobs.json (jobs,
+Epoch runs), research/local-models.json, research/epoch-index.json, research/lmarena-history.json and
+research/aliases/local-outlook.json (the local outlook, scripts/local_outlook.py), research/openrouter-usage.json (OpenRouter usage), research/app-model-choices.json (App guide tasks), research/jobs.json (jobs,
 crosswalk, keyword rules), Hacker News, from the local checkpoint when there is one,
 else from the published export in dist/, and the people review in .local/people/ when it
 exists. Restricted benchmarks are not read.
@@ -13,7 +14,9 @@ Writes ignored files outside .local, in build/records/ by default:
   target, job and month, stated preferences, the coverage table and OpenRouter usage. Usage is
   not a record: it sits in its own block and never enters the measured records, the coverage
   counts or any ordering. It names no person and holds no named record or count; its
-  namedBehindSignIn flag says whether named records were built.
+  namedBehindSignIn flag says whether named records were built. `local` (open-weight models and the
+  memory they need) and `outlook` (measured lags and the projection by memory choice) come from
+  scripts/local_outlook.py; neither is a record, and the projection exists only in `outlook`.
 - named-private.json, only when .local/people/ exists: use records and method advice from the
   people review, with their quotes, and the people list. It is served only behind sign-in.
 - search/: the public word-search index, static files of measured records and Hacker News labels
@@ -52,6 +55,7 @@ from records_schema import (
     DATE_PATTERN, FIELDS, JOB_PATTERN, RUNS, SETTINGS, STANCES, SURFACES, RecordError, check_people, check_record,
     is_date, is_text, is_url,
 )
+from local_outlook import LocalError, build as build_local_outlook
 from search_index import write_local as write_search_local, write_public as write_search_public
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1287,11 +1291,13 @@ def build_named(snapshot, guide, job_data, imported, data):
 # ---- Core ------------------------------------------------------------------------------
 
 
-def build_core(snapshot, guide, job_data, hn, imported, usage=None, named=False):
+def build_core(snapshot, guide, job_data, hn, imported, usage=None, named=False, local=None):
     """Return (core, records) for the given inputs, or raise BuildError. `imported` holds the
     reviewed LMArena and Epoch files by kind (see IMPORTED); `usage` is the reviewed OpenRouter
     usage file, which adds the usage block and changes nothing else. `named` says whether named
-    records were built (into named-private.json); core.json carries only that flag about them."""
+    records were built (into named-private.json); core.json carries only that flag about them.
+    `local` is the (local, outlook) pair from scripts/local_outlook.py, which adds those two blocks
+    and changes nothing else."""
     model_ids = {model['id'] for model in snapshot['models']}
     names = {model['id']: model['name'] for model in snapshot['models']}
     for kind in IMPORTED:
@@ -1408,6 +1414,8 @@ def build_core(snapshot, guide, job_data, hn, imported, usage=None, named=False)
         'preferences': preferences,
         'coverage': {'sources': list(sources), 'rows': rows, 'pending': pending, 'tagged': tagged},
         'usage': None if usage is None else usage_block(usage, jobs),
+        'local': None if local is None else local[0],
+        'outlook': None if local is None else local[1],
         'namedBehindSignIn': named,
     }
     return core, measured + hn_rows
@@ -1477,7 +1485,11 @@ def main(argv=None):
         hn = read_hn(args.hn_root, args.hn_source)
         people = read_people(people_root)
         named = None if people is None else build_named(snapshot, guide, job_data, imported, people)
-        core, records = build_core(snapshot, guide, job_data, hn, imported, usage, named is not None)
+        try:
+            local = build_local_outlook(snapshot=snapshot)
+        except LocalError as error:
+            raise BuildError(str(error)) from None
+        core, records = build_core(snapshot, guide, job_data, hn, imported, usage, named is not None, local)
         size, packed = write_json(args.out, core)
         named_size = None if named is None else write_json(args.named_out, named)[0]
         names = {model['id']: model['name'] for model in snapshot['models']}
@@ -1498,6 +1510,11 @@ def main(argv=None):
         f'OpenRouter usage (orders nothing): {len(usage["tokens"]["models"]):,} models with 30-day tokens as of '
         f'{usage["tokens"]["asOf"]}, {len(usage["tasks"]["tags"]):,} task tags as of {usage["tasks"]["asOf"]}, '
         f'checked {usage["checkedAt"]}.'
+    )
+    outlook = core['outlook']
+    print(
+        f'Local outlook (no records): {len(core["local"]["models"]):,} models of the list with a memory figure, '
+        f'{len(outlook["tiers"]):,} memory choices, as of {outlook["asOf"]}, checked {core["local"]["checkedAt"]}.'
     )
     print(f'Hacker News from the {core["sources"]["hn"]["from"]}: {core["sources"]["hn"]["comments"]:,} comments.')
     if named is None:

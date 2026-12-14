@@ -635,3 +635,17 @@
     align-self: center;
   }
 }
+
+/* On this machine: the memory needed and the parameters under the name. */
+.rd-sl-local {
+  margin-top: 2px;
+  font-weight: 400;
+}
+.rd-sl-q .rd-memory {
+  min-height: 40px;
+}
+@media (min-width: 900px) {
+  .rd-sl-q .rd-memory {
+    min-height: 32px;
+  }
+}

@@ -3,10 +3,14 @@ import test from 'node:test';
 import {
   allBenchmarks,
   compareHref,
+  defaultOutlook,
   defaultProfiles,
   home,
   lineHref,
+  memoryField,
   modelHref,
+  navigationHref,
+  outlookHref,
   parseRoute,
   profileSlots,
   routeHref,
@@ -49,23 +53,24 @@ test('the benchmark directory and detail links are bookmarkable', () => {
   assert.deepEqual(parseRoute(routeHref(detail)), detail);
 });
 
-test('the Benchmarks table keeps its job, order, Local use and chosen models in the address', () => {
+test('the Benchmarks table keeps its job, order, memory and chosen models in the address', () => {
   const table: Route = {
     view: 'benchmarks',
     job: 'code',
     models: ['model-b', 'model-a'],
     compare: true,
-    local: true,
+    memory: 100,
     sort: 'test-bench',
   };
   assert.equal(
     routeHref(table),
-    '#/benchmarks?job=code&local=1&sort=test-bench&models=model-b%2Cmodel-a&compare=1',
+    '#/benchmarks?job=code&memory=100&sort=test-bench&models=model-b%2Cmodel-a&compare=1',
   );
   assert.deepEqual(parseRoute(routeHref(table)), table);
   for (const route of [
     { ...allBenchmarks, job: 'code' },
-    { ...allBenchmarks, local: true },
+    { ...allBenchmarks, memory: 22 },
+    { ...allBenchmarks, memory: 400 },
     { ...allBenchmarks, sort: 'test-bench' },
     { ...allBenchmarks, models: ['model-a'] },
     { ...allBenchmarks, models: ['model-a', 'model-b'], compare: true },
@@ -79,6 +84,61 @@ test('the Benchmarks table keeps its job, order, Local use and chosen models in 
   });
   assert.deepEqual(parseRoute('#/benchmarks?compare=1'), allBenchmarks);
   assert.equal(routeHref({ ...allBenchmarks, compare: true }), '#/benchmarks');
+});
+
+test('an old Local use link on the Benchmarks table reads as the default memory', () => {
+  assert.deepEqual(parseRoute('#/benchmarks?local=1'), {
+    ...allBenchmarks,
+    memory: 48,
+  });
+  assert.equal(
+    routeHref(parseRoute('#/benchmarks?job=code&local=1')),
+    '#/benchmarks?job=code&memory=48',
+  );
+  // A memory in the address wins over the old toggle; local=0 is off.
+  assert.deepEqual(parseRoute('#/benchmarks?local=1&memory=200'), {
+    ...allBenchmarks,
+    memory: 200,
+  });
+  assert.deepEqual(parseRoute('#/benchmarks?local=0'), allBenchmarks);
+  // A value that is not a memory choice is ignored.
+  assert.deepEqual(parseRoute('#/benchmarks?memory=64'), allBenchmarks);
+  assert.deepEqual(parseRoute('#/benchmarks?memory=64&local=1'), {
+    ...allBenchmarks,
+    memory: 48,
+  });
+});
+
+test('one field holds the memory choice and ignores anything else', () => {
+  const read = (text: string) => memoryField(new URLSearchParams(text));
+  assert.equal(read('memory=22'), 22);
+  assert.equal(read('memory=400'), 400);
+  for (const text of [
+    '',
+    'memory=',
+    'memory=64',
+    'memory=48.0',
+    'memory=048',
+    'memory=48GB',
+    'memory=-48',
+  ])
+    assert.equal(read(text), null, text);
+});
+
+test('Local outlook keeps its memory in the address, 48 GB by default', () => {
+  assert.deepEqual(defaultOutlook, { view: 'outlook', memory: 48 });
+  assert.equal(routeHref(defaultOutlook), '#/outlook?memory=48');
+  assert.equal(outlookHref(100), '#/outlook?memory=100');
+  assert.deepEqual(parseRoute('#/outlook'), defaultOutlook);
+  assert.deepEqual(parseRoute('#/outlook?memory=nope'), defaultOutlook);
+  assert.deepEqual(parseRoute('#/outlook?memory=200'), {
+    view: 'outlook',
+    memory: 200,
+  });
+  assert.deepEqual(parseRoute('#/redesign/outlook?memory=22'), {
+    view: 'outlook',
+    memory: 22,
+  });
 });
 
 const model = (
@@ -453,6 +513,7 @@ test('the Shortlist with its defaults is the home address', () => {
     view: 'shortlist',
     job: null,
     runs: 'any',
+    memory: 48,
     price: null,
     current: true,
     order: null,
@@ -466,7 +527,9 @@ test('each Shortlist answer is one parameter in the address', () => {
   const cases: [Partial<ShortlistRoute>, string][] = [
     [{ job: 'code' }, '#/shortlist?job=code'],
     [{ job: 'any' }, '#/shortlist?job=any'],
-    [{ runs: 'local' }, '#/shortlist?runs=local'],
+    [{ runs: 'local' }, '#/shortlist?runs=local&memory=48'],
+    [{ runs: 'local', memory: 22 }, '#/shortlist?runs=local&memory=22'],
+    [{ runs: 'local', memory: 400 }, '#/shortlist?runs=local&memory=400'],
     [{ runs: 'priced' }, '#/shortlist?runs=priced'],
     [{ price: 1 }, '#/shortlist?price=1'],
     [{ price: 5 }, '#/shortlist?price=5'],
@@ -487,6 +550,7 @@ test('each Shortlist answer is one parameter in the address', () => {
   const all = shortlist({
     job: 'code',
     runs: 'local',
+    memory: 75,
     price: 5,
     current: false,
     order: 'test-bench',
@@ -496,7 +560,7 @@ test('each Shortlist answer is one parameter in the address', () => {
   });
   assert.equal(
     routeHref(all),
-    '#/shortlist?job=code&runs=local&price=5&current=0&order=test-bench&pins=a%2Cb&compare=1&shared=1',
+    '#/shortlist?job=code&runs=local&memory=75&price=5&current=0&order=test-bench&pins=a%2Cb&compare=1&shared=1',
   );
   assert.deepEqual(parseRoute(routeHref(all)), all);
   assert.deepEqual(parseRoute('#/shortlist?pins=a,b&compare=1'), {
@@ -530,6 +594,25 @@ test('Shortlist values that are not valid fall back to the defaults', () => {
     ...home,
     pins: ['a'],
   });
+  // A memory that is not a choice reads as the default.
+  for (const hash of [
+    '#/shortlist?runs=local&memory=64',
+    '#/shortlist?runs=local&memory=',
+    '#/shortlist?runs=local&memory=big',
+  ])
+    assert.deepEqual(parseRoute(hash), { ...home, runs: 'local' }, hash);
+});
+
+test('an old Local use link on the Shortlist opens On this machine at the default memory', () => {
+  const old = parseRoute('#/shortlist?job=code&runs=local');
+  assert.deepEqual(old, { ...home, job: 'code', runs: 'local', memory: 48 });
+  assert.equal(routeHref(old), '#/shortlist?job=code&runs=local&memory=48');
+  // The memory is written only with On this machine.
+  assert.equal(routeHref({ ...home, memory: 100 }), '#/');
+  assert.equal(
+    routeHref({ ...home, runs: 'priced', memory: 100 }),
+    '#/shortlist?runs=priced',
+  );
 });
 
 test('Shortlist pins are listed once and capped', () => {
@@ -582,10 +665,15 @@ test('a Shortlist for an old job opens every job and names the old one', () => {
   });
 });
 
-const profiles = (slots: (string | null)[], shared = false): ProfilesRoute => ({
+const profiles = (
+  slots: (string | null)[],
+  shared = false,
+  memory: ProfilesRoute['memory'] = null,
+): ProfilesRoute => ({
   view: 'profiles',
   slots,
   shared,
+  memory,
 });
 
 test('Profiles holds models in slots, and an empty slot keeps its place', () => {
@@ -606,6 +694,41 @@ test('Profiles holds models in slots, and an empty slot keeps its place', () => 
     '#/profiles?m=a%2Cb%2C%2Cd&shared=1',
   );
   assert.equal(routeHref(profiles([], true)), '#/profiles?shared=1');
+});
+
+test('main links carry an active memory choice without filtering unrelated views', () => {
+  const start = parseRoute('#/shortlist?runs=local&memory=75');
+  const profiles = navigationHref(start, defaultProfiles);
+  assert.equal(profiles, '#/profiles?memory=75');
+  const benchmarks = navigationHref(parseRoute(profiles), allBenchmarks);
+  assert.equal(benchmarks, '#/benchmarks?memory=75');
+  const outlook = navigationHref(parseRoute(benchmarks), defaultOutlook);
+  assert.equal(outlook, '#/outlook?memory=75');
+  assert.equal(navigationHref(parseRoute(outlook), home), routeHref(start));
+  assert.equal(navigationHref(home, allBenchmarks), '#/benchmarks');
+  assert.equal(navigationHref(defaultProfiles, home), '#/');
+  assert.equal(navigationHref(start, { view: 'brief', job: null }), '#/brief');
+});
+
+test('Profiles distinguishes an explicit 48 GB choice from the default set', () => {
+  assert.equal(
+    routeHref(profiles(['a', 'b'], false, 100)),
+    '#/profiles?m=a%2Cb&memory=100',
+  );
+  assert.equal(
+    routeHref(profiles(['a', 'b'], false, 48)),
+    '#/profiles?m=a%2Cb&memory=48',
+  );
+  assert.deepEqual(
+    parseRoute('#/profiles?m=a,b&memory=200'),
+    profiles(['a', 'b'], false, 200),
+  );
+  assert.deepEqual(parseRoute('#/profiles?memory=7'), profiles([]));
+  for (const route of [
+    profiles([], false, 22),
+    profiles(['a', null, 'c'], true, 400),
+  ])
+    assert.deepEqual(parseRoute(routeHref(route)), route);
 });
 
 test('Profiles slots are capped, a repeated model is dropped and trailing empty slots are not written', () => {

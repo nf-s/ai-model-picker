@@ -5,18 +5,19 @@ import {
   cellText,
   comparedRows,
   highest,
-  localUse,
   matrixColumns,
 } from '../src/lib/benchmark-matrix.ts';
 import type { MatrixFilters } from '../src/lib/benchmark-matrix.ts';
 import { prepareBrief } from '../src/lib/brief.ts';
 import { coreSchema } from '../src/lib/core-schema.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // A small invented core.json: models a to d, a coding job with a sub-job, a
 // writing job, and five benchmarks listed out of job order: a general index,
 // an arena rating for writing, a percentage for each coding job and one
-// without a result. Model d has no result.
+// without a result. Model d has no result. a needs 19 GB to run locally, b
+// 18 GB and c 40 GB; d has no recorded size.
 
 function benchmark(
   id: string,
@@ -161,22 +162,7 @@ function makeData() {
       ],
       crowd: {
         stances: ['positive', 'critical', 'mixed', 'neutral'],
-        // The labels in a local setting: half of b's, 12 of a's 100 and 9 of
-        // c's 20.
-        cells: {
-          'local|': {
-            counts: {
-              'model|a': { code: month([12, 0, 0, 0]) },
-              'model|b': {
-                code: month([6, 2, 0, 0]),
-                '': month([2, 0, 0, 0]),
-              },
-              'model|c': { code: month([9, 0, 0, 0]) },
-            },
-            themes: {},
-            comments: {},
-          },
-        },
+        cells: {},
         tags: {},
         pending: {},
         noJob: {},
@@ -192,13 +178,30 @@ function makeData() {
       coverage: { sources: [], rows: [], pending: [], tagged: [] },
       usage: null,
       namedBehindSignIn: false,
+      outlook: recordFixtures.outlook,
+      local: {
+        ...recordFixtures.local,
+        models: [
+          ...recordFixtures.local.models,
+          {
+            ...recordFixtures.local.models[0],
+            modelId: 'c',
+            memory: {
+              gb: 40,
+              basis: 'stated',
+              url: 'https://example.test/c/build',
+              note: '',
+            },
+          },
+        ],
+      },
     }),
   );
 }
 
 const all: MatrixFilters = {
   inScope: () => true,
-  local: false,
+  memory: null,
   job: null,
   sort: null,
 };
@@ -284,21 +287,26 @@ test('places count every model, whatever the filters, and equal scores share one
   assert.equal(matrix.rows[0]?.cells[1]?.rank, 1);
 });
 
-test('Local use needs ten labels in a local setting and 15% of the model’s labels', () => {
+test('a memory choice keeps the models recorded as fitting it', () => {
   const data = makeData();
-  assert.deepEqual(localUse(data, 'b'), { local: 10, total: 20, passes: true });
-  // 12 local labels are under 15% of 100.
-  assert.deepEqual(localUse(data, 'a'), {
-    local: 12,
-    total: 100,
-    passes: false,
-  });
-  // 9 local labels are under ten.
-  assert.deepEqual(localUse(data, 'c'), { local: 9, total: 20, passes: false });
-  assert.deepEqual(localUse(data, 'd'), { local: 0, total: 0, passes: false });
-  const matrix = buildMatrix(data, { ...all, local: true });
-  assert.deepEqual(ids(matrix.rows), ['b']);
-  assert.equal(matrix.without, 0);
+  const rows = buildMatrix(data, all).rows;
+  // Each row carries the model's recorded size, or null.
+  assert.deepEqual(
+    rows.map((row) => row.local?.memory.gb ?? null),
+    [19, 18, 40],
+  );
+  const d = comparedRows(data, matrixColumns(data, null), ['d']);
+  assert.equal(d[0]?.local, null);
+  // c's 40 GB is over 22; d has no size and never fits.
+  const small = buildMatrix(data, { ...all, memory: 22 });
+  assert.deepEqual(ids(small.rows), ['a', 'b']);
+  assert.equal(small.without, 0);
+  assert.deepEqual(ids(buildMatrix(data, { ...all, memory: 48 }).rows), [
+    'a',
+    'b',
+    'c',
+  ]);
+  assert.equal(buildMatrix(data, { ...all, memory: 400 }).without, 0);
 });
 
 test('the models compared keep the order chosen, with or without a result', () => {

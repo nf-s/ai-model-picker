@@ -4,6 +4,7 @@ import { publishedInterval, sourceLabel } from '../src/lib/benchmark-matrix.ts';
 import { prepareBrief } from '../src/lib/brief.ts';
 import { coreSchema } from '../src/lib/core-schema.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 import { home } from '../src/lib/route.ts';
 import type { ShortlistRoute } from '../src/lib/route.ts';
 import {
@@ -31,7 +32,8 @@ import {
 // rating for writing and four percentages. mc's results carry the coding job
 // but the job file does not list it, so Brief never orders by it although it
 // covers the most models. Model c is a previous model, model d's only result
-// is on mc, model b has no API price and is the one discussed in local use.
+// is on mc, and model b has no API price. a needs 60 GB to run locally and b
+// 30 GB; c, d and e have no recorded size.
 
 function benchmark(
   id: string,
@@ -192,14 +194,7 @@ function makeData() {
       ],
       crowd: {
         stances: ['positive', 'critical', 'mixed', 'neutral'],
-        // Half of b's labels are in a local setting.
-        cells: {
-          'local|': {
-            counts: { 'model|b': { code: month([8, 2, 0, 0]) } },
-            themes: {},
-            comments: {},
-          },
-        },
+        cells: {},
         tags: {},
         pending: {},
         noJob: {},
@@ -214,6 +209,14 @@ function makeData() {
       coverage: { sources: [], rows: [], pending: [], tagged: [] },
       usage: null,
       namedBehindSignIn: false,
+      outlook: recordFixtures.outlook,
+      local: {
+        ...recordFixtures.local,
+        models: recordFixtures.local.models.map((entry) => ({
+          ...entry,
+          memory: { ...entry.memory, gb: entry.modelId === 'a' ? 60 : 30 },
+        })),
+      },
     }),
   );
 }
@@ -241,12 +244,27 @@ test('each answer says how many models it removed', () => {
   assert.deepEqual(first.steps, [{ removed: 1, label: 'not current' }]);
   assert.deepEqual(ids(first.rows), ['a', 'b', 'd', 'e']);
 
+  // On this machine keeps the default 48 GB: a is too large and d and e
+  // have no recorded size.
   const local = narrow(rows, route({ runs: 'local' }));
   assert.deepEqual(local.steps, [
     { removed: 1, label: 'not current' },
-    { removed: 3, label: 'not in local use' },
+    { removed: 3, label: 'not recorded as fitting 48 GB' },
   ]);
   assert.deepEqual(ids(local.rows), ['b']);
+  assert.deepEqual(
+    ids(narrow(rows, route({ runs: 'local', memory: 75 })).rows),
+    ['a', 'b'],
+  );
+  const small = narrow(rows, route({ runs: 'local', memory: 22 }));
+  assert.deepEqual(small.steps, [
+    { removed: 1, label: 'not current' },
+    { removed: 4, label: 'not recorded as fitting 22 GB' },
+  ]);
+  // The memory answers nothing unless the model runs on this machine.
+  assert.deepEqual(narrow(rows, route({ memory: 22 })).steps, [
+    { removed: 1, label: 'not current' },
+  ]);
 
   // A ceiling removes the models over it, then those without a price.
   const cheap = narrow(rows, route({ price: 5 }));
@@ -271,6 +289,15 @@ test('with no model left, each answer that would leave some is named', () => {
   assert.deepEqual(
     advice(rows, answers).map((entry) => [entry.label, entry.left]),
     [['setting Output price to Any', 1]],
+  );
+  // The smallest larger memory that leaves a model is offered.
+  const small = route({ runs: 'local', memory: 22 });
+  assert.deepEqual(
+    advice(rows, small).map((entry) => [entry.label, entry.change, entry.left]),
+    [
+      ['choosing more memory (48 GB)', { memory: 48 }, 1],
+      ['setting Runs to Any', { runs: 'any' }, 4],
+    ],
   );
 });
 
@@ -422,6 +449,9 @@ test('the list is ordered by the benchmark, highest first, and models without a 
   );
   assert.deepEqual(ids(one.ordered), ['b']);
   assert.equal(one.marked.size, 0);
+  // Each row carries the model's recorded size.
+  assert.equal(one.ordered[0]?.local?.memory.gb, 30);
+  assert.equal(list.without[0]?.local, null);
   // Places count every model, the previous one included.
   const at = list.order?.at ?? -1;
   assert.deepEqual(

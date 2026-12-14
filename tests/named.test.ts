@@ -31,6 +31,7 @@ import {
 } from '../src/lib/named.ts';
 import { requestAdvice, requestNamed } from '../src/lib/named-client.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // An invented core.json and invented people: models a, b and c, a product
 // line holding a and b, and one coding benchmark. No real person is named.
@@ -140,6 +141,8 @@ function makeCore(): Core {
     coverage: { sources: [], rows: [], pending: [], tagged: [] },
     usage: null,
     namedBehindSignIn: true,
+    outlook: recordFixtures.outlook,
+    local: recordFixtures.local,
   });
 }
 

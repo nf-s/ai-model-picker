@@ -5,7 +5,6 @@ import {
   cellText,
   comparedRows,
   highest,
-  localUseRule,
 } from '../lib/benchmark-matrix';
 import type {
   MatrixCell,
@@ -16,11 +15,13 @@ import { plural } from '../lib/brief';
 import type { BriefData } from '../lib/brief';
 import type { CoreModel } from '../lib/core-schema';
 import { dollars } from '../lib/metrics';
+import type { Mode } from '../lib/mode';
 import type { Scope } from '../lib/model-filter';
 import { modelHref, routeHref } from '../lib/route';
 import type { Route } from '../lib/route';
 import { measuredSpec } from './Bands';
 import { EvidenceButton } from './EvidenceDrawer';
+import { LocalFigures, LocalNote, MemorySelect } from './Memory';
 import './benchmark-matrix.css';
 
 export type MatrixRoute = Extract<Route, { view: 'benchmarks' }>;
@@ -180,8 +181,15 @@ function Table({
                         {' '}
                         · {plural(row.results, 'result')}
                       </span>
-                      {route.local &&
-                        ` · ${row.local.local.toLocaleString()} of ${row.local.total.toLocaleString()} labels local`}
+                      {route.memory !== null && row.local && (
+                        <>
+                          {' · '}
+                          <LocalFigures
+                            local={data.core.local}
+                            entry={row.local}
+                          />
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -363,20 +371,22 @@ export default function BenchmarkMatrix({
   data,
   route,
   scope,
+  mode,
 }: {
   data: BriefData;
   route: MatrixRoute;
   scope: Scope;
+  mode: Mode;
 }) {
   const matrix = useMemo(
     () =>
       buildMatrix(data, {
         inScope: scope.model,
-        local: route.local,
+        memory: route.memory,
         job: route.job,
         sort: route.sort,
       }),
-    [data, scope, route.local, route.job, route.sort],
+    [data, scope, route.memory, route.job, route.sort],
   );
   const compared = useMemo(
     () => comparedRows(data, matrix.columns, route.models),
@@ -406,14 +416,16 @@ export default function BenchmarkMatrix({
           </span>
         )}
         {!comparing && (
-          <button
-            type="button"
-            className="rd-chip"
-            aria-pressed={route.local}
-            onClick={() => go({ ...route, local: !route.local })}
-          >
-            Local use
-          </button>
+          <label className="rd-mx-memory">
+            <span>On this machine</span>
+            <MemorySelect
+              local={data.core.local}
+              value={route.memory}
+              any
+              label="On this machine"
+              onChange={(memory) => go({ ...route, memory })}
+            />
+          </label>
         )}
         {!comparing &&
           matrix.rows.length > 1 &&
@@ -453,13 +465,12 @@ export default function BenchmarkMatrix({
           matrix.without > 0 &&
           ` ${plural(matrix.without, 'model')} within the filters ${matrix.without === 1 ? 'has' : 'have'} no result here.`}
       </p>
-      {!comparing && route.local && (
-        <p className="rd-note">
-          Local use: at least {localUseRule.labels} Hacker News labels in a
-          local setting, making up at least {localUseRule.share * 100}% of the
-          model&rsquo;s labels. The model list does not record which models have
-          open weights.
-        </p>
+      {!comparing && route.memory !== null && (
+        <LocalNote
+          local={data.core.local}
+          memory={route.memory}
+          outlook={mode === 'advanced'}
+        />
       )}
       {matrix.columns.length === 0 ? (
         <p className="rd-note">No benchmark has a result for this job.</p>

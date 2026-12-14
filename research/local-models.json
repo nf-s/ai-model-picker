@@ -1,0 +1,4837 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": {
+    "gbPerBillion": 0.606,
+    "overhead": 1.1,
+    "bits": 4,
+    "basis": "Assume 4.85 bits per weight including quantisation metadata, or 0.606 GB per billion parameters, plus 10% for context and runtime. Prefer a published size for a 4-bit or native quantised build when available."
+  },
+  "tiers": [
+    {
+      "gb": 22,
+      "label": "64 GB Mac while busy, or one 24 GB card"
+    },
+    {
+      "gb": 48,
+      "label": "64 GB Mac at default settings, or two 24 GB cards"
+    },
+    {
+      "gb": 75,
+      "label": "96 GB Mac"
+    },
+    {
+      "gb": 100,
+      "label": "128 GB Mac or unified-memory PC"
+    },
+    {
+      "gb": 200,
+      "label": "256 GB Mac"
+    },
+    {
+      "gb": 400,
+      "label": "512 GB Mac (assumed; no source states the usable figure)"
+    }
+  ],
+  "models": [
+    {
+      "name": "LLaMA-13B",
+      "modelId": null,
+      "names": {
+        "epoch": ["LLaMA-13B"],
+        "arena": ["LLaMA 13B"]
+      },
+      "released": {
+        "date": "2023-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 13.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "LLaMA-33B",
+      "modelId": null,
+      "names": {
+        "epoch": ["LLaMA-33B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 33.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "LLaMA-65B",
+      "modelId": null,
+      "names": {
+        "epoch": ["LLaMA-65B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 65.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "LLaMA-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["LLaMA-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Cerebras-GPT-13B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Cerebras-GPT-13B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-03-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 13.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Dolly 2.0-12b",
+      "modelId": null,
+      "names": {
+        "epoch": ["Dolly 2.0-12b"],
+        "arena": ["Dolly 2.0 12B"]
+      },
+      "released": {
+        "date": "2023-04-11",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 12.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "stablelm-tuned-alpha-7b",
+      "modelId": null,
+      "names": {
+        "epoch": ["stablelm-tuned-alpha-7b"],
+        "arena": ["StableLM Tuned Alpha 7B"]
+      },
+      "released": {
+        "date": "2023-04-19",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unknown",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Falcon-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Falcon-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-04-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MPT-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["MPT-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-05-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Falcon-40B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Falcon-40B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-05-25",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 40.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MPT-30B",
+      "modelId": null,
+      "names": {
+        "epoch": ["MPT-30B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-06-22",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 30.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "chatglm2-6b",
+      "modelId": null,
+      "names": {
+        "epoch": ["chatglm2-6b"],
+        "arena": ["ChatGLM2 6B"]
+      },
+      "released": {
+        "date": "2023-06-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unknown",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 6.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "XGen-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["XGen-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-06-27",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 2-13B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 2-13B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-07-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 13.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 2-70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 2-70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-07-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 2-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 2-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-07-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Stable Beluga 2",
+      "modelId": null,
+      "names": {
+        "epoch": ["Stable Beluga 2"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-07-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "Stable Beluga Non-Commercial Community License",
+        "url": "https://huggingface.co/stabilityai/StableBeluga2"
+      },
+      "parameters": {
+        "totalB": 70,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/stabilityai/StableBeluga2",
+        "note": "The card gives the size through its base model's name, Llama 2 70B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Baichuan2-13B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Baichuan2-13B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-06",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 13.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Falcon-180B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Falcon-180B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-06",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 180.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Phi-1.5",
+      "modelId": null,
+      "names": {
+        "epoch": ["Phi-1.5"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-11",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/microsoft/phi-1_5"
+      },
+      "parameters": {
+        "totalB": 1.3,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/microsoft/phi-1_5",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Baichuan 2-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Baichuan 2-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen-14B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen-14B"],
+        "arena": ["Qwen-14B-Chat"]
+      },
+      "released": {
+        "date": "2023-09-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 14.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral 7B v0.1",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mistral 7B v0.1"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-27",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/mistralai/Mistral-7B-v0.1"
+      },
+      "parameters": {
+        "totalB": 7,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mistral-7B-v0.1",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral 7B v0.3",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mistral 7B v0.3"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-27",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-09-28",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek Coder 33B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek Coder 33B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-11-02",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 33.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek Coder 6.7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek Coder 6.7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-11-02",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 6.7,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Yi-34B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Yi-34B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-11-02",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 34.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Yi 6B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Yi 6B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-11-22",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 6.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek LLM 67B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek LLM 67B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-11-29",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 67.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mixtral 8x7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mixtral 8x7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-12-11",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1"
+      },
+      "parameters": {
+        "totalB": 47,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1",
+        "note": "Mixture of experts; the card states 47B total (rounded) and no active count."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Phi-2",
+      "modelId": null,
+      "names": {
+        "epoch": ["Phi-2"],
+        "arena": []
+      },
+      "released": {
+        "date": "2023-12-12",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/microsoft/phi-2"
+      },
+      "parameters": {
+        "totalB": 2.7,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/microsoft/phi-2",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen1.5-14B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen1.5-14B"],
+        "arena": ["Qwen1.5-14B-Chat"]
+      },
+      "released": {
+        "date": "2024-02-04",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 14.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen1.5-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen1.5-32B"],
+        "arena": ["Qwen1.5-32B-Chat"]
+      },
+      "released": {
+        "date": "2024-02-04",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen1.5-72B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen1.5-72B"],
+        "arena": ["Qwen1.5-72B-Chat"]
+      },
+      "released": {
+        "date": "2024-02-04",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 72.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen1.5-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen1.5-7B"],
+        "arena": ["Qwen1.5-7B-Chat"]
+      },
+      "released": {
+        "date": "2024-02-04",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "StarCoder 2 15B",
+      "modelId": null,
+      "names": {
+        "epoch": ["StarCoder 2 15B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-02-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 15.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "StarCoder 2 7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["StarCoder 2 7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-02-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 2B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 2B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-02-21",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 2.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-02-21",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "StarCoder 2 3B",
+      "modelId": null,
+      "names": {
+        "epoch": ["StarCoder 2 3B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-02-22",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 3.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mixtral 8x22B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mixtral 8x22B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-17",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://mistral.ai/news/mixtral-8x22b"
+      },
+      "parameters": {
+        "totalB": 141,
+        "activeB": 39,
+        "basis": "card",
+        "url": "https://mistral.ai/news/mixtral-8x22b",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3-70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3-70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3-8B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3-8B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 8.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "phi-3-medium 14B",
+      "modelId": null,
+      "names": {
+        "epoch": ["phi-3-medium 14B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 14.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "phi-3-mini 3.8B",
+      "modelId": null,
+      "names": {
+        "epoch": ["phi-3-mini 3.8B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 3.8,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "phi-3-small 7.4B",
+      "modelId": null,
+      "names": {
+        "epoch": ["phi-3-small 7.4B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-04-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.4,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen1.5-110B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen1.5-110B"],
+        "arena": ["Qwen1.5-110B-Chat"]
+      },
+      "released": {
+        "date": "2024-04-25",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 110.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V2 (MoE-236B, May 2024)",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V2 (MoE-236B, May 2024)"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-05-07",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "DeepSeek Model License (code MIT)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2"
+      },
+      "parameters": {
+        "totalB": 236,
+        "activeB": 21,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Falcon 2 11B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Falcon 2 11B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-05-09",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 11.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Yi-1.5-34B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Yi-1.5-34B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-05-13",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 34.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2-72B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2-72B"],
+        "arena": ["Qwen2-72B-Instruct"]
+      },
+      "released": {
+        "date": "2024-06-07",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 72.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-Coder-V2 236B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-Coder-V2 236B"],
+        "arena": ["DeepSeek-Coder-V2"]
+      },
+      "released": {
+        "date": "2024-06-17",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 236.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Hermes 2 Theta Llama-3 70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Hermes 2 Theta Llama-3 70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-06-20",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 2 27B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 2 27B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-06-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 27.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 2 9B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 2 9B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-06-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 9.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral NeMo",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mistral NeMo"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-07-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407"
+      },
+      "parameters": {
+        "totalB": 12,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.1-405B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.1-405B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-07-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 405.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.1-70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.1-70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-07-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.1-8B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.1-8B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-07-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 8.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral Large 2 (Jul 2024)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mistral Large 2 (Jul 2024)"],
+        "arena": ["Mistral Large 2 (2407)"]
+      },
+      "released": {
+        "date": "2024-07-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "Mistral AI Research License (MRL)",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407"
+      },
+      "parameters": {
+        "totalB": 123,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2-VL-72B-Instruct",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2-VL-72B-Instruct"],
+        "arena": ["Qwen2-VL-72B"]
+      },
+      "released": {
+        "date": "2024-08-29",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unknown",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 72.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2-VL-7B-Instruct",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2-VL-7B-Instruct"],
+        "arena": ["Qwen2-VL-7B-Instruct"]
+      },
+      "released": {
+        "date": "2024-08-29",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unknown",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Pixtral 12B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Pixtral 12B"],
+        "arena": ["Pixtral 12B (2409)"]
+      },
+      "released": {
+        "date": "2024-09-17",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 12.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-32B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-17",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-Coder (1.5B)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-Coder (1.5B)"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 1.5,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-Coder (7B)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-Coder (7B)"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-Coder-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-Coder-32B"],
+        "arena": ["Qwen2.5-Coder-32B-Instruct"]
+      },
+      "released": {
+        "date": "2024-09-18",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-72B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-72B"],
+        "arena": ["Qwen2.5-72B-Instruct"]
+      },
+      "released": {
+        "date": "2024-09-19",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 72.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen2.5-7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen2.5-7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-19",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.2 1B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.2 1B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-24",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 1.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.2 90B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.2 90B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-09-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 90.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Ministral 8B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Ministral 8B"],
+        "arena": ["Ministral 8B (2410)"]
+      },
+      "released": {
+        "date": "2024-10-16",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 8.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Tulu 3 (Tülu 3) 70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Tulu 3 (Tülu 3) 70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-11-21",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "QwQ-32B-Preview",
+      "modelId": null,
+      "names": {
+        "epoch": ["QwQ-32B-Preview"],
+        "arena": ["QwQ-32B-Preview"]
+      },
+      "released": {
+        "date": "2024-11-28",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 3.3 70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 3.3 70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-12-06",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Phi-4",
+      "modelId": null,
+      "names": {
+        "epoch": ["Phi-4"],
+        "arena": ["Phi-4"]
+      },
+      "released": {
+        "date": "2024-12-12",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/microsoft/phi-4"
+      },
+      "parameters": {
+        "totalB": 14,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/microsoft/phi-4",
+        "note": "The weight files hold 15B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V3",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V3"],
+        "arena": ["DeepSeek-V3"]
+      },
+      "released": {
+        "date": "2024-12-26",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "DeepSeek License Agreement v1.0 (code MIT)",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3/blob/main/LICENSE-MODEL"
+      },
+      "parameters": {
+        "totalB": 671,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+        "note": "The weight files hold 685B, including about 14B of multi-token prediction weights."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Eurus-2-7B-PRIME",
+      "modelId": null,
+      "names": {
+        "epoch": ["Eurus-2-7B-PRIME"],
+        "arena": []
+      },
+      "released": {
+        "date": "2024-12-31",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 7.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1"],
+        "arena": ["DeepSeek-R1"]
+      },
+      "released": {
+        "date": "2025-01-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+      },
+      "parameters": {
+        "totalB": 671,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+        "note": "The weight files hold 684B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Llama-70B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1-Distill-Llama-70B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-01-20",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 70.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1-Distill-Qwen-1.5B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-01-20",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 1.5,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-14B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1-Distill-Qwen-14B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-01-20",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 14.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1-Distill-Qwen-32B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-01-20",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "QwQ-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["QwQ-32B"],
+        "arena": ["QwQ-32B"]
+      },
+      "released": {
+        "date": "2025-03-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/QwQ-32B"
+      },
+      "parameters": {
+        "totalB": 32.5,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/Qwen/QwQ-32B",
+        "note": "31.0B without embeddings."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 3 12B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 3 12B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-03-12",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 12.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 3 1B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 3 1B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-03-12",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 1.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 3 27B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 3 27B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-03-12",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 27.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 3 4B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 3 4B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-03-12",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 4.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V3 (Mar 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V3 (Mar 2025)"],
+        "arena": ["DeepSeek-V3 (0324)"]
+      },
+      "released": {
+        "date": "2025-03-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324"
+      },
+      "parameters": {
+        "totalB": 684,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+        "note": "Total from the weight files on this card (includes the multi-token prediction module), which states no active count; 37B active taken from the DeepSeek-V3 card (https://huggingface.co/deepseek-ai/DeepSeek-V3), which gives 671B/37B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 4 Scout",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 4 Scout"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Llama 4 Community License",
+        "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
+      },
+      "parameters": {
+        "totalB": 109,
+        "activeB": 17,
+        "basis": "card",
+        "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Llama 4 Maverick",
+      "modelId": null,
+      "names": {
+        "epoch": ["Llama 4 Maverick"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-06",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Llama 4 Community License",
+        "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
+      },
+      "parameters": {
+        "totalB": 400,
+        "activeB": 17,
+        "basis": "card",
+        "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E",
+        "note": "The weight files hold 402B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-235B-A22B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-235B-A22B"],
+        "arena": ["Qwen3-235B-A22B", "Qwen3-235B-A22B (Non-Thinking)"]
+      },
+      "released": {
+        "date": "2025-04-28",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 235.0,
+        "activeB": 22.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-8B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-8B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-28",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 8.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-1.7B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-1.7B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-29",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 1.7,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-14B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-14B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 14.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-30B-A3B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-30B-A3B"],
+        "arena": ["Qwen3-30B-A3B"]
+      },
+      "released": {
+        "date": "2025-04-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 30.0,
+        "activeB": 3.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-32B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-32B"],
+        "arena": ["Qwen3-32B"]
+      },
+      "released": {
+        "date": "2025-04-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 32.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-4B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-4B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-04-29",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 4.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-R1 (May 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-R1 (May 2025)"],
+        "arena": ["DeepSeek-R1 (0528)"]
+      },
+      "released": {
+        "date": "2025-05-28",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528"
+      },
+      "parameters": {
+        "totalB": 684,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+        "note": "Total from the weight files on this card (includes the multi-token prediction module), which states no active count; 37B active taken from the DeepSeek-V3 card (https://huggingface.co/deepseek-ai/DeepSeek-V3), which gives 671B/37B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K2 (Jul 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Kimi K2 (Jul 2025)"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-07-12",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-235B-A22B-Instruct (Jul 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-235B-A22B-Instruct (Jul 2025)"],
+        "arena": ["Qwen3-235B-A22B-Instruct (2507)"]
+      },
+      "released": {
+        "date": "2025-07-25",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 235.0,
+        "activeB": 22.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-235B-A22B-Thinking (Jul 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-235B-A22B-Thinking (Jul 2025)"],
+        "arena": ["Qwen3-235B-A22B-Thinking (2507)"]
+      },
+      "released": {
+        "date": "2025-07-25",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 235.0,
+        "activeB": 22.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-30B-A3B-Instruct (Jul 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-30B-A3B-Instruct (Jul 2025)"],
+        "arena": ["Qwen3-30B-A3B-Instruct (2507)"]
+      },
+      "released": {
+        "date": "2025-07-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 30.0,
+        "activeB": 3.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-30B-A3B-Thinking (Jul 2025)",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-30B-A3B-Thinking (Jul 2025)"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-07-30",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 30.0,
+        "activeB": 3.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3-Coder-480B-A35B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3-Coder-480B-A35B"],
+        "arena": ["Qwen3-Coder-480B-A35B-Instruct"]
+      },
+      "released": {
+        "date": "2025-07-31",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 480.0,
+        "activeB": 35.0,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "gpt-oss-120b",
+      "modelId": null,
+      "names": {
+        "epoch": ["gpt-oss-120b"],
+        "arena": ["gpt-oss-120b"]
+      },
+      "released": {
+        "date": "2025-08-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/openai/gpt-oss-120b"
+      },
+      "parameters": {
+        "totalB": 117,
+        "activeB": 5.1,
+        "basis": "card",
+        "url": "https://huggingface.co/openai/gpt-oss-120b",
+        "note": "The card states 117B."
+      },
+      "memory": {
+        "gb": 65.3,
+        "basis": "stated",
+        "url": "https://huggingface.co/openai/gpt-oss-120b/tree/main",
+        "note": "Native MXFP4 checkpoint: the sum of the weight files listed."
+      }
+    },
+    {
+      "name": "gpt-oss-20b",
+      "modelId": null,
+      "names": {
+        "epoch": ["gpt-oss-20b"],
+        "arena": ["gpt-oss-20b"]
+      },
+      "released": {
+        "date": "2025-08-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/openai/gpt-oss-20b"
+      },
+      "parameters": {
+        "totalB": 21,
+        "activeB": 3.6,
+        "basis": "card",
+        "url": "https://huggingface.co/openai/gpt-oss-20b",
+        "note": "The card states 21B."
+      },
+      "memory": {
+        "gb": 13.76,
+        "basis": "stated",
+        "url": "https://huggingface.co/openai/gpt-oss-20b/tree/main",
+        "note": "Native MXFP4 checkpoint: the sum of the weight files listed."
+      }
+    },
+    {
+      "name": "DeepSeek-V3.1",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V3.1"],
+        "arena": ["DeepSeek-V3.1", "DeepSeek-V3.1 (Thinking)"]
+      },
+      "released": {
+        "date": "2025-08-21",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+      },
+      "parameters": {
+        "totalB": 671,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
+        "note": "The weight files hold 684B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V3.2-Exp",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V3.2-Exp"],
+        "arena": ["DeepSeek-V3.2-Exp", "DeepSeek-V3.2-Exp (Thinking)"]
+      },
+      "released": {
+        "date": "2025-09-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp"
+      },
+      "parameters": {
+        "totalB": 685,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
+        "note": "Total from the weight files on this card (includes the multi-token prediction module), which states no active count; 37B active taken from the DeepSeek-V3 card (https://huggingface.co/deepseek-ai/DeepSeek-V3), which gives 671B/37B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K2 Thinking",
+      "modelId": null,
+      "names": {
+        "epoch": ["Kimi K2 Thinking"],
+        "arena": []
+      },
+      "released": {
+        "date": "2025-11-06",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V3.2"],
+        "arena": ["DeepSeek-V3.2", "DeepSeek-V3.2 (Thinking)"]
+      },
+      "released": {
+        "date": "2025-12-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+      },
+      "parameters": {
+        "totalB": 685,
+        "activeB": 37,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+        "note": "Total from the weight files on this card (includes the multi-token prediction module), which states no active count; 37B active taken from the DeepSeek-V3 card (https://huggingface.co/deepseek-ai/DeepSeek-V3), which gives 671B/37B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-4.7",
+      "modelId": null,
+      "names": {
+        "epoch": ["GLM-4.7"],
+        "arena": ["GLM-4.7"]
+      },
+      "released": {
+        "date": "2025-12-22",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-4.7"
+      },
+      "parameters": {
+        "totalB": 358,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-4.7",
+        "note": "Total from the weight files on this card, which states no active count; 32B active taken from the GLM-4.5 card (https://huggingface.co/zai-org/GLM-4.5)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K2.5",
+      "modelId": null,
+      "names": {
+        "epoch": ["Kimi K2.5"],
+        "arena": ["Kimi K2.5 (Instant)", "Kimi K2.5 (Thinking)"]
+      },
+      "released": {
+        "date": "2026-01-27",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.5"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.5",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-5",
+      "modelId": null,
+      "names": {
+        "epoch": ["GLM-5"],
+        "arena": ["GLM-5"]
+      },
+      "released": {
+        "date": "2026-02-11",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-5"
+      },
+      "parameters": {
+        "totalB": 744,
+        "activeB": 40,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-5",
+        "note": "The weight files hold 754B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5 397B-A17B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3.5 397B-A17B"],
+        "arena": ["Qwen3.5-397B-A17B"]
+      },
+      "released": {
+        "date": "2026-02-13",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 397.0,
+        "activeB": 17.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5-122B-A10B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3.5-122B-A10B"],
+        "arena": ["Qwen3.5-122B-A10B"]
+      },
+      "released": {
+        "date": "2026-02-24",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 122.0,
+        "activeB": 10.0,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5-27B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3.5-27B"],
+        "arena": ["Qwen3.5-27B"]
+      },
+      "released": {
+        "date": "2026-02-24",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 27.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5-35B-A3B",
+      "modelId": "qwen3-5-35b-a3b",
+      "names": {
+        "epoch": ["Qwen3.5-35B-A3B"],
+        "arena": ["Qwen3.5-35B-A3B"]
+      },
+      "released": {
+        "date": "2026-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 35.0,
+        "activeB": 3.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5-4B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3.5-4B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-02-24",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/benchmarks/use-this-data"
+      },
+      "parameters": {
+        "totalB": 4.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/benchmarks/use-this-data",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.5-9B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Qwen3.5-9B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-02-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 9.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 4 26B A4B",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 4 26B A4B"],
+        "arena": ["Gemma 4 26B A4B"]
+      },
+      "released": {
+        "date": "2026-04-02",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 26.0,
+        "activeB": 4.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Gemma 4 31B IT",
+      "modelId": null,
+      "names": {
+        "epoch": ["Gemma 4 31B IT"],
+        "arena": ["Gemma 4 31B"]
+      },
+      "released": {
+        "date": "2026-04-02",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 31.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-5.1",
+      "modelId": null,
+      "names": {
+        "epoch": ["GLM-5.1"],
+        "arena": ["GLM-5.1"]
+      },
+      "released": {
+        "date": "2026-04-07",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-5.1"
+      },
+      "parameters": {
+        "totalB": 754,
+        "activeB": 40,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-5.1",
+        "note": "Total from the weight files on this card, which states no active count; 40B active taken from the GLM-5 card (https://huggingface.co/zai-org/GLM-5)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen 3.6 35B-A3B",
+      "modelId": "qwen3-6-35b-a3b",
+      "names": {
+        "epoch": ["Qwen 3.6 35B-A3B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-04-14",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 35.0,
+        "activeB": 3.0,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K2.6",
+      "modelId": null,
+      "names": {
+        "epoch": ["Kimi K2.6"],
+        "arena": ["Kimi K2.6"]
+      },
+      "released": {
+        "date": "2026-04-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.6"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.6 27B",
+      "modelId": "qwen3-6-27b",
+      "names": {
+        "epoch": ["Qwen3.6 27B"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-04-22",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 27.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V4-Flash",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek-V4-Flash"],
+        "arena": ["DeepSeek-V4-Flash", "DeepSeek-V4-Flash (High)"]
+      },
+      "released": {
+        "date": "2026-04-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+      },
+      "parameters": {
+        "totalB": 284,
+        "activeB": 13,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek-V4-Pro",
+      "modelId": "reported-deepseek-v4-pro",
+      "names": {
+        "epoch": ["DeepSeek-V4-Pro"],
+        "arena": ["DeepSeek-V4-Pro"]
+      },
+      "released": {
+        "date": "2026-04-24",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+      },
+      "parameters": {
+        "totalB": 1600,
+        "activeB": 49,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral Medium 3.5",
+      "modelId": null,
+      "names": {
+        "epoch": ["Mistral Medium 3.5"],
+        "arena": ["Mistral Medium 3.5"]
+      },
+      "released": {
+        "date": "2026-04-28",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+      },
+      "parameters": {
+        "totalB": 128,
+        "activeB": null,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+        "note": "Dense."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MiniMax-M3",
+      "modelId": "minimax-m3",
+      "names": {
+        "epoch": ["MiniMax-M3"],
+        "arena": ["MiniMax-M3"]
+      },
+      "released": {
+        "date": "2026-06-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "MiniMax community licence (card label minimax-community)",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+      },
+      "parameters": {
+        "totalB": 428,
+        "activeB": 23,
+        "basis": "card",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+        "note": "The Hub metadata shows 427B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Nemotron 3 Ultra",
+      "modelId": "nemotron-3-ultra",
+      "names": {
+        "epoch": ["Nemotron 3 Ultra"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-06-04",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "OpenMDW-1.1",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4"
+      },
+      "parameters": {
+        "totalB": 550,
+        "activeB": 55,
+        "basis": "card",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+        "note": "From the card of the NVFP4 post-trained checkpoint."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K2.7 Code",
+      "modelId": "kimi-k2-7-code",
+      "names": {
+        "epoch": ["Kimi K2.7 Code"],
+        "arena": ["Kimi K2.7 Code"]
+      },
+      "released": {
+        "date": "2026-06-12",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Modified MIT",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 32,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-5.2",
+      "modelId": "glm-5-2",
+      "names": {
+        "epoch": ["GLM-5.2"],
+        "arena": ["GLM-5.2 (Max)"]
+      },
+      "released": {
+        "date": "2026-06-16",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-5.2"
+      },
+      "parameters": {
+        "totalB": 753,
+        "activeB": 40,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-5.2",
+        "note": "Total from the weight files on this card, which states no active count; 40B active taken from the GLM-5 card (https://huggingface.co/zai-org/GLM-5)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Inkling",
+      "modelId": "inkling",
+      "names": {
+        "epoch": ["Inkling"],
+        "arena": ["Inkling"]
+      },
+      "released": {
+        "date": "2026-07-15",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling/"
+      },
+      "parameters": {
+        "totalB": 975,
+        "activeB": 41,
+        "basis": "card",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling/",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Inkling-Small",
+      "modelId": "inkling-small",
+      "names": {
+        "epoch": ["Inkling-Small"],
+        "arena": ["Inkling-Small"]
+      },
+      "released": {
+        "date": "2026-07-15",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-small/"
+      },
+      "parameters": {
+        "totalB": 276,
+        "activeB": 12,
+        "basis": "card",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-small/",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K3",
+      "modelId": "kimi-k3",
+      "names": {
+        "epoch": ["Kimi K3"],
+        "arena": ["Kimi K3 (Max)"]
+      },
+      "released": {
+        "date": "2026-07-16",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "non-commercial",
+        "name": "Kimi K3 License",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE"
+      },
+      "parameters": {
+        "totalB": 2800,
+        "activeB": 104,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek V4 Flash 0731",
+      "modelId": "deepseek-v4-flash-0731",
+      "names": {
+        "epoch": ["DeepSeek V4 Flash 0731"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-07-31",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+      },
+      "parameters": {
+        "totalB": 304,
+        "activeB": 13,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "note": "The card states no active count; 13B active taken from the DeepSeek-V4-Flash card (https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek V4 Pro 0813",
+      "modelId": "deepseek-v4-pro",
+      "names": {
+        "epoch": ["DeepSeek V4 Pro 0813"],
+        "arena": ["DeepSeek-V4-Pro (High, 20260813)"]
+      },
+      "released": {
+        "date": "2026-08-13",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+      },
+      "parameters": {
+        "totalB": 1700,
+        "activeB": 49,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+        "note": "The card states 1.7T and no active count; 49B active taken from the DeepSeek-V4-Pro card (https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-5.3",
+      "modelId": "glm-5-3",
+      "names": {
+        "epoch": ["GLM-5.3"],
+        "arena": ["GLM-5.3 (Max)"]
+      },
+      "released": {
+        "date": "2026-08-14",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "GLM-5.3 License (MIT-style; MaaS providers above US$10B revenue need security review)",
+        "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE"
+      },
+      "parameters": {
+        "totalB": 753,
+        "activeB": 40,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-5.3",
+        "note": "Total from the weight files on this card, which states no active count; 40B active taken from the GLM-5 card (https://huggingface.co/zai-org/GLM-5)."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen 3.8 27B",
+      "modelId": "qwen-3-8-27b",
+      "names": {
+        "epoch": ["Qwen 3.8 27B"],
+        "arena": ["Qwen3.8-27B"]
+      },
+      "released": {
+        "date": "2026-08-14",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "",
+        "url": "https://epoch.ai/eci"
+      },
+      "parameters": {
+        "totalB": 27.0,
+        "activeB": null,
+        "basis": "name",
+        "url": "https://epoch.ai/eci",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "GLM-5.3-Flash",
+      "modelId": "glm-5-3-flash",
+      "names": {
+        "epoch": ["GLM-5.3-Flash"],
+        "arena": ["GLM-5.3-Flash"]
+      },
+      "released": {
+        "date": "2026-08-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      },
+      "parameters": {
+        "totalB": 320,
+        "activeB": 18,
+        "basis": "card",
+        "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+        "note": "The Hub metadata shows 321B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "modelId": null,
+      "names": {
+        "epoch": ["DeepSeek V4.1 Flash"],
+        "arena": []
+      },
+      "released": {
+        "date": "2026-09-09",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+      },
+      "parameters": {
+        "totalB": 552,
+        "activeB": 16,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "note": "Backbone; 16B active at decode, 8B at prefill. The weight files also hold a 196B lookup table (763B in the Hub metadata), assumed to be read from disk and not counted."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Beam 1.0",
+      "modelId": "beam-1-0",
+      "names": {
+        "epoch": ["Beam 1.0"],
+        "arena": ["Beam 1.0 501B A23B"]
+      },
+      "released": {
+        "date": "2026-10-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+      },
+      "parameters": {
+        "totalB": 501,
+        "activeB": 23,
+        "basis": "card",
+        "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+        "note": "501.3B total and 23.4B active in the card's table."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Muse Spark Open",
+      "modelId": "muse-spark-open",
+      "names": {
+        "epoch": ["Muse Spark Open"],
+        "arena": ["Muse Spark Open (Max)"]
+      },
+      "released": {
+        "date": "2026-10-15",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Muse Model License",
+        "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+      },
+      "parameters": {
+        "totalB": 816,
+        "activeB": 42,
+        "basis": "card",
+        "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017",
+      "modelId": "deepseek-flash",
+      "names": {
+        "epoch": ["DeepSeek V4.1 Flash 1017"],
+        "arena": ["DeepSeek-V4.1-Flash-20261017 (Max)"]
+      },
+      "released": {
+        "date": "2026-10-17",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "parameters": {
+        "totalB": 552,
+        "activeB": 16,
+        "basis": "card",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "note": "Backbone from the September card; 16B active at decode. The 1017 card (https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) shows 763B in the Hub metadata, which includes a 196B lookup table assumed to be read from disk and not counted; the 1017 build is assumed to have the same backbone."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "modelId": "kimi-k3-1-pro",
+      "names": {
+        "epoch": ["Kimi K3.1 Pro"],
+        "arena": ["Kimi K3.1 Pro (Max)"]
+      },
+      "released": {
+        "date": "2026-10-23",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Kimi K3.1 Pro License",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      },
+      "parameters": {
+        "totalB": 2800,
+        "activeB": 104,
+        "basis": "card",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Mistral Large 4",
+      "modelId": "mistral-large-4",
+      "names": {
+        "epoch": ["Mistral Large 4"],
+        "arena": ["Mistral Large 4"]
+      },
+      "released": {
+        "date": "2026-10-29",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Mistral Ecosystem Open-Weight License (modified MIT)",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+      },
+      "parameters": {
+        "totalB": 1000,
+        "activeB": 49,
+        "basis": "card",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+        "note": "About 52B active when the embedding and output layers are counted."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Inkling 2 Small",
+      "modelId": "inkling-2-small",
+      "names": {
+        "epoch": ["Inkling 2 Small"],
+        "arena": ["Inkling 2 Small"]
+      },
+      "released": {
+        "date": "2026-11-05",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-2-small/"
+      },
+      "parameters": {
+        "totalB": 594,
+        "activeB": 17,
+        "basis": "card",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-2-small/",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Inkling 2 Mini",
+      "modelId": "inkling-2-mini",
+      "names": {
+        "epoch": ["Inkling 2 Mini"],
+        "arena": ["Inkling 2 Mini"]
+      },
+      "released": {
+        "date": "2026-11-20",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-2-mini/"
+      },
+      "parameters": {
+        "totalB": 26.4,
+        "activeB": 3.4,
+        "basis": "card",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-2-mini/",
+        "note": "3.4B active per pass; the card lists 5.4B counting looping."
+      },
+      "memory": {
+        "gb": 20,
+        "basis": "stated",
+        "url": "https://www.thinkingmachines.ai/model-card/inkling-2-mini/",
+        "note": "The native quantised checkpoint (mixed NVFP4/MXFP8), about 20 GB; not a 4-bit GGUF."
+      }
+    },
+    {
+      "name": "Amazon Ergo",
+      "modelId": "amazon-ergo-1-0",
+      "names": {
+        "epoch": ["Amazon Ergo"],
+        "arena": ["Ergo"]
+      },
+      "released": {
+        "date": "2026-12-01",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Amazon Ergo Open-Weights License",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      },
+      "parameters": {
+        "totalB": 1100,
+        "activeB": 55,
+        "basis": "card",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen4-35B-A3B",
+      "modelId": "qwen4-35b-a3b",
+      "names": {
+        "epoch": ["Qwen4-35B-A3B"],
+        "arena": ["Qwen4-35B-A3B"]
+      },
+      "released": {
+        "date": "2026-12-04",
+        "url": "https://epoch.ai/eci"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      "parameters": {
+        "totalB": 35,
+        "activeB": 3,
+        "basis": "card",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "note": "The Hub metadata shows 57B, including a 20B n-gram embedding and 2B of multi-token prediction."
+      },
+      "memory": {
+        "gb": 35.2,
+        "basis": "stated",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "note": "UD-Q4_K_M file size on a third-party GGUF page."
+      }
+    },
+    {
+      "name": "MiMo-V2.5-Pro",
+      "modelId": "mimo-v2-5-pro",
+      "names": {
+        "epoch": ["MiMo-V2.5-Pro"],
+        "arena": ["MiMo-V2.5-Pro"]
+      },
+      "released": {
+        "date": "2026-04-23",
+        "url": "https://epoch.ai/data/benchmark_data.zip"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+      },
+      "parameters": {
+        "totalB": 1020,
+        "activeB": 42,
+        "basis": "card",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Qwen3.8-Flash-Next",
+      "modelId": "qwen3-8-flash-next",
+      "names": {
+        "epoch": [],
+        "arena": ["Qwen3.8-Flash-Next"]
+      },
+      "released": {
+        "date": "2026-08-26",
+        "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Qwen Community 1.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+      },
+      "parameters": {
+        "totalB": 180,
+        "activeB": 6,
+        "basis": "card",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+        "note": "Counts the 125B backbone, 51B n-gram embeddings and 4B multi-token prediction weights together. The backbone activates 6B per token."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Tencent Hy4 preview",
+      "modelId": "hy4-preview",
+      "names": {
+        "epoch": ["Tencent Hy4 preview"],
+        "arena": ["Hy4 preview"]
+      },
+      "released": {
+        "date": "2026-08-28",
+        "url": "https://epoch.ai/data/benchmark_data.zip"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "Apache 2.0",
+        "url": "https://huggingface.co/tencent/Hy4-preview"
+      },
+      "parameters": {
+        "totalB": 770,
+        "activeB": 49,
+        "basis": "card",
+        "url": "https://huggingface.co/tencent/Hy4-preview",
+        "note": "Backbone only. The optional multi-token prediction layer adds 10B."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MiMo-V2.6 Flash",
+      "modelId": "mimo-v2-6-flash",
+      "names": {
+        "epoch": ["MiMo-V2.6 Flash"],
+        "arena": ["MiMo-V2.6-Flash"]
+      },
+      "released": {
+        "date": "2026-09-21",
+        "url": "https://epoch.ai/data/benchmark_data.zip"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+      },
+      "parameters": {
+        "totalB": 309,
+        "activeB": 15,
+        "basis": "card",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+        "note": "Figures for the public Flash-RL checkpoint."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MiMo-V2.6 Pro",
+      "modelId": "mimo-v2-6-pro",
+      "names": {
+        "epoch": ["MiMo-V2.6 Pro"],
+        "arena": ["MiMo-V2.6-Pro"]
+      },
+      "released": {
+        "date": "2026-09-21",
+        "url": "https://epoch.ai/data/benchmark_data.zip"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "MIT",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      },
+      "parameters": {
+        "totalB": 1020,
+        "activeB": 42,
+        "basis": "card",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+        "note": "Figures for the public Pro-RL checkpoint."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "NVIDIA Nemotron 3.5 Super VL",
+      "modelId": "nemotron-3-5-super-vl",
+      "names": {
+        "epoch": [],
+        "arena": ["NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)"]
+      },
+      "released": {
+        "date": "2026-10-15",
+        "url": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/"
+      },
+      "licence": {
+        "class": "unrestricted",
+        "name": "OpenMDW-1.1",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+      },
+      "parameters": {
+        "totalB": 120,
+        "activeB": 12,
+        "basis": "card",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+        "note": ""
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "MiniMax-M3.1-Flash",
+      "modelId": "minimax-m3-1-flash",
+      "names": {
+        "epoch": [],
+        "arena": ["MiniMax-M3.1-Flash"]
+      },
+      "released": {
+        "date": "2026-10-19",
+        "url": "https://www.minimax.io/blog/minimax-m31f"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "MiniMax Community License",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+      },
+      "parameters": {
+        "totalB": 428,
+        "activeB": 23,
+        "basis": "card",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+        "note": "Approximate total on the model card."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    },
+    {
+      "name": "Tencent Hy4",
+      "modelId": "tencent-hy4",
+      "names": {
+        "epoch": ["Tencent Hy4"],
+        "arena": ["Hy4"]
+      },
+      "released": {
+        "date": "2026-11-04",
+        "url": "https://epoch.ai/data/benchmark_data.zip"
+      },
+      "licence": {
+        "class": "restricted",
+        "name": "Tencent Hy License",
+        "url": "https://huggingface.co/tencent/Hy4"
+      },
+      "parameters": {
+        "totalB": 770,
+        "activeB": 49,
+        "basis": "card",
+        "url": "https://huggingface.co/tencent/Hy4",
+        "note": "Language backbone only. Vision and speculative decoding use additional weights. The developer published weights even though Arena marks the result proprietary."
+      },
+      "memory": {
+        "gb": null,
+        "basis": "computed",
+        "url": null,
+        "note": ""
+      }
+    }
+  ]
+}

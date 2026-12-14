@@ -2,6 +2,7 @@
    headings and the first column held in place. */
 .rd-mx {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
   padding: 12px 14px;
@@ -219,4 +220,17 @@
     min-width: 80px;
     max-width: 80px;
   }
+}
+.rd-mx-memory {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--rd-ink2);
+  font-size: 12.5px;
+}
+.rd-mx-model .rd-local a {
+  white-space: normal;
 }

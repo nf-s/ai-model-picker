@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   cellText,
-  localUseRule,
   publishedInterval,
   sourceLabel,
 } from '../lib/benchmark-matrix';
@@ -10,6 +9,7 @@ import type { Benchmark, BriefData, SignalValue } from '../lib/brief';
 import { useBriefData } from '../lib/core-client';
 import type { CoreData } from '../lib/core-client';
 import type { CoreModel } from '../lib/core-schema';
+import { defaultMemory } from '../lib/local';
 import { dollars } from '../lib/metrics';
 import type { Mode } from '../lib/mode';
 import {
@@ -38,6 +38,7 @@ import { profileSlots, routeHref } from '../lib/route';
 import type { ProfilesRoute } from '../lib/route';
 import { measuredSpec } from './Bands';
 import { EvidenceButton } from './EvidenceDrawer';
+import { LocalFigures, LocalNote, MemorySelect } from './Memory';
 import './profiles.css';
 
 const go = (route: ProfilesRoute) => {
@@ -274,11 +275,19 @@ function Board({
 }) {
   const advanced = mode === 'advanced';
   const columns = useMemo(() => profileColumns(data), [data]);
-  const sets = useMemo(() => profileSets(data, columns), [data, columns]);
-  const slots = useMemo(
-    () => resolveSlots(data, route.slots, defaultSet(sets)),
-    [data, route.slots, sets],
+  const memory = route.memory ?? defaultMemory;
+  const sets = useMemo(
+    () => profileSets(data, columns, memory),
+    [data, columns, memory],
   );
+  const slots = useMemo(() => {
+    const local = sets.find((set) => set.id === 'local');
+    const fallback =
+      route.memory !== null && local && local.ids.length >= profileMinimum
+        ? local.ids
+        : defaultSet(sets);
+    return resolveSlots(data, route.slots, fallback);
+  }, [data, route.slots, route.memory, sets]);
   const [query, setQuery] = useState('');
   const pinned = pins(data, slots);
   const base: ProfilesRoute = { ...route, slots };
@@ -303,31 +312,39 @@ function Board({
             Pinned ({pinned.length} of {profileSlots})
           </h2>
           <div className="rd-chips">
-            {pinned.map(({ slot, model }) => (
-              <button
-                key={slot}
-                type="button"
-                className="rd-chip rd-pf-pin"
-                disabled={!canRemove}
-                aria-label={canRemove ? `Remove ${model.name}` : undefined}
-                title={
-                  canRemove
-                    ? undefined
-                    : `At least ${profileMinimum} models stay pinned`
-                }
-                onClick={() =>
-                  go({ ...base, slots: removeFromSlots(slots, slot) })
-                }
-              >
-                <MarkerIcon slot={slot} />
-                <span>{model.name}</span>
-                {canRemove && (
-                  <span className="rd-pf-x" aria-hidden="true">
-                    ×
-                  </span>
-                )}
-              </button>
-            ))}
+            {pinned.map(({ slot, model }) => {
+              const entry =
+                route.memory === null ? null : data.localById.get(model.id);
+              return (
+                <div className="rd-pf-model" key={slot}>
+                  <button
+                    type="button"
+                    className="rd-chip rd-pf-pin"
+                    disabled={!canRemove}
+                    aria-label={canRemove ? `Remove ${model.name}` : undefined}
+                    title={
+                      canRemove
+                        ? undefined
+                        : `At least ${profileMinimum} models stay pinned`
+                    }
+                    onClick={() =>
+                      go({ ...base, slots: removeFromSlots(slots, slot) })
+                    }
+                  >
+                    <MarkerIcon slot={slot} />
+                    <span>{model.name}</span>
+                    {canRemove && (
+                      <span className="rd-pf-x" aria-hidden="true">
+                        ×
+                      </span>
+                    )}
+                  </button>
+                  {entry && (
+                    <LocalFigures local={data.core.local} entry={entry} />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="rd-pf-row">
@@ -376,23 +393,51 @@ function Board({
           <h2 className="rd-h">Sets</h2>
           <div className="rd-chips">
             {sets.map((set) => (
-              <button
-                key={set.id}
-                type="button"
-                className="rd-chip rd-pf-set"
-                aria-pressed={isSet(slots, set.ids)}
-                disabled={set.ids.length < profileMinimum}
-                onClick={() => go({ ...base, slots: setSlots(set.ids) })}
-              >
-                {set.label}
-              </button>
+              <span key={set.id} className="rd-pf-set-pick">
+                <button
+                  type="button"
+                  className="rd-chip rd-pf-set"
+                  aria-pressed={isSet(slots, set.ids)}
+                  disabled={set.ids.length < profileMinimum}
+                  onClick={() =>
+                    go({
+                      ...base,
+                      slots: setSlots(set.ids),
+                      memory: set.id === 'local' ? memory : null,
+                    })
+                  }
+                >
+                  {set.label}
+                </button>
+                {set.id === 'local' && (
+                  <MemorySelect
+                    local={data.core.local}
+                    value={memory}
+                    onChange={(memory) => {
+                      if (memory === null) return;
+                      // Choosing a memory pins its set when it has enough
+                      // models.
+                      const ids =
+                        profileSets(data, columns, memory).find(
+                          (entry) => entry.id === 'local',
+                        )?.ids ?? [];
+                      go({
+                        ...base,
+                        memory,
+                        slots:
+                          ids.length < profileMinimum ? slots : setSlots(ids),
+                      });
+                    }}
+                  />
+                )}
+              </span>
             ))}
           </div>
-          <p className="rd-note">
-            Local use: {localUseRule.labels} or more Hacker News labels in a
-            local setting and at least {localUseRule.share * 100}% of the
-            model&rsquo;s labels. The model list does not record open weights.
-          </p>
+          <LocalNote
+            local={data.core.local}
+            memory={route.memory}
+            outlook={advanced}
+          />
         </div>
       </section>
 

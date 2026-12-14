@@ -529,5 +529,221 @@
       "base": null,
       "value": []
     }
-  ]
+  ],
+  "outlook": {
+    "asOf": "2026-12-14",
+    "index": {
+      "id": "index",
+      "name": "Index",
+      "url": "https://example.test/index",
+      "unit": "points",
+      "attribution": "Synthetic.",
+      "fetchedAt": "2026-12-14",
+      "checkedAt": "2026-12-14"
+    },
+    "arena": {
+      "attribution": "Synthetic.",
+      "fetchedAt": "2026-12-14",
+      "checkedAt": "2026-12-14"
+    },
+    "hosted": {
+      "best": {
+        "name": "Hosted",
+        "modelId": null,
+        "released": "2026-01-01",
+        "score": 100,
+        "url": "https://example.test/index",
+        "open": false
+      },
+      "pointsPerYear": 0
+    },
+    "openWithoutSize": 0,
+    "openRows": 0,
+    "tiers": [
+      {
+        "gb": 22,
+        "label": "64 GB Mac while busy, or one 24 GB card",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": 48,
+        "label": "64 GB Mac at default settings, or two 24 GB cards",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": 75,
+        "label": "96 GB Mac, or three 24 GB cards",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": 100,
+        "label": "128 GB Mac or 128 GB unified-memory PC, or four 24 GB cards",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": 200,
+        "label": "256 GB Mac",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": 400,
+        "label": "512 GB Mac (assumed; no source states the usable figure)",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      },
+      {
+        "gb": null,
+        "label": "Open weights, any size",
+        "now": {
+          "best": null,
+          "gap": null,
+          "lagMonths": null,
+          "matched": null,
+          "reason": "no open model that fits has a result"
+        },
+        "byJob": [],
+        "more": [],
+        "projection": null
+      }
+    ]
+  },
+  "local": {
+    "checkedAt": "2026-12-14",
+    "method": {
+      "gbPerBillion": 0.606,
+      "overhead": 1.1,
+      "bits": 4
+    },
+    "tiers": [
+      {
+        "gb": 22,
+        "label": "64 GB Mac while busy, or one 24 GB card"
+      },
+      {
+        "gb": 48,
+        "label": "64 GB Mac at default settings, or two 24 GB cards"
+      },
+      {
+        "gb": 75,
+        "label": "96 GB Mac, or three 24 GB cards"
+      },
+      {
+        "gb": 100,
+        "label": "128 GB Mac or 128 GB unified-memory PC, or four 24 GB cards"
+      },
+      {
+        "gb": 200,
+        "label": "256 GB Mac"
+      },
+      {
+        "gb": 400,
+        "label": "512 GB Mac (assumed; no source states the usable figure)"
+      }
+    ],
+    "models": [
+      {
+        "modelId": "a",
+        "released": {
+          "date": "2026-11-20",
+          "url": "https://example.test/a/release"
+        },
+        "licence": {
+          "class": "unrestricted",
+          "name": "Apache 2.0",
+          "url": "https://example.test/a/licence"
+        },
+        "parameters": {
+          "totalB": 26.4,
+          "activeB": 3.4,
+          "basis": "card",
+          "url": "https://example.test/a/card",
+          "note": ""
+        },
+        "memory": {
+          "gb": 19,
+          "basis": "stated",
+          "url": "https://example.test/a/build",
+          "note": ""
+        }
+      },
+      {
+        "modelId": "b",
+        "released": {
+          "date": "2026-10-02",
+          "url": "https://example.test/b/release"
+        },
+        "licence": {
+          "class": "restricted",
+          "name": "",
+          "url": "https://example.test/b/licence"
+        },
+        "parameters": {
+          "totalB": 27,
+          "activeB": null,
+          "basis": "name",
+          "url": "https://example.test/b/card",
+          "note": ""
+        },
+        "memory": {
+          "gb": 18,
+          "basis": "computed",
+          "url": "https://example.test/b/card",
+          "note": ""
+        }
+      }
+    ]
+  }
 }

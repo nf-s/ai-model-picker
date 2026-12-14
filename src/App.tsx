@@ -7,6 +7,7 @@ import DataPage from './components/DataPage';
 import EvidenceDrawer, { EvidenceContext } from './components/EvidenceDrawer';
 import type { EvidenceSpec } from './components/EvidenceDrawer';
 import FilterBar from './components/FilterBar';
+import LocalOutlook from './components/LocalOutlook';
 import Model from './components/Model';
 import { OutsideFilter } from './components/ModelFilter';
 import { NamedContext, useNamedView } from './components/Named';
@@ -25,8 +26,10 @@ import { modeLabels, modes } from './lib/mode';
 import { retiredNotice } from './lib/job-rules';
 import {
   allBenchmarks,
+  defaultOutlook,
   defaultProfiles,
   home,
+  navigationHref,
   parseRoute,
   routeHref,
   useHash,
@@ -51,6 +54,7 @@ const views: { route: Route; label: string; also?: View; basic?: true }[] = [
   { route: home, label: 'Shortlist', basic: true },
   { route: defaultProfiles, label: 'Profiles', basic: true },
   { route: allBenchmarks, label: 'Benchmarks', also: 'benchmark' },
+  { route: defaultOutlook, label: 'Local outlook' },
   { route: { view: 'brief', job: null }, label: 'Brief' },
   {
     route: { view: 'model', target: null, job: null, comments: false },
@@ -78,10 +82,14 @@ export default function App({ access }: { access: Access }) {
   const { mode, setMode } = useMode();
   const stored = useModelFilter();
   // Basic has no filter bar, so nothing a viewer cannot see filters a page.
-  // Shortlist and Profiles keep their own answers in the address.
+  // Shortlist, Profiles and Local outlook keep their own answers in the
+  // address.
   const filter = mode === 'basic' ? defaultFilterBar : stored.filter;
   const setFilter = stored.setFilter;
-  const ownFilters = route.view === 'shortlist' || route.view === 'profiles';
+  const ownFilters =
+    route.view === 'shortlist' ||
+    route.view === 'profiles' ||
+    route.view === 'outlook';
   const shown = views.filter((view) => mode === 'advanced' || view.basic);
   const coreData = useCoreData();
   const core = coreData.status === 'ready' ? coreData.core : null;
@@ -144,18 +152,20 @@ export default function App({ access }: { access: Access }) {
 
   // A new page starts at the top; opening or closing the thread reader on the
   // same page does not move it, nor does choosing models, the row order or
-  // Local use in the Benchmarks table, nor any answer on Shortlist or
-  // Profiles.
+  // the memory in the Benchmarks table, nor any answer on Shortlist,
+  // Profiles or Local outlook.
   const page = routeHref(
     route.view === 'model'
       ? { ...route, comments: false }
       : route.view === 'benchmarks'
-        ? { ...route, models: [], local: false, sort: null }
+        ? { ...route, models: [], memory: null, sort: null }
         : route.view === 'shortlist'
           ? home
           : route.view === 'profiles'
             ? defaultProfiles
-            : route,
+            : route.view === 'outlook'
+              ? defaultOutlook
+              : route,
   );
   useEffect(() => {
     // An old Papers link opens the Data page at the line on removed papers.
@@ -192,7 +202,7 @@ export default function App({ access }: { access: Access }) {
               {shown.map((view) => (
                 <a
                   key={view.label}
-                  href={routeHref(view.route)}
+                  href={navigationHref(route, view.route)}
                   aria-current={
                     view.route.view === route.view
                       ? 'page'
@@ -317,7 +327,11 @@ export default function App({ access }: { access: Access }) {
                 route={route}
                 coreData={coreData}
                 scope={scope}
+                mode={mode}
               />
+            )}
+            {route.view === 'outlook' && (
+              <LocalOutlook route={route} coreData={coreData} />
             )}
             {route.view === 'benchmark' && (
               <Benchmark

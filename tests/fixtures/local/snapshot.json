@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "id": "atlas-2",
+      "name": "Atlas 2"
+    },
+    {
+      "id": "cedar-30b",
+      "name": "Cedar 30B"
+    },
+    {
+      "id": "birch-mini",
+      "name": "Birch Mini"
+    }
+  ]
+}

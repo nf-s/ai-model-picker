@@ -9,6 +9,7 @@ import {
 import { coreSchema } from '../src/lib/core-schema.ts';
 import type { Core } from '../src/lib/core-schema.ts';
 import type { EvidenceRecord, JsonValue } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // An invented core.json with one arena leaderboard, one Epoch run and one
 // snapshot benchmark. Models a, b and c.
@@ -185,6 +186,8 @@ function makeCore(): Core {
     coverage: { sources: [], rows: [], pending: [], tagged: [] },
     usage: null,
     namedBehindSignIn: false,
+    outlook: recordFixtures.outlook,
+    local: recordFixtures.local,
   });
 }
 

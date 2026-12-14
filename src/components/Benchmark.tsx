@@ -11,6 +11,7 @@ import type {
   Benchmark as SnapshotBenchmark,
   BenchmarkResult,
 } from '../lib/data';
+import type { Mode } from '../lib/mode';
 import type { Scope } from '../lib/model-filter';
 import { dollars, duration } from '../lib/metrics';
 import { allBenchmarks, modelHref, routeHref } from '../lib/route';
@@ -38,10 +39,12 @@ export function BenchmarkDirectory({
   route,
   coreData,
   scope,
+  mode,
 }: {
   route: MatrixRoute;
   coreData: CoreData;
   scope: Scope;
+  mode: Mode;
 }) {
   const data = useBriefData(coreData);
   return (
@@ -49,7 +52,9 @@ export function BenchmarkDirectory({
       <header className="rd-page-head">
         <h1>Benchmarks</h1>
       </header>
-      {data && <BenchmarkMatrix data={data} route={route} scope={scope} />}
+      {data && (
+        <BenchmarkMatrix data={data} route={route} scope={scope} mode={mode} />
+      )}
       {coreData.status === 'loading' && (
         <p className="rd-note" role="status">
           Loading results and imported benchmarks…

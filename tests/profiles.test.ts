@@ -23,11 +23,13 @@ import {
   tickPositions,
 } from '../src/lib/profiles.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // A small invented core.json: models a to g (f previous, g a preview), a
 // coding job and a writing job, and four benchmarks listed out of job order:
 // a general index, an arena rating for writing, a percentage for coding and
-// one without a result. b and c are discussed in local use.
+// one without a result. a needs 19 GB to run locally, b 18 GB and c 40 GB;
+// the others have no recorded size.
 
 function benchmark(
   id: string,
@@ -168,18 +170,7 @@ function makeData() {
       ],
       crowd: {
         stances: ['positive', 'critical', 'mixed', 'neutral'],
-        // b and c pass the Local use rule; a has too small a share.
-        cells: {
-          'local|': {
-            counts: {
-              'model|a': { code: month([12, 0, 0, 0]) },
-              'model|b': { code: month([10, 0, 0, 0]) },
-              'model|c': { code: month([11, 0, 0, 0]) },
-            },
-            themes: {},
-            comments: {},
-          },
-        },
+        cells: {},
         tags: {},
         pending: {},
         noJob: {},
@@ -195,6 +186,23 @@ function makeData() {
       coverage: { sources: [], rows: [], pending: [], tagged: [] },
       usage: null,
       namedBehindSignIn: false,
+      outlook: recordFixtures.outlook,
+      local: {
+        ...recordFixtures.local,
+        models: [
+          ...recordFixtures.local.models,
+          {
+            ...recordFixtures.local.models[0],
+            modelId: 'c',
+            memory: {
+              gb: 40,
+              basis: 'stated',
+              url: 'https://example.test/c/build',
+              note: '',
+            },
+          },
+        ],
+      },
     }),
   );
 }
@@ -321,16 +329,18 @@ test('places count the models with a result and equal results share one', () => 
   assert.deepEqual(place(tb, value(data, 'tb', 'c')), { rank: 5, of: 5 });
 });
 
-test('the two sets are Local use and the current models with most results', () => {
+test('the two sets are On this machine and the current models with most results', () => {
   const data = makeData();
   const columns = profileColumns(data);
   assert.equal(resultCount(columns, 'a'), 3);
   assert.equal(resultCount(columns, 'd'), 0);
-  const sets = profileSets(data, columns);
+  // At 22 GB c's 40 GB does not fit.
+  assert.deepEqual(profileSets(data, columns, 22)[0]?.ids, ['a', 'b']);
+  const sets = profileSets(data, columns, 48);
   assert.deepEqual(
     sets.map((set) => [set.id, set.label, set.ids]),
     [
-      ['local', 'Local use', ['c', 'b']],
+      ['local', 'On this machine', ['a', 'c', 'b']],
       // f is previous and g a preview; d and e have no result, by name.
       ['current', 'Current, most benchmarks', ['a', 'c', 'b', 'd', 'e']],
     ],

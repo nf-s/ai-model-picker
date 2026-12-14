@@ -20,6 +20,7 @@ import { indexNamed, namedPayloadSchema } from '../src/lib/named.ts';
 import type { EvidenceRecord } from '../src/lib/records.ts';
 import { openFilter } from '../src/lib/search.ts';
 import { snapshotSchema } from '../src/lib/schema.ts';
+import recordFixtures from './fixtures/records.json' with { type: 'json' };
 
 // An invented core.json with one snapshot benchmark, one arena leaderboard,
 // one Epoch run and a report, and invented named records. No real person.
@@ -158,6 +159,8 @@ const core = coreSchema.parse({
   },
   usage: null,
   namedBehindSignIn: true,
+  outlook: recordFixtures.outlook,
+  local: recordFixtures.local,
 });
 const data = prepareBrief(core);
 
@@ -406,6 +409,7 @@ test('the download holds public records and their attribution only', () => {
   assert.equal(download.snapshot.results.length, snapshot.results.length);
   // No usage, no named record, person or quote.
   assert.equal('usage' in download.records, false);
+  assert.doesNotMatch(text, /"(outlook|projection|horizons|backtest)":/);
   assert.doesNotMatch(text, /"cls":"named"/);
   assert.doesNotMatch(text, /"person":"[^"]/);
   assert.doesNotMatch(text, /"quote":"[^"]/);

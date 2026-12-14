@@ -1,6 +1,6 @@
 """Copy core.json and the search index from the records build into dist/ for the published app.
 
-It carries measured records, Hacker News counts and OpenRouter usage only. Named records stay in
+It carries measured records, Hacker News counts, OpenRouter usage and the local outlook only. Named records stay in
 named-private.json, which is never copied; the copy stops if core.json holds a named record.
 
 The app renders Hacker News counts from core.json and loads the exported comment parts only when
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = {'sources', 'jobs', 'models', 'lines', 'benchmarks', 'measured', 'crowd', 'preferences', 'coverage',
-          'usage', 'namedBehindSignIn'}
+          'usage', 'local', 'outlook', 'namedBehindSignIn'}
 
 
 def same_collection(core, snapshot):

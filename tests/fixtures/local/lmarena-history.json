@@ -1,0 +1,178 @@
+{
+  "source": {
+    "name": "Arena leaderboard dataset",
+    "dataset": "lmarena-ai/leaderboard-dataset",
+    "split": "latest",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifiedAt": "",
+    "attribution": "Source: Arena leaderboard dataset (huggingface.co/datasets/lmarena-ai/leaderboard-dataset), latest split as published 30 November 2025. Licensed under CC BY 4.0."
+  },
+  "fetchedAt": "2025-12-01",
+  "checkedAt": "2025-12-01",
+  "leaderboards": [
+    {
+      "id": "lmarena-text_style_control-overall",
+      "leaderboard": "text_style_control/overall",
+      "name": "Text Arena · overall",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-text_style_control-coding",
+      "leaderboard": "text_style_control/coding",
+      "name": "Text Arena · coding",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-text_style_control-creative_writing",
+      "leaderboard": "text_style_control/creative_writing",
+      "name": "Text Arena · creative-writing prompts",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-text_style_control-math",
+      "leaderboard": "text_style_control/math",
+      "name": "Text Arena · math",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-webdev-overall",
+      "leaderboard": "webdev/overall",
+      "name": "Code Arena (WebDev) · overall",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/webdev/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-vision_style_control-overall",
+      "leaderboard": "vision_style_control/overall",
+      "name": "Vision Arena · overall",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/vision_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-document_style_control-overall",
+      "leaderboard": "document_style_control/overall",
+      "name": "Document Arena · overall",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/document_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    },
+    {
+      "id": "lmarena-search_style_control-overall",
+      "leaderboard": "search_style_control/overall",
+      "name": "Search Arena · overall",
+      "unit": "Arena rating",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/search_style_control/latest",
+      "publishedAt": "2025-11-30",
+      "rows": 1
+    }
+  ],
+  "rows": [
+    {
+      "leaderboard": "text_style_control/overall",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "text_style_control/coding",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "text_style_control/creative_writing",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "text_style_control/math",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "webdev/overall",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "vision_style_control/overall",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "document_style_control/overall",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "search_style_control/overall",
+      "model": "Atlas 1",
+      "licence": "Proprietary",
+      "rating": 1300.0,
+      "lower": 1290.0,
+      "upper": 1310.0
+    },
+    {
+      "leaderboard": "text_style_control/overall",
+      "model": "Atlas 2 (High)",
+      "licence": "Proprietary",
+      "rating": 1400.0,
+      "lower": 1390.0,
+      "upper": 1410.0
+    },
+    {
+      "leaderboard": "text_style_control/overall",
+      "model": "Cedar 30B",
+      "licence": "Apache 2.0",
+      "rating": 1350.0,
+      "lower": 1340.0,
+      "upper": 1360.0
+    },
+    {
+      "leaderboard": "text_style_control/overall",
+      "model": "Mystery",
+      "licence": "Proprietary",
+      "rating": 1380.0,
+      "lower": 1370.0,
+      "upper": 1390.0
+    }
+  ]
+}

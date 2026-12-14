@@ -8,7 +8,12 @@ is an exact key in research/aliases/lmarena.json. Dates and versions are never s
 Unmatched names are printed and left out. The output has an empty `checkedAt` until a person
 has reviewed it (docs/updating.md).
 
+The same download also gives research/lmarena-history.json: every row, matched or not, of the
+leaderboards in HISTORY, with its licence column, for the local outlook
+(scripts/local_outlook.py). These rows are not records and name no model of the model list.
+
 Usage: python3 -B scripts/import_lmarena.py [--from DOWNLOAD_DIR] [--out FILE] [--aliases FILE]
+                                            [--history-out FILE]
 """
 
 import argparse
@@ -34,6 +39,18 @@ LICENCE = 'cc-by-4.0'
 PAGE = 100
 OUT = ROOT / 'research/lmarena.json'
 ALIASES = ROOT / 'research/aliases/lmarena.json'
+HISTORY_OUT = ROOT / 'research/lmarena-history.json'
+# The leaderboards the local outlook reads, by (config, category); research/jobs.json maps them to jobs.
+HISTORY = (
+    ('text_style_control', 'overall'),
+    ('text_style_control', 'coding'),
+    ('text_style_control', 'creative_writing'),
+    ('text_style_control', 'math'),
+    ('webdev', 'overall'),
+    ('vision_style_control', 'overall'),
+    ('document_style_control', 'overall'),
+    ('search_style_control', 'overall'),
+)
 
 VOTES = 'Preference votes, not a pass rate: a rating relative to the other models on the same leaderboard and date.'
 STYLE = ' Style control on.'
@@ -259,12 +276,74 @@ def convert(folder, aliases):
     }, counts, unmatched
 
 
+def convert_history(folder):
+    """(research/lmarena-history.json, counts per leaderboard) from a finished download: every row
+    of each leaderboard in HISTORY with its licence column."""
+    card = read_json(folder / 'dataset.json')
+    check_licence(card)
+    titles = {(config, category): title for config, category, title, _what in LEADERBOARDS}
+    leaderboards, rows_out, counts = [], [], {}
+    for config, category in HISTORY:
+        key = leaderboard_key(config, category)
+        rows = read_json(folder / file_name(config, category))
+        need(type(rows) is list and rows, f'{key}: no rows')
+        for row in rows:
+            check_row(row, config, category)
+            need(type(row.get('license')) is str and row['license'].strip(), f'{key} {row["model_name"]}: no licence')
+        dates = {row['leaderboard_publish_date'] for row in rows}
+        need(len(dates) == 1, f'{key}: rows from {len(dates)} publish dates in the {SPLIT} split')
+        leaderboards.append({
+            'id': f'lmarena-{config}-{category}',
+            'leaderboard': key,
+            'name': titles[config, category],
+            'unit': 'Arena rating',
+            'url': f'{DATASET_URL}/viewer/{config}/{SPLIT}',
+            'publishedAt': dates.pop(),
+            'rows': len(rows),
+        })
+        for row in sorted(rows, key=lambda r: (r['rank'], r['model_name'])):
+            rows_out.append({
+                'leaderboard': key,
+                'model': row['model_name'],
+                'licence': row['license'].strip(),
+                'rating': round(row['rating'], 2),
+                'lower': round(row['rating_lower'], 2),
+                'upper': round(row['rating_upper'], 2),
+            })
+        counts[key] = len(rows)
+    published = date_range([entry['publishedAt'] for entry in leaderboards])
+    return {
+        'source': {
+            'name': 'Arena leaderboard dataset',
+            'dataset': DATASET,
+            'split': SPLIT,
+            'url': DATASET_URL,
+            'licence': 'CC BY 4.0',
+            'licenceUrl': 'https://creativecommons.org/licenses/by/4.0/',
+            'modifiedAt': card.get('lastModified', ''),
+            'attribution': (
+                f'Source: Arena leaderboard dataset (huggingface.co/datasets/{DATASET}), '
+                f'{SPLIT} split as published {published}. Licensed under CC BY 4.0.'
+            ),
+        },
+        'fetchedAt': downloaded_on(folder),
+        'checkedAt': '',
+        'leaderboards': leaderboards,
+        'rows': rows_out,
+    }, counts
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Import LMArena ratings into research/lmarena.json.')
     parser.add_argument('--from', dest='source', type=Path, help='read an earlier download instead of fetching')
     parser.add_argument('--out', type=Path, default=OUT)
     parser.add_argument('--aliases', type=Path, default=ALIASES)
+    parser.add_argument('--history-out', type=Path)
     args = parser.parse_args(argv)
+    if args.history_out is None:
+        args.history_out = args.out.with_name(HISTORY_OUT.name)
+    if args.history_out.resolve() == args.out.resolve():
+        parser.error('--history-out and --out need different files')
     try:
         aliases = read_aliases(args.aliases, model_ids())
         folder = args.source
@@ -273,10 +352,14 @@ def main(argv=None):
             print(f'Downloading into {folder}')
             download(folder)
         data, counts, unmatched = convert(folder, aliases)
+        history, history_counts = convert_history(folder)
         write_reviewed(args.out, data)
+        write_reviewed(args.history_out, history)
     except (SourceError, OSError, json.JSONDecodeError) as error:
         raise SystemExit(f'LMArena import stopped: {error}') from None
     report(counts, unmatched, args.out)
+    print(f'Wrote {args.history_out}: {len(history["rows"]):,} rows of {len(history_counts)} leaderboards, '
+          'every model, for the local outlook.')
 
 
 if __name__ == '__main__':
